@@ -1,0 +1,15 @@
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.work/
+data/
+runs/
+*.pt
+*.pth
+*.safetensors
+*.csv
+*.jpg
+*.png
+*.zip
+.env*

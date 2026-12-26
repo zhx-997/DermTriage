@@ -1,0 +1,72 @@
+{
+  "arm": "grouped",
+  "seed": 42,
+  "batch": 4,
+  "workers": 0,
+  "epochs": 2,
+  "steps_per_epoch": 3,
+  "device": "cpu",
+  "lesions": 10,
+  "mel_lesions": 5,
+  "images": 12,
+  "student_sha256": "804b9514d53f1eee9d13b952c865ef1e18443ac1e8d592ec50bf6b044b8f79c3",
+  "teachers_sha256": [
+    "2cc97cc221f4efbcd2e97c441f84d9d3b88b9a757b4999de0561fd8108817ad9",
+    "88766b47d350409a30b94043df548d4296861cdda25130625e9d3426ec318675",
+    "be1e0fb108b3bc58721cb5195f136c948160799438f222acf1fd142230ac1ff1"
+  ],
+  "batch_sequence_sha256": "09d5cce9d3affc01a842b6fd0e846ee20e05cd3e407c1f298af5481404e6c63d",
+  "grouping": {
+    "anchors": 6,
+    "teachers": [
+      {
+        "kind": "convnext_small",
+        "reliability": 1.0,
+        "groups": [
+          0.9,
+          0.1
+        ]
+      },
+      {
+        "kind": "convnext_tiny",
+        "reliability": 1.0,
+        "groups": [
+          0.8,
+          0.2
+        ]
+      },
+      {
+        "kind": "panderm_base",
+        "reliability": 1.0,
+        "groups": [
+          0.1,
+          0.9
+        ]
+      }
+    ]
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "updates": 3,
+      "terms": {
+        "labels": 0.4630577564239502,
+        "cnn_logits": 2.5472443103790283,
+        "shared": 0.21268731355667114,
+        "private": 0.02444647252559662,
+        "orthogonal": 0.014900249429047108
+      }
+    },
+    {
+      "epoch": 2,
+      "updates": 6,
+      "terms": {
+        "labels": 0.3494914472103119,
+        "cnn_logits": 1.6948590278625488,
+        "shared": 0.15731008350849152,
+        "private": 0.020066214725375175,
+        "orthogonal": 0.018050314858555794
+      }
+    }
+  ]
+}

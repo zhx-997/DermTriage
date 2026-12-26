@@ -1,0 +1,8 @@
+{
+  "anchors": 32,
+  "teachers": [
+    {"kind": "convnext_small", "reliability": 1.0, "groups": [0.9, 0.1]},
+    {"kind": "convnext_tiny",  "reliability": 1.0, "groups": [0.8, 0.2]},
+    {"kind": "panderm_base",   "reliability": 1.0, "groups": [0.1, 0.9]}
+  ]
+}

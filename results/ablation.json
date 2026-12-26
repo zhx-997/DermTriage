@@ -1,0 +1,255 @@
+{
+  "e56": {
+    "pool": {
+      "lesions": 8162,
+      "mel": 857,
+      "unique_images": 16751
+    },
+    "initialization_sha256": {
+      "e17": "804b9514d53f1eee9d13b952c865ef1e18443ac1e8d592ec50bf6b044b8f79c3",
+      "cnn": "2cc97cc221f4efbcd2e97c441f84d9d3b88b9a757b4999de0561fd8108817ad9",
+      "vit_e52": "dee1bd198ca424641e6696b333d6bcadd8d63f8082b7a75e67acde76ec01947c"
+    },
+    "student_sha256": {
+      "M0": "3b36535ac21e6751c15ce6192b1e90890432af255c2cc6c6cc9bd28590eba13e",
+      "M1": "05d687ea260cea649bad817f65e4bad92af9ebb03806a4bb128b793b3c0a6d69",
+      "M2": "57436088b0949192b9d8a3fb7c727e13571fb97484437f91f1ee803314113aee",
+      "M3": "265c9e7c629c86619de4fdb87527ef2ad95b451d428591d7c914cf852279096c"
+    },
+    "sample_order_sha256": {
+      "M0": "a4da67a75fd3bb45dcd570a2dda650e6d1941b049b2e3d8e09a6bcdcf1d6bc7b",
+      "M1": "a4da67a75fd3bb45dcd570a2dda650e6d1941b049b2e3d8e09a6bcdcf1d6bc7b",
+      "M2": "a4da67a75fd3bb45dcd570a2dda650e6d1941b049b2e3d8e09a6bcdcf1d6bc7b",
+      "M3": "a4da67a75fd3bb45dcd570a2dda650e6d1941b049b2e3d8e09a6bcdcf1d6bc7b"
+    },
+    "training": {
+      "M0": [
+        {
+          "epoch": 1,
+          "updates": 240,
+          "mean_loss": 0.06106687123732021
+        },
+        {
+          "epoch": 2,
+          "updates": 480,
+          "mean_loss": 0.05600418155857672
+        },
+        {
+          "epoch": 3,
+          "updates": 720,
+          "mean_loss": 0.05514401715869705
+        },
+        {
+          "epoch": 4,
+          "updates": 960,
+          "mean_loss": 0.048528074312101425
+        }
+      ],
+      "M1": [
+        {
+          "epoch": 1,
+          "updates": 240,
+          "mean_loss": 0.591490710961322
+        },
+        {
+          "epoch": 2,
+          "updates": 480,
+          "mean_loss": 0.5150973371074845
+        },
+        {
+          "epoch": 3,
+          "updates": 720,
+          "mean_loss": 0.5005811109828452
+        },
+        {
+          "epoch": 4,
+          "updates": 960,
+          "mean_loss": 0.4415250941800574
+        }
+      ],
+      "M2": [
+        {
+          "epoch": 1,
+          "updates": 240,
+          "mean_loss": 0.7036004905899366
+        },
+        {
+          "epoch": 2,
+          "updates": 480,
+          "mean_loss": 0.5862374951442083
+        },
+        {
+          "epoch": 3,
+          "updates": 720,
+          "mean_loss": 0.5642188811364274
+        },
+        {
+          "epoch": 4,
+          "updates": 960,
+          "mean_loss": 0.497690177274247
+        }
+      ],
+      "M3": [
+        {
+          "epoch": 1,
+          "updates": 240,
+          "mean_loss": 0.7075177075962226
+        },
+        {
+          "epoch": 2,
+          "updates": 480,
+          "mean_loss": 0.5883640974139174
+        },
+        {
+          "epoch": 3,
+          "updates": 720,
+          "mean_loss": 0.5644279088824987
+        },
+        {
+          "epoch": 4,
+          "updates": 960,
+          "mean_loss": 0.49845838143179816
+        }
+      ]
+    },
+    "amp_skips": 0,
+    "development": {
+      "calibration_images": 3550,
+      "calibration_mel": 69,
+      "images": 3091,
+      "mel": 53,
+      "models": {
+        "M0": {
+          "auroc": 0.7046840647397121,
+          "ap": 0.10632828738648029,
+          "threshold": 0.0029868432320654392,
+          "detected": 47,
+          "flagged": 2284,
+          "sensitivity": 0.8867924528301887,
+          "flags_per_100": 73.89194435457782
+        },
+        "M1": {
+          "auroc": 0.718949904977207,
+          "ap": 0.12915604980626805,
+          "threshold": 8.682211046107113e-05,
+          "detected": 49,
+          "flagged": 2418,
+          "sensitivity": 0.9245283018867925,
+          "flags_per_100": 78.22711096732449
+        },
+        "M2": {
+          "auroc": 0.7039667358117927,
+          "ap": 0.1328607705600252,
+          "threshold": 0.00014883847325108945,
+          "detected": 47,
+          "flagged": 2246,
+          "sensitivity": 0.8867924528301887,
+          "flags_per_100": 72.662568747978
+        },
+        "M3": {
+          "auroc": 0.7074788527705667,
+          "ap": 0.12826853939028132,
+          "threshold": 0.00016603847325313836,
+          "detected": 47,
+          "flagged": 2240,
+          "sensitivity": 0.8867924528301887,
+          "flags_per_100": 72.46845681009381
+        }
+      },
+      "patients": 206,
+      "mel_patients": 43,
+      "patient_bootstrap": {
+        "replicates": 2000,
+        "seed": 20261002,
+        "paired_delta_auroc_95": {
+          "M1-M0": [
+            -0.01460919217946513,
+            0.043006629406501344
+          ],
+          "M2-M1": [
+            -0.03123251234014219,
+            0.0012315288096181587
+          ],
+          "M3-M2": [
+            -0.017270651153896806,
+            0.024330006948849164
+          ]
+        }
+      }
+    }
+  },
+  "e57_isic2019_exploratory": {
+    "calibration_images": 1374,
+    "calibration_mel": 268,
+    "images": 1375,
+    "mel": 268,
+    "models": {
+      "M0": {
+        "auroc": 0.7389863015545578,
+        "ap": 0.4504685100137358,
+        "threshold": 0.011158030480146408,
+        "detected": 241,
+        "flagged": 987,
+        "sensitivity": 0.8992537313432836,
+        "flags_per_100": 71.78181818181818
+      },
+      "M1": {
+        "auroc": 0.7415834108589843,
+        "ap": 0.46203005371703254,
+        "threshold": 0.0003770285693462938,
+        "detected": 245,
+        "flagged": 1000,
+        "sensitivity": 0.914179104477612,
+        "flags_per_100": 72.72727272727273
+      },
+      "M2": {
+        "auroc": 0.7432401003114508,
+        "ap": 0.4556416013216991,
+        "threshold": 0.0005669856327585876,
+        "detected": 244,
+        "flagged": 981,
+        "sensitivity": 0.9104477611940298,
+        "flags_per_100": 71.34545454545454
+      },
+      "M3": {
+        "auroc": 0.7427985411694913,
+        "ap": 0.4490273376934574,
+        "threshold": 0.00040685752173885703,
+        "detected": 247,
+        "flagged": 1018,
+        "sensitivity": 0.9216417910447762,
+        "flags_per_100": 74.03636363636363
+      }
+    },
+    "e51_transfer": {
+      "M0": {
+        "threshold": 0.0029868432320654392,
+        "detected": 260,
+        "flagged": 1171,
+        "sensitivity": 0.9701492537313433,
+        "flags_per_100": 85.16363636363636
+      },
+      "M1": {
+        "threshold": 8.682211046107113e-05,
+        "detected": 268,
+        "flagged": 1241,
+        "sensitivity": 1.0,
+        "flags_per_100": 90.25454545454545
+      },
+      "M2": {
+        "threshold": 0.00014883847325108945,
+        "detected": 263,
+        "flagged": 1189,
+        "sensitivity": 0.9813432835820896,
+        "flags_per_100": 86.47272727272727
+      },
+      "M3": {
+        "threshold": 0.00016603847325313836,
+        "detected": 262,
+        "flagged": 1172,
+        "sensitivity": 0.9776119402985075,
+        "flags_per_100": 85.23636363636363
+      }
+    }
+  }
+}

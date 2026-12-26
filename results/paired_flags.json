@@ -1,0 +1,58 @@
+{
+  "M0_to_M1": {
+    "MEL": {
+      "both": 46,
+      "start_only": 1,
+      "end_only": 3,
+      "neither": 3
+    },
+    "non_MEL": {
+      "both": 2143,
+      "start_only": 94,
+      "end_only": 226,
+      "neither": 575
+    }
+  },
+  "M1_to_M2": {
+    "MEL": {
+      "both": 47,
+      "start_only": 2,
+      "end_only": 0,
+      "neither": 4
+    },
+    "non_MEL": {
+      "both": 2180,
+      "start_only": 189,
+      "end_only": 19,
+      "neither": 650
+    }
+  },
+  "M2_to_M3": {
+    "MEL": {
+      "both": 47,
+      "start_only": 0,
+      "end_only": 0,
+      "neither": 6
+    },
+    "non_MEL": {
+      "both": 2129,
+      "start_only": 70,
+      "end_only": 64,
+      "neither": 775
+    }
+  },
+  "M1_to_M3": {
+    "MEL": {
+      "both": 47,
+      "start_only": 2,
+      "end_only": 0,
+      "neither": 4
+    },
+    "non_MEL": {
+      "both": 2179,
+      "start_only": 190,
+      "end_only": 14,
+      "neither": 655
+    }
+  }
+}
