@@ -1,0 +1,19 @@
+{
+  "source": "grouped_training.json",
+  "images": 12,
+  "anchors": 6,
+  "preprocessing": "Evaluation transform, frozen encoders, float32",
+  "aggregation": "Column means over all 12 training images. Targets are computed per image before averaging.",
+  "teacher_order": ["convnext_small", "convnext_tiny", "panderm_base"],
+  "teacher_mean": [
+    [0.030532, -0.078804, 0.058129, 0.012100, -0.024793, 0.002836],
+    [-0.023918, -0.077327, 0.129326, 0.009879, -0.035914, -0.002047],
+    [0.139010, -0.293989, 0.052106, 0.018978, 0.117395, -0.033500]
+  ],
+  "target_order": ["shared", "group_1", "group_2"],
+  "target_mean": [
+    [0.048541, -0.150040, 0.079854, 0.013653, 0.018896, -0.010904],
+    [0.031832, 0.103311, 0.028880, 0.027956, 0.016635, 0.047606],
+    [0.102022, 0.065060, 0.028944, 0.045171, 0.086051, 0.057082]
+  ]
+}

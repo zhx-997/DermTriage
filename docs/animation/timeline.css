@@ -1,0 +1,105 @@
+/* Four six-second chapters. Without motion the routing diagram stays visible. */
+#group path[stroke-linecap="round"], #align-focus, #fit-supervise, #infer-stream { opacity: 0 }
+svg { --step: 127px }
+svg.compact { --step: 82px }
+@media (prefers-reduced-motion: no-preference) {
+  #scene-group { --phase: 0s }
+  #scene-align { --phase: -18s }
+  #scene-fit   { --phase: -12s }
+  #scene-infer { --phase: -6s }
+  #scene-group, #scene-align, #scene-fit, #scene-infer {
+    animation: chapter 24s linear var(--phase) infinite;
+  }
+  #group-progress { transform-origin: 36px 78px }
+  #align-progress { transform-origin: 300px 78px }
+  #fit-progress   { transform-origin: 565px 78px }
+  #infer-progress { transform-origin: 830px 78px }
+  .compact #group-progress, .compact #align-progress, .compact #fit-progress,
+  .compact #infer-progress { transform-origin: 24px 73px }
+  #group-progress, #align-progress, #fit-progress, #infer-progress {
+    animation: progress 24s linear var(--phase) infinite;
+  }
+  #align-focus, #fit-supervise, #infer-stream { opacity: 1 }
+  #group path[stroke-linecap="round"] {
+    opacity: 1;
+    stroke: #fff;
+    stroke-width: 3.7;
+    stroke-dasharray: 13 97;
+    animation: flow 1s linear infinite;
+  }
+  #group path[stroke-linecap="round"]:nth-child(even) { animation-delay: -.36s }
+  #group path[stroke-linecap="round"]:nth-child(3n) { animation-delay: -.65s }
+  #align-focus { animation: scan 24s ease-in-out var(--phase) infinite }
+  #fit-shared, #fit-first, #fit-second {
+    transform-origin: 0 224px;
+    animation: grow 24s cubic-bezier(.2, .7, .2, 1) var(--phase) infinite;
+  }
+  #fit-first  { animation-delay: -11.52s }
+  #fit-second { animation-delay: -11.04s }
+  .compact #fit-shared { transform-origin: 0 168px }
+  .compact #fit-first { transform-origin: 0 270px }
+  .compact #fit-second { transform-origin: 0 372px }
+  #fit-supervise { animation: guide 1.2s ease-in-out infinite }
+  #infer-input, #infer-features, #infer-pool, #infer-scores {
+    animation: pass 24s ease-in-out var(--phase) infinite;
+  }
+  #infer-features { animation-delay: -5.15s }
+  #infer-pool { animation-delay: -4.30s }
+  #infer-scores { animation-delay: -3.45s }
+  #infer-stream path {
+    stroke-dasharray: 17 92;
+    animation: signal 24s ease-in-out var(--phase) infinite;
+  }
+  #infer-stream path:nth-child(2) { animation-delay: -5.15s }
+  #infer-stream path:nth-child(3) { animation-delay: -4.30s }
+}
+@keyframes chapter {
+  0%, 23.5% { opacity: 1 }
+  25%, 98.5% { opacity: 0 }
+  100% { opacity: 1 }
+}
+@keyframes progress {
+  0% { transform: scaleX(.025) }
+  24%, 96% { transform: scaleX(1) }
+  98%, 100% { transform: scaleX(.025) }
+}
+@keyframes flow { to { stroke-dashoffset: -110 } }
+@keyframes scan {
+  0%, 3% { transform: translateX(0) }
+  4%, 7% { transform: translateX(var(--step)) }
+  8%, 11% { transform: translateX(calc(2 * var(--step))) }
+  12%, 15% { transform: translateX(calc(3 * var(--step))) }
+  16%, 19% { transform: translateX(calc(4 * var(--step))) }
+  20%, 25% { transform: translateX(calc(5 * var(--step))) }
+  26%, 100% { transform: translateX(0) }
+}
+@keyframes grow {
+  0%, 100% { transform: scaleY(0) }
+  4%, 90% { transform: scaleY(1) }
+  92% { transform: scaleY(0) }
+}
+@keyframes guide {
+  0% { opacity: 0; transform: translateY(0) }
+  18% { opacity: 1 }
+  85% { opacity: 1 }
+  100% { opacity: 0; transform: translateY(26px) }
+}
+@keyframes pass {
+  0%, 100% { opacity: .23; transform: translateX(-6px) }
+  2.5%, 80% { opacity: 1; transform: translateX(0) }
+  82% { opacity: .23; transform: translateX(-6px) }
+}
+@keyframes signal {
+  0%, 2%, 100% { opacity: 0; stroke-dashoffset: 23 }
+  2.4% { opacity: 1; stroke-dashoffset: 16 }
+  5.5% { opacity: 1; stroke-dashoffset: -75 }
+  5.7%, 96% { opacity: 0; stroke-dashoffset: -84 }
+}
+
+/* A fragment selects one still, even if the animation is enabled on the device. */
+svg:has(g:target) * { animation: none !important }
+svg:has(g:target) g[id^="scene-"] { opacity: 0 }
+svg:has(g:target) g[id^="scene-"]:target { opacity: 1 }
+svg:has(g:target) #group path[stroke-linecap="round"],
+svg:has(g:target) #align-focus, svg:has(g:target) #fit-supervise,
+svg:has(g:target) #infer-stream { opacity: 0 }
