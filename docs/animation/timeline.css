@@ -95,11 +95,3 @@ svg.compact { --step: 82px }
   5.5% { opacity: 1; stroke-dashoffset: -75 }
   5.7%, 96% { opacity: 0; stroke-dashoffset: -84 }
 }
-
-/* A fragment selects one still, even if the animation is enabled on the device. */
-svg:has(g:target) * { animation: none !important }
-svg:has(g:target) g[id^="scene-"] { opacity: 0 }
-svg:has(g:target) g[id^="scene-"]:target { opacity: 1 }
-svg:has(g:target) #group path[stroke-linecap="round"],
-svg:has(g:target) #align-focus, svg:has(g:target) #fit-supervise,
-svg:has(g:target) #infer-stream { opacity: 0 }

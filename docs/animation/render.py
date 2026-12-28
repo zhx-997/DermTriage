@@ -13,6 +13,7 @@ BUILD = ROOT / ".work" / "animation"
 SVG = "http://www.w3.org/2000/svg"
 XLINK = "http://www.w3.org/1999/xlink"
 SCENES = ("group", "align", "fit", "infer")
+TITLES = {"group": "教师分组", "align": "参照图对齐", "fit": "分支蒸馏", "infer": "学生推理"}
 
 
 def result(name):
@@ -75,7 +76,7 @@ class Artwork:
         self.defs = xml.SubElement(self.svg, tag("defs"))
         self.glyphs = {}
 
-    def layer(self, page, name, parent):
+    def layer(self, page, name, parent, *, still=False):
         # XeLaTeX has already laid out the labels. Keep glyphs as local vector paths.
         sheet = xml.fromstring(page.get_svg_image(text_as_path=True).encode())
         group = xml.SubElement(parent, tag("g"), id=name)
@@ -88,6 +89,8 @@ class Artwork:
             refs["#" + node.attrib["id"]] = "#" + self.glyphs[key]
         for node in list(sheet):
             if node.tag == tag("defs"):
+                continue
+            if still and name == "group" and node.get("stroke-linecap") == "round":
                 continue
             if node.tag == tag("use"):
                 href = f"{{{XLINK}}}href"
@@ -128,6 +131,18 @@ def animation(sheets, layout, width, height, filename):
     if tuple(chapters) != SCENES:
         raise ValueError("Incomplete animation")
     flow.save(filename)
+    # Separate stills avoid sharing playback state with the animated SVG in an image cache.
+    (HERE / "frames").mkdir(exist_ok=True)
+    suffix = "-mobile" if layout == "compact" else ""
+    for scene in SCENES:
+        frame = Artwork(TITLES[scene], "DermTriage 三教师分组蒸馏，" + TITLES[scene], width, height)
+        frame.layer(sheets[layout, "base"], "base", frame.svg)
+        for (variant, name), page in sheets.items():
+            if variant != layout or name.partition("-")[0] != scene:
+                continue
+            if name not in {"align-focus", "fit-supervise", "infer-stream"}:
+                frame.layer(page, name, frame.svg, still=True)
+        frame.save(f"frames/{scene}{suffix}.svg")
 
 
 def assemble():

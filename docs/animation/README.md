@@ -7,8 +7,8 @@
 ## 01　教师分组
 
 <picture>
-  <source media="(max-width: 700px)" srcset="distillation-mobile.svg#scene-group" />
-  <img src="distillation.svg#scene-group" width="1080" alt="三个教师同时向两组分配权重。第一组以两个卷积模型为主，PanDerm 占第二组权重的 75%。">
+  <source media="(max-width: 700px)" srcset="frames/group-mobile.svg" />
+  <img src="frames/group.svg" width="1080" alt="三个教师同时向两组分配权重。第一组以两个卷积模型为主，PanDerm 占第二组权重的 75%。">
 </picture>
 
 色带宽度表示各教师分配给两组的比例，条形长度表示组内归一化后的权重。例如，ConvNeXt-Small 分给第 1 组的系数为 0.9。该组的三个系数之和为 1.8，因此它在第 1 组均值中的权重为 50%。
@@ -16,8 +16,8 @@
 ## 02　参照图对齐
 
 <picture>
-  <source media="(max-width: 700px)" srcset="distillation-mobile.svg#scene-align" />
-  <img src="distillation.svg#scene-align" width="1080" alt="三行分别是三个教师的平均相似度向量。每列对应同一张参照图，绿色为正，橙色为负。">
+  <source media="(max-width: 700px)" srcset="frames/align-mobile.svg" />
+  <img src="frames/align.svg" width="1080" alt="三行分别是三个教师的平均相似度向量。每列对应同一张参照图，绿色为正，橙色为负。">
 </picture>
 
 每个教师分别提取输入图像和 6 张参照图的特征。计算余弦相似度后，每张输入图像得到一个 6 维向量。先对这个向量做中心化和 L2 归一化，再沿样本维求平均。绿色和橙色分别表示正值和负值，颜色深浅表示绝对值大小。
@@ -25,8 +25,8 @@
 ## 03　分支蒸馏
 
 <picture>
-  <source media="(max-width: 700px)" srcset="distillation-mobile.svg#scene-fit" />
-  <img src="distillation.svg#scene-fit" width="1080" alt="共享分支拟合总体平均相似度，两个分组分支分别拟合各自高于总体平均值的部分。每个分支有六个分量。">
+  <source media="(max-width: 700px)" srcset="frames/fit-mobile.svg" />
+  <img src="frames/fit.svg" width="1080" alt="共享分支拟合总体平均相似度，两个分组分支分别拟合各自高于总体平均值的部分。每个分支有六个分量。">
 </picture>
 
 共享目标取三个教师的平均值。两个分组目标取各自的组内均值减去总体均值，再逐项将负值置零。对同一张输入图像和同一个参照位置，两组至多有一组的目标为正。
@@ -36,8 +36,8 @@
 ## 04　学生推理
 
 <picture>
-  <source media="(max-width: 700px)" srcset="distillation-mobile.svg#scene-infer" />
-  <img src="distillation.svg#scene-infer" width="1080" alt="导出模型接收 224 × 224 的 RGB 图像，由 MobileNetV3-Large 提取特征，经全局池化和二分类头输出 MEL 分数。">
+  <source media="(max-width: 700px)" srcset="frames/infer-mobile.svg" />
+  <img src="frames/infer.svg" width="1080" alt="导出模型接收 224 × 224 的 RGB 图像，由 MobileNetV3-Large 提取特征，经全局池化和二分类头输出 MEL 分数。">
 </picture>
 
 导出时移除蒸馏投影层。学生网络将 960 维池化特征直接送入二分类头，MEL 分数取 softmax 的第二列。图中的特征平面和连线示意计算顺序，实际网络定义见 [models.py](../../derm/models.py)。

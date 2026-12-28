@@ -5,8 +5,8 @@ DermTriage 用三个教师模型训练一个轻量级皮肤镜图像分类器。
 [分步图解](docs/animation/README.md) · [分组实现](derm/grouped.py) · [训练与推理](docs/run.md) · [实验结果](docs/experiments.md)
 
 <picture>
-  <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/animation/distillation-mobile.svg#scene-group" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/animation/distillation.svg#scene-group" />
+  <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/animation/frames/group-mobile.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/animation/frames/group.svg" />
   <source media="(max-width: 700px)" srcset="docs/animation/distillation-mobile.svg" />
   <img src="docs/animation/distillation.svg" width="1080" alt="三教师分组蒸馏动画。ConvNeXt-Small、ConvNeXt-Tiny 和 PanDerm 按权重分成两组，通过六张参照图对齐特征。一个共享分支和两个分组分支只用于训练，推理时仅保留学生模型。">
 </picture>
