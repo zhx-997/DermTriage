@@ -5,7 +5,8 @@ from pathlib import Path
 import torch
 
 from derm.grouped import decompose, profile, routing
-from derm.models import student
+from derm.data import read_image, transform
+from derm.models import digest, student
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -96,3 +97,43 @@ class StudyChecks(unittest.TestCase):
         for epoch in run["history"]:
             for name in ["labels", "cnn_logits", "shared", "private", "orthogonal"]:
                 self.assertGreater(epoch["terms"][name], 0)
+
+    def test_averaged_group_targets(self):
+        summary = read("results/grouped_profile_means.json")
+        run = read("results/grouped_training.json")
+        teachers = run["grouping"]["teachers"]
+        self.assertEqual(summary["teacher_order"], [t["kind"] for t in teachers])
+        self.assertEqual(summary["images"], run["images"])
+        means = torch.tensor(summary["teacher_mean"], dtype=torch.float64)
+        targets = torch.tensor(summary["target_mean"], dtype=torch.float64)
+        mix = routing([t["reliability"] for t in teachers], [t["groups"] for t in teachers]).double()
+        self.assertEqual(means.shape, (len(teachers), run["grouping"]["anchors"]))
+        shared, first, second = mix @ means
+        torch.testing.assert_close(shared, targets[0], atol=1e-6, rtol=0)
+        # The two deviations have opposite signs for each input. Recover their
+        # signed means from mean positive parts without applying ReLU after averaging.
+        torch.testing.assert_close(second - shared, -1.5 * (first - shared), atol=1e-7, rtol=0)
+        torch.testing.assert_close(targets[1] - targets[2] / 1.5, first - shared, atol=2e-6, rtol=0)
+        self.assertTrue((targets[1:] >= 0).all())
+
+    def test_student_response_maps(self):
+        training = read("results/student_spatial_rms.json")
+        sample = read("docs/application/phantom.json")
+        self.assertEqual(training["images"], read("results/grouped_training.json")["images"])
+        self.assertEqual(sample["images"], 1)
+        for report in (training, sample):
+            shapes = [(f["index"], f["channels"], f["width"]) for f in report["features"]]
+            self.assertEqual(shapes, [(1, 16, 112), (3, 24, 56), (6, 40, 28), (12, 112, 14), (16, 960, 7)])
+            values = torch.tensor([f["response"] for f in report["features"]])
+            self.assertEqual(values.shape, (5, 7, 7))
+            self.assertTrue((values >= 0).all())
+            self.assertTrue((values.amax(dim=(1, 2)) == 100).all())
+
+    def test_rendered_input(self):
+        sample = read("docs/application/phantom.json")
+        image = ROOT / "docs/application/phantom.png"
+        self.assertEqual(digest(image), sample["image_sha256"])
+        tensor = read_image(image, transform(False))
+        self.assertEqual(tensor.shape, (3, 224, 224))
+        self.assertTrue(torch.isfinite(tensor).all())
+        self.assertTrue(0 <= sample["mel_score"] <= 1)

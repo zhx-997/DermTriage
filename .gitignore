@@ -11,5 +11,10 @@ runs/
 *.csv
 *.jpg
 *.png
+!docs/application/phantom.png
+!docs/application/workstation.jpg
+!docs/application/contact.jpg
+!docs/application/field.jpg
+!docs/application/output.jpg
 *.zip
 .env*

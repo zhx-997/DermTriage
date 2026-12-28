@@ -12,8 +12,20 @@ ROOT = HERE.parents[1]
 BUILD = ROOT / ".work" / "animation"
 SVG = "http://www.w3.org/2000/svg"
 XLINK = "http://www.w3.org/1999/xlink"
-SCENES = ("group", "align", "fit", "infer")
-TITLES = {"group": "教师分组", "align": "参照图对齐", "fit": "分支蒸馏", "infer": "学生推理"}
+SCENES = ("align", "group", "fit", "infer")
+TITLES = {"align": "特征提取", "group": "教师分组", "fit": "分支蒸馏", "infer": "模型推理"}
+MOTION_ONLY = {"align-focus", "align-selected", "align-scan", "fit-supervise",
+               "fit-epoch-one", "infer-cursor"}
+PAINT = {
+    "#1361c0": ("#1051b1", "#166bc7", "#2e99d7"),
+    "#008d92": ("#007c89", "#09a4ab", "#5dcfd0"),
+    "#d36720": ("#bd511d", "#df7726", "#f4a54c"),
+    "#cd4083": ("#bf3377", "#e6669c", "#f7a3bf"),
+    "#744bc8": ("#553bb0", "#8063dc", "#b29cf8"),
+    "#2584cc": ("#1660b8", "#2493df", "#6ed9fa"),
+    "#e7b19a": ("#ffd7bc", "#eab195", "#dc987c"),
+    "#7e3d32": ("#4c232b", "#864437", "#ac624a"),
+}
 
 
 def result(name):
@@ -33,11 +45,38 @@ def prepare():
         raise ValueError("Update the routing diagram for this new set of weights")
     if summary["target_order"] != ["shared", "group_1", "group_2"] or summary["anchors"] != 6:
         raise ValueError("The animation shows three branches and six reference images")
+    if training["images"] != 12 or [row["epoch"] for row in training["history"]] != [1, 2]:
+        raise ValueError("The two captioned epochs refer to the 12-image prototype")
+    with (BUILD / "epochs.csv").open("w", newline="", encoding="ascii") as stream:
+        writer = csv.writer(stream)
+        fields = ["shared", "private", "orthogonal"]
+        writer.writerow(fields)
+        for row in training["history"]:
+            writer.writerow([f"{row['terms'][key]:.4f}" for key in fields])
     with (BUILD / "profiles.csv").open("w", newline="", encoding="ascii") as stream:
         writer = csv.writer(stream)
         writer.writerow(["small", "tiny", "vit", "shared", "first", "second"])
         for row in zip(*summary["teacher_mean"], *summary["target_mean"], strict=True):
             writer.writerow([f"{value:.6f}" for value in row])
+    spatial = result("student_spatial_rms.json")
+    features = spatial["features"]
+    shapes = [(f["index"], f["channels"], f["width"]) for f in features]
+    if spatial["images"] != training["images"] or shapes != [(1, 16, 112), (3, 24, 56), (6, 40, 28),
+                                                             (12, 112, 14), (16, 960, 7)]:
+        raise ValueError("The five displayed feature shapes must match the student trace")
+    maps = []
+    for feature in features:
+        grid = feature["response"]
+        if len(grid) != 7 or any(len(row) != 7 for row in grid):
+            raise ValueError("Expected one pooled 7 x 7 grid per feature layer")
+        data = [cell for row in grid for cell in row]
+        if min(data) < 0 or max(data) != 100:
+            raise ValueError("Invalid relative feature amplitude")
+        maps.append(data)
+    with (BUILD / "spatial.csv").open("w", newline="", encoding="ascii") as stream:
+        writer = csv.writer(stream)
+        writer.writerow([f"f{s['index']}" for s in features])
+        writer.writerows(zip(*maps, strict=True))
     development = result("ablation.json")["e56"]["development"]
     intervals = development["patient_bootstrap"]["paired_delta_auroc_95"]
     with (BUILD / "effects.csv").open("w", newline="", encoding="ascii") as stream:
@@ -75,6 +114,21 @@ class Artwork:
         xml.SubElement(self.svg, tag("desc"), id="description").text = description
         self.defs = xml.SubElement(self.svg, tag("defs"))
         self.glyphs = {}
+        self.paints = {}
+
+    def color(self, fill):
+        if fill not in self.paints:
+            key = f"paint{len(self.paints)}"
+            if fill in {"#e7b19a", "#7e3d32"}:
+                gradient = xml.SubElement(self.defs, tag("radialGradient"), id=key,
+                                          cx="42%", cy="45%", r="65%")
+            else:
+                gradient = xml.SubElement(self.defs, tag("linearGradient"), id=key,
+                                          x1="0%", y1="50%", x2="100%", y2="50%")
+            for pct, value in zip(("0%", "65%", "100%"), PAINT[fill], strict=True):
+                xml.SubElement(gradient, tag("stop"), offset=pct, **{"stop-color": value})
+            self.paints[fill] = f"url(#{key})"
+        return self.paints[fill]
 
     def layer(self, page, name, parent, *, still=False):
         # XeLaTeX has already laid out the labels. Keep glyphs as local vector paths.
@@ -90,7 +144,7 @@ class Artwork:
         for node in list(sheet):
             if node.tag == tag("defs"):
                 continue
-            if still and name == "group" and node.get("stroke-linecap") == "round":
+            if still and name == "group" and node.get("stroke-linecap") == "round" and node.get("stroke") == "#ffffff":
                 continue
             if node.tag == tag("use"):
                 href = f"{{{XLINK}}}href"
@@ -98,6 +152,8 @@ class Artwork:
                 node.attrib.pop("data-text", None)
             elif node.tag != tag("path"):
                 raise ValueError(f"Unexpected drawing primitive {node.tag}")
+            elif node.get("fill") in PAINT:
+                node.set("fill", self.color(node.get("fill")))
             group.append(node)
 
     def save(self, filename):
@@ -140,7 +196,7 @@ def animation(sheets, layout, width, height, filename):
         for (variant, name), page in sheets.items():
             if variant != layout or name.partition("-")[0] != scene:
                 continue
-            if name not in {"align-focus", "fit-supervise", "infer-stream"}:
+            if name not in MOTION_ONLY:
                 frame.layer(page, name, frame.svg, still=True)
         frame.save(f"frames/{scene}{suffix}.svg")
 
@@ -152,8 +208,8 @@ def assemble():
         raise ValueError("Duplicate layer name")
     with pymupdf.open(BUILD / "story.pdf") as pdf:
         sheets = dict(zip(names, pdf, strict=True))
-        animation(sheets, "wide", 1080, 550, "distillation.svg")
-        animation(sheets, "compact", 540, 600, "distillation-mobile.svg")
+        animation(sheets, "wide", 1120, 630, "distillation.svg")
+        animation(sheets, "compact", 600, 752, "distillation-mobile.svg")
         for name, width, height in [("effects", 1080, 353), ("effects-mobile", 540, 414)]:
             page = sheets["plot", name]
             if abs(page.rect.width-width) > .1 or abs(page.rect.height-height) > .1:

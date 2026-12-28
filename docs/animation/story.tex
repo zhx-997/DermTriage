@@ -1,5 +1,5 @@
-% XeLaTeX and TikZ. Each sheet is one registered, transparent SVG layer.
-% Build with render.py, which supplies the CSV files from the public results.
+% XeLaTeX/TikZ source for the project demonstration.
+% render.py assembles the sheets, paints the gradients and exports both layouts.
 \RequirePackage{fix-cm}
 \documentclass[tikz,border=0pt]{standalone}
 \usepackage{amsmath,amssymb}
@@ -8,45 +8,59 @@
 \usepackage{pgfplotstable}
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{arrows.meta,calc}
-\setmainfont{TeXGyreTermesX-Regular.otf}[BoldFont=TeXGyreTermesX-Bold.otf]
-\setCJKmainfont{SimSun}[AutoFakeBold=2.5]
+\setsansfont{Microsoft YaHei}
 \setCJKsansfont{Microsoft YaHei}
-\setsansfont{Segoe UI}[BoldFont=Segoe UI Semibold]
-\definecolor{paper}{HTML}{FCFDFE}
-\definecolor{ink}{HTML}{132C46}
-\definecolor{secondary}{HTML}{475E74}
-\definecolor{light}{HTML}{CFDBE4}
-\definecolor{rule}{HTML}{A2B4C5}
-\definecolor{blue}{HTML}{2553A3}
-\definecolor{jade}{HTML}{00796F}
-\definecolor{rust}{HTML}{AF4C27}
-\definecolor{supervision}{HTML}{B62C36}
-\definecolor{mist}{HTML}{EDF3F8}
-\definecolor{ice}{HTML}{E6F3F1}
-\definecolor{tan}{HTML}{F9EFE6}
+\setmainfont{Times New Roman}
+\setCJKmainfont{Microsoft YaHei}
+\definecolor{ink}{HTML}{102D55}
+\definecolor{secondary}{HTML}{445D79}
+\definecolor{brand}{HTML}{254784}
+\definecolor{aqua}{HTML}{66C6E5}
+\definecolor{blue}{HTML}{005BAC}
+\definecolor{jade}{HTML}{008577}
+\definecolor{rust}{HTML}{CB5A1B}
+\definecolor{violet}{HTML}{6C49B8}
+\definecolor{pink}{HTML}{CA4284}
+\definecolor{active}{HTML}{4472C4}
+\definecolor{tab}{HTML}{E7E7E7}
+\definecolor{fold}{HTML}{B6B8BA}
+\definecolor{foldactive}{HTML}{2D5496}
+\definecolor{mist}{HTML}{EBF3FC}
+\definecolor{ice}{HTML}{E8F7F4}
+\definecolor{tan}{HTML}{FFF3E8}
+\definecolor{border}{HTML}{C4D8EC}
+\definecolor{surface}{HTML}{F5F9FE}
+\definecolor{light}{HTML}{D2E1EF}
+\definecolor{tileblue}{HTML}{1361C0}
+\definecolor{tileteal}{HTML}{008D92}
+\definecolor{tileorange}{HTML}{D36720}
+\definecolor{tilepink}{HTML}{CD4083}
+\definecolor{tileviolet}{HTML}{744BC8}
+\definecolor{skin}{HTML}{E7B19A}
+\definecolor{pigment}{HTML}{7E3D32}
+\definecolor{lens}{HTML}{2584CC}
+\definecolor{warm}{HTML}{FFDF77}
+\definecolor{hot}{HTML}{E74732}
 \newcommand{\sz}[1]{\fontsize{#1bp}{#1bp}\selectfont}
 \newcommand{\sans}[1]{\sffamily\sz{#1}}
-\newcommand{\headingfont}[1]{\sffamily\sz{#1}\bfseries}
+\newcommand{\boldface}[1]{\sffamily\sz{#1}\bfseries}
 \newcommand{\serif}[1]{\rmfamily\sz{#1}\bfseries}
 \tikzset{
   board/.style={x=1bp,y=-1bp,text=ink,
-    every node/.style={inner sep=0,outer sep=0,font=\sans{20}}},
-  wire/.style={line width=1.6bp,draw=ink},
-  go/.style={wire,-{Latex[length=8bp,width=6bp]}},
-  signal/.style={line width=2bp,draw=supervision,dash pattern=on 6bp off 4bp,
-    -{Latex[length=8bp,width=6bp]}},
-  hair/.style={draw=light,line width=1bp},
-  label/.style={anchor=west,text=secondary,font=\sans{18}},
-  note/.style={anchor=west,font=\sans{21}},
-  centerlabel/.style={text=secondary,font=\sans{18}},
-  junction/.style={circle,fill=ink,minimum size=5bp},
-  cell/.style={draw=ink,line width=1.5bp,minimum height=39bp,minimum width=206bp,
-               fill=paper,font=\headingfont{20},align=center}
+     every node/.style={inner sep=0pt,outer sep=0pt,font=\sans{20}}},
+  guide/.style={draw=light,line width=1bp},
+  axis/.style={draw=secondary,line width=1.2bp},
+  lead/.style={draw=blue,line width=2bp,-{Latex[length=9bp,width=7bp]}},
+  teach/.style={draw=blue,line width=2bp,dash pattern=on 5bp off 3bp,
+    -{Latex[length=8bp,width=7bp]}},
+  sub/.style={font=\sans{18},text=secondary},
+  strongtext/.style={font=\boldface{21}},
+  tick/.style={font=\sans{16},text=secondary}
 }
 \newwrite\layers
 \immediate\openout\layers=layers.csv
-\newcommand{\canvaswidth}{1080}
-\newcommand{\canvasheight}{550}
+\newcommand{\canvaswidth}{1120}
+\newcommand{\canvasheight}{630}
 \newcommand{\formatname}{wide}
 \newenvironment{plate}[1]{%
   \immediate\write\layers{\formatname,#1}%
@@ -55,375 +69,462 @@
   \path[use as bounding box] (0,0) rectangle (\canvaswidth,\canvasheight);
   \end{tikzpicture}}
 
-\newcommand{\heading}[4]{%
-  \node[anchor=west,font=\serif{27},text=#4] at (#1,42) {#2};
-  \node[anchor=west,font=\headingfont{22},text=#4] at (#1+46,41) {#3};}
+% The project wordmark occupies the same position as the competition masthead.
+\newcommand{\identity}[3]{%
+  \begin{scope}[shift={(#1,#2)},scale=#3,transform shape]
+    \fill[brand] (0,54)--(25,0)--(37,0)--(61,54)--(49,54)--(31,12)--(12,54)--cycle;
+    \fill[brand] (24,38)--(28,29)--(43,29)--(47,38)--cycle;
+    \fill[brand] (65,54)--(65,22)--(75,15)--(75,54)--cycle;
+    \fill[aqua] (65,0)--(76,0)--(76,7)--(65,14)--cycle;
+    \node[anchor=west,font=\boldface{24},text=brand] at (88,13) {智慧识肤};
+    \node[anchor=west,font=\boldface{17},text=blue] at (88,44) {DermTriage};
+  \end{scope}}
+\newcommand{\navitem}[5]{%
+  \fill[#3] (0,#1)--(157,#1)--(157,#1+107)--(136,#1+127)--(0,#1+127)--cycle;
+  \fill[#4] (157,#1+107)--(140,#1+110)--(136,#1+127)--cycle;
+  \node[font=\boldface{21},text=#5] at (76,#1+62) {#2};}
+\newcommand{\desktop}[4]{%
+  \navitem{#1}{#2}{active}{foldactive}{white}
+  \node[anchor=west,font=\boldface{32},text=black] at (258,50) {#3};
+  \draw[border,line width=2bp] (406,32)--(406,68);
+  \node[anchor=west,font=\boldface{32},text=blue] at (429,50) {#4};}
+\newcommand{\card}[4]{%
+  \fill[border!40!white,rounded corners=12bp] (#1+1,#2+4) rectangle (#1+#3+1,#2+#4+4);
+  \draw[draw=border,fill=surface,line width=1.3bp,rounded corners=12bp] (#1,#2) rectangle (#1+#3,#2+#4);}
+\newcommand{\banner}[5]{%
+  \fill[#4,rounded corners=10bp] (#1,#2) rectangle (#1+#3,#2+42);
+  \node[font=\boldface{21},text=white] at (#1+#3/2,#2+21) {#5};}
+\newcommand{\arrowbar}[3]{%
+  \begin{scope}[shift={(#1,#2)},scale=#3]
+    \fill[lens] (0,-6)--(16,-6)--(16,-13)--(31,0)--(16,13)--(16,6)--(0,6)--cycle;
+  \end{scope}}
+\newcommand{\summaryline}[2]{%
+  \fill[blue] (181,553) rectangle (187,590);
+  \node[anchor=west,text=blue,font=\boldface{21}] at (200,571) {#1};
+  \node[anchor=west,text=ink,font=\sans{20}] at (313,571) {#2};}
+\newcommand{\stagebar}{\fill[active,rounded corners=2bp] (179,612) rectangle (1096,616);}
 
-\newcommand{\footer}[2]{%
-  \node[anchor=west,font=\headingfont{20},text=jade] at (38,507) {#1};
-  \draw[rule,line width=1bp] (145,494) -- (145,520);
-  \node[note] at (166,507) {#2};}
-
-% Each teacher contributes one vertical unit. The split follows q_ik.
-\newcommand{\ribbon}[4]{%
-  \path[fill=#4!40!paper,draw=#4!50!paper,line width=.6bp]
-    (264,#1) .. controls (464,#1) and (512,#2) .. (712,#2)
-    -- (712,#2+#3) .. controls (512,#2+#3) and (464,#1+#3) .. (264,#1+#3) -- cycle;
-  \draw[#4,line width=2bp] (264,#1+#3/2)
-    .. controls (464,#1+#3/2) and (512,#2+#3/2) .. (712,#2+#3/2);
-  \draw[white,line width=4bp,line cap=round] (264,#1+#3/2)
-    .. controls (464,#1+#3/2) and (512,#2+#3/2) .. (712,#2+#3/2);}
-\newcommand{\routes}{%
-  \ribbon{372.6}{251.6}{7.6}{rust}
-  \ribbon{213.4}{345}{7.6}{blue}
-  \ribbon{319.8}{352.6}{15.2}{jade}
-  \ribbon{259}{190.8}{60.8}{jade}
-  \ribbon{145}{122.4}{68.4}{blue}
-  \ribbon{380.2}{367.8}{68.4}{rust}}
-\newcommand{\routeports}{%
-  \fill[blue] (712,122.4) rectangle (727,190.8);
-  \fill[jade] (712,190.8) rectangle (727,251.6);
-  \fill[rust] (712,251.6) rectangle (727,259.2);
-  \fill[blue] (712,345) rectangle (727,352.6);
-  \fill[jade] (712,352.6) rectangle (727,367.8);
-  \fill[rust] (712,367.8) rectangle (727,436.2);}
-\newcommand{\teacher}[4]{%
-  \path[fill=#2] (249,#1-38) rectangle (264,#1+38);
-  \node[anchor=west,font=\serif{24},text=#2] at (38,#1-12) {#3};
-  \node[anchor=west,font=\sz{21},text=secondary] at (38,#1+17) {#4};}
-\newcommand{\groupweights}[5]{%
-  \node[anchor=west,font=\headingfont{22}] at (755,#1) {#2};
-  \foreach \val/\col/\dy in {#3/blue/34,#4/jade/61,#5/rust/88}{
-    \path[fill=mist] (755,#1+\dy-6) rectangle (944,#1+\dy+6);
-    \path[fill=\col] (755,#1+\dy-6) rectangle (755+1.89*\val,#1+\dy+6);
-    \node[anchor=east,text=\col,font=\serif{21}] at (1040,#1+\dy) {\val\%};
-  }}
-\begin{document}
-\begin{plate}{base}
-  \fill[paper] (0,0) rectangle (1080,550);
-  \draw[hair] (36,78) -- (1044,78) (36,467) -- (1044,467);
-  \heading{40}{01}{教师分组}{secondary}
-  \heading{305}{02}{参照图对齐}{secondary}
-  \heading{570}{03}{分支蒸馏}{secondary}
-  \heading{835}{04}{学生推理}{secondary}
-\end{plate}
-
-\begin{plate}{group}
-  \heading{40}{01}{教师分组}{jade}
-  \node[label] at (38,108) {教师与分配比例};
-  \node[centerlabel] at (488,108) {色带宽度表示分配系数};
-  \node[label] at (755,108) {归一化后的组内权重};
-  \routes
-  \teacher{183}{blue}{ConvNeXt-Small}{$0.9\ :\ 0.1$}
-  \teacher{297}{jade}{ConvNeXt-Tiny}{$0.8\ :\ 0.2$}
-  \teacher{410.6}{rust}{PanDerm Base}{$0.1\ :\ 0.9$}
-  \routeports
-  \groupweights{154}{第 1 组\quad $m_1$}{50.00}{44.44}{5.56}
-  \groupweights{333}{第 2 组\quad $m_2$}{8.33}{16.67}{75.00}
-  \footer{软分组}{每个教师都参与两组计算。第 1 组以卷积网络为主，第 2 组中 PanDerm 占 75\%。}
-\end{plate}
-\begin{plate}{group-progress}
-  \fill[jade] (36,76) rectangle (252,80);
-\end{plate}
-
-% All numbers on the next two plates are aggregate statistics, never individual predictions.
-\pgfplotstableread[col sep=comma]{profiles.csv}\profiles
-\newcommand{\simrow}[5]{%
-  \node[anchor=west,font=\serif{24},text=#2] at (38,#1-12) {#3};
-  \node[anchor=west,font=\sz{20},text=secondary] at (38,#1+19) {$\overline{z}_{#4}$};
-  \node[label] at (77,#1+18) {12 张图像均值};
-  \foreach \x [count=\j from 0] in {345,472,599,726,853,980}{
-    \pgfplotstablegetelem{\j}{#5}\of{\profiles}
-    \edef\vnum{\pgfplotsretval}
-    \pgfmathtruncatemacro{\tint}{min(92,7+280*abs(\vnum))}
-    \ifdim\vnum pt<0pt\def\shadecolor{rust}\else\def\shadecolor{jade}\fi
-    \ifnum\tint>56\def\fg{white}\else\def\fg{ink}\fi
-    \path[fill=\shadecolor!\tint!paper] (\x-58,#1-39) rectangle (\x+58,#1+39);
-    \node[font=\sz{22},text=\fg] at (\x,#1)
-      {$\pgfmathprintnumber[fixed,precision=3,fixed zerofill,showpos]{\vnum}$};
-  }}
-\begin{plate}{align}
-  \heading{305}{02}{参照图对齐}{jade}
-  \node[label] at (38,114) {教师相似度向量};
-  \foreach \x [count=\j] in {345,472,599,726,853,980}{
-    \node[font=\sz{23},text=ink] at (\x,113) {$a_{\j}$};
-  }
-  \simrow{187}{blue}{ConvNeXt-Small}{1}{small}
-  \simrow{296}{jade}{ConvNeXt-Tiny}{2}{tiny}
-  \simrow{405}{rust}{PanDerm Base}{3}{vit}
-  \footer{特征对齐}{每列对应一张参照图。先对每张图像的 6 个相似度做中心化与归一化，再按列求均值。}
-\end{plate}
-\begin{plate}{align-focus}
-  \draw[jade,line width=2.5bp] (282,139) rectangle (408,453);
-  \fill[jade] (333,131) -- (357,131) -- (345,140) -- cycle;
-\end{plate}
-\begin{plate}{align-progress}
-  \fill[jade] (300,76) rectangle (516,80);
-\end{plate}
-
-% Targets are averaged only after computing both positive residuals for each image.
-\newcommand{\targetscale}[4]{%
-  \node[anchor=west,font=\headingfont{22},text=#2] at (#1-137,114) {#3};
-  \node[anchor=east,font=\sz{22},text=#2] at (#1+137,114) {$#4$};
-  \foreach \dy in {-60,-30,30,60}{
-    \draw[hair] (#1-140,224+\dy) -- (#1+140,224+\dy);
-  }
-  \draw[rule,line width=1.2bp] (#1-140,224) -- (#1+140,224);
-  \foreach \offset [count=\j] in {-115,-69,-23,23,69,115}{
-    \node[font=\sz{17},text=secondary] at (#1+\offset,146) {$a_{\j}$};
-  }}
-\newcommand{\targetbars}[3]{%
-  \foreach \offset [count=\j from 0] in {-115,-69,-23,23,69,115}{
-    \pgfplotstablegetelem{\j}{#3}\of{\profiles}
-    \edef\vnum{\pgfplotsretval}
-    \path[fill=#2] (#1+\offset-14,224) rectangle (#1+\offset+14,224-400*\vnum);
-  }}
-\begin{plate}{fit}
-  \heading{570}{03}{分支蒸馏}{jade}
-  \targetscale{202}{blue}{共享目标}{c}
-  \targetscale{540}{jade}{第 1 组目标}{(m_1-c)_+}
-  \targetscale{878}{rust}{第 2 组目标}{(m_2-c)_+}
-  \node[anchor=east,font=\sz{16},text=secondary] at (55,164) {$0.15$};
-  \node[anchor=east,font=\sz{16},text=secondary] at (55,224) {$0$};
-  \node[anchor=east,font=\sz{16},text=secondary] at (55,284) {$-0.15$};
-  \foreach \x/\clr/\j in {202/blue/0,540/jade/1,878/rust/2}{
-    \draw[signal] (\x,292) -- (\x,323);
-    \node[cell,draw=\clr,text=\clr,fill=\clr!6!paper] at (\x,343) {学生分支\quad $u_{\j}$};
-    \draw[go] (\x,383) -- (\x,363);
-  }
-  \draw[wire] (202,383) -- (878,383) (540,383) -- (540,401);
-  \node[junction] at (540,383) {};
-  \node[cell,minimum width=484bp,minimum height=44bp] at (540,423)
-    {线性投影\quad $960 \rightarrow 18$\qquad 拆分为 $3 \times 6$ 维};
-  \footer{特征监督}{逐图计算共享目标与两组正偏差。柱高为 12 张图像的均值，红色虚线表示监督方向。}
-\end{plate}
-\begin{plate}{fit-shared}
-  \targetbars{202}{blue}{shared}
-\end{plate}
-\begin{plate}{fit-first}
-  \targetbars{540}{jade}{first}
-\end{plate}
-\begin{plate}{fit-second}
-  \targetbars{878}{rust}{second}
-\end{plate}
-\begin{plate}{fit-supervise}
-  \foreach \x in {202,540,878}{\fill[supervision] (\x,292) circle[radius=3.6bp];}
-\end{plate}
-\begin{plate}{fit-progress}
-  \fill[jade] (565,76) rectangle (781,80);
-\end{plate}
-
-% Feature maps here denote the layers of the network, not measured activations.
-\newcommand{\plane}[5]{%
-  \begin{scope}[shift={(#1,#2)}]
-    \path[draw=#5,fill=#5!12!paper,line width=1.6bp]
-      (0,0) -- (#3,-#3*.42) -- (#3,#4-#3*.42) -- (0,#4) -- cycle;
-    \foreach \i in {.25,.5,.75}{
-      \draw[#5!38!paper,line width=.85bp] (0,#4*\i) -- (#3,#4*\i-#3*.42);
-      \draw[#5!38!paper,line width=.85bp] (#3*\i,-#3*.42*\i) -- (#3*\i,#4-#3*.42*\i);
+% Original clinical schematic. No image pixels or patient identifiers are embedded.
+\newcommand{\spot}[4]{%
+  \begin{scope}[shift={(#1,#2)},scale=#3,rotate=#4]
+    \path[fill=skin] (0,0) circle[radius=44];
+    \fill[brown!35!skin] plot[smooth cycle,tension=.72] coordinates {
+       (-26,-10) (-22,-20) (-7,-22) (1,-29) (16,-23) (18,-12)
+       (28,-2) (20,9) (17,21) (1,25) (-14,19) (-27,13) (-22,4)};
+    \fill[pigment] plot[smooth cycle,tension=.78] coordinates {
+       (-22,-10) (-16,-19) (-8,-17) (3,-24) (12,-20) (14,-9)
+       (24,-1) (16,9) (14,18) (1,19) (-14,14) (-23,10) (-17,3)};
+    \fill[ink!55!pigment] plot[smooth cycle,tension=.72] coordinates {
+       (-12,-7) (-6,-13) (6,-15) (9,-4) (16,0) (7,10) (-4,11) (-16,4)};
+    \foreach \x/\y/\r in {-22/-14/1.9,-17/-24/1,-27/3/1.5,24/-8/1.6,12/21/1.4,21/15/1.1,0/-18/1.7,-7/18/1.1,-17/12/1.2,12/-11/1.5}{
+      \fill[pigment!65!black] (\x,\y) circle[radius=\r];
     }
   \end{scope}}
-\begin{plate}{infer}
-  \heading{835}{04}{学生推理}{jade}
-  \node[label] at (40,115) {导出模型};
-  \node[anchor=west,font=\serif{24}] at (137,116) {student.pt};
-  \node[anchor=east,font=\headingfont{21},text=jade] at (1040,115) {4,204,594 个参数};
-  \draw[go] (187,254) -- (267,254);
-  \draw[go] (531,254) -- (610,254);
-  \draw[go] (682,254) -- (775,254);
-  \node[font=\headingfont{22}] at (115,386) {输入图像};
-  \node[font=\sz{21},text=secondary] at (115,421) {$224\times224\times3$};
-  \node[font=\serif{25}] at (400,386) {MobileNetV3-Large};
-  \node[centerlabel] at (400,421) {特征提取};
-  \node[font=\headingfont{22}] at (647,386) {全局池化};
-  \node[centerlabel] at (647,421) {960 维特征};
-  \node[font=\headingfont{22}] at (904,386) {二分类头};
-  \node[centerlabel] at (904,421) {输出 MEL 分数};
-  \footer{独立推理}{保留学生网络和二分类头。教师、参照图和训练投影层均不参与推理。}
-\end{plate}
-\begin{plate}{infer-input}
-  \plane{50}{217}{83}{109}{rust}
-  \plane{73}{217}{83}{109}{jade}
-  \plane{96}{217}{83}{109}{blue}
-\end{plate}
-\begin{plate}{infer-features}
-  \foreach \x in {279,293,307}{\plane{\x}{205}{64}{126}{blue}}
-  \foreach \x in {375,387,399,411}{\plane{\x}{220}{46}{88}{jade}}
-  \foreach \x in {449,458,467,476,485,494}{\plane{\x}{232}{29}{56}{ink}}
-\end{plate}
-\begin{plate}{infer-pool}
-  \foreach \j in {0,...,9}{
-    \path[fill=jade!18!paper,draw=jade,line width=1.3bp]
-      (624,178+15.5*\j) rectangle (670,190+15.5*\j);
-  }
-\end{plate}
-\begin{plate}{infer-scores}
-  \foreach \dy in {205,303}{
-    \foreach \j in {0,1,2,3}{
-      \draw[blue!50!paper,line width=1.4bp] (793,190+43*\j) -- (902,\dy);
+\newcommand{\scopeimage}[3]{%
+  \begin{scope}[shift={(#1,#2)},scale=#3]
+    \draw[brand,line width=15bp,line cap=round] (37,37)--(68,68);
+    \draw[lens,line width=10bp,line cap=round] (42,42)--(67,67);
+    \fill[brand] (0,0) circle[radius=54];
+    \fill[lens] (0,0) circle[radius=52];
+    \fill[white] (0,0) circle[radius=46];
+    \spot{0}{0}{1}{0}
+    \draw[white,line width=1.7bp] (-36,-19) .. controls (-32,-27) and (-27,-32) .. (-18,-36);
+  \end{scope}}
+\newcommand{\featureplane}[5]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \fill[#5!70!black] (0,0)--(8,3)--(8,#4+3)--(0,#4)--cycle;
+    \fill[#5!25!white] (0,0)--(#3,-#3*.42)--(#3+8,-#3*.42+3)--(8,3)--cycle;
+    \path[fill=#5,draw=#5!82!black,line width=.8bp] (8,3)--(#3+8,-#3*.42+3)
+      --(#3+8,#4-#3*.42+3)--(8,#4+3)--cycle;
+    \draw[white,line width=.7bp] (9,#4+2)--(9,4)--(#3+7,-#3*.42+4);
+  \end{scope}}
+\newcommand{\encoder}[3]{%
+  \begin{scope}[shift={(#1,#2)},scale=#3]
+    \foreach \x in {0,20,40}{\featureplane{\x}{-22}{32}{62}{tileblue}}
+    \foreach \x in {85,102,119}{\featureplane{\x}{-19}{26}{50}{tileteal}}
+    \foreach \x in {160,175,190}{\featureplane{\x}{-12}{20}{35}{tileviolet}}
+    \foreach \x in {222,235}{\featureplane{\x}{-9}{13}{23}{tilepink}}
+  \end{scope}}
+\newcommand{\patchgrid}[3]{%
+  \begin{scope}[shift={(#1,#2)},scale=#3]
+    \foreach \v/\clr in {0/tileblue,62/tileteal,124/tileviolet}{
+      \foreach \a in {0,...,3}{
+        \foreach \b in {0,...,3}{
+          \pgfmathtruncatemacro{\tone}{38+mod(\a+2*\b,4)*17}
+          \fill[\clr!\tone!white,rounded corners=2bp] (\v+14*\a,14*\b-27) rectangle ++(12,12);
+        }
+      }
     }
-  }
-  \foreach \j in {0,1,2,3}{
-    \path[draw=blue,fill=mist,line width=1.8bp] (793,190+43*\j) circle[radius=11bp];
-  }
-  \path[draw=secondary,line width=2bp,fill=paper] (902,205) circle[radius=15bp];
-  \path[draw=jade,line width=2bp,fill=ice] (902,303) circle[radius=15bp];
-  \node[anchor=west,font=\serif{21},text=secondary] at (934,205) {non-MEL};
-  \node[anchor=west,font=\serif{21},text=jade] at (934,303) {MEL};
-\end{plate}
-\begin{plate}{infer-stream}
-  \draw[jade,line width=4bp,line cap=round] (187,254) -- (257,254);
-  \draw[jade,line width=4bp,line cap=round] (531,254) -- (600,254);
-  \draw[jade,line width=4bp,line cap=round] (682,254) -- (765,254);
-\end{plate}
-\begin{plate}{infer-progress}
-  \fill[jade] (830,76) rectangle (1046,80);
-\end{plate}
+    \foreach \p in {0,1,2,3,4,5}{\fill[tilepink] (202,9*\p-27) rectangle ++(44,7);}
+    \draw[lead] (184,0)--(199,0);
+  \end{scope}}
 
-% Portrait layout. Keep the coefficients and scores at a readable size.
-\renewcommand{\canvaswidth}{540}
-\renewcommand{\canvasheight}{600}
-\renewcommand{\formatname}{compact}
-\newcommand{\mobilehead}[3]{%
-  \node[anchor=west,font=\serif{30},text=jade] at (24,39) {#1};
-  \node[anchor=west,font=\headingfont{25}] at (74,38) {#2};
-  \fill[jade] (#3,36) rectangle (#3+39,41);}
-\newcommand{\mobilefoot}[2]{%
-  \node[anchor=west,font=\sans{20}] at (25,538) {#1};
-  \node[anchor=west,font=\sans{20}] at (25,571) {#2};}
-\newcommand{\mobprogress}{\fill[jade] (24,71) rectangle (516,75);}
-\newcommand{\mobteacher}[4]{%
-  \node[font=\serif{20},text=#3] at (#1,103) {#2};
-  \node[font=\sz{20}] at (#1,134) {#4};}
-\newcommand{\mobweights}[5]{%
-  \node[font=\headingfont{20}] at (#1,354) {#2};
-  \foreach \val/\col/\dy in {#3/blue/388,#4/jade/431,#5/rust/474}{
-    \fill[mist] (#1-105,\dy-7) rectangle (#1+20,\dy+7);
-    \fill[\col] (#1-105,\dy-7) rectangle (#1-105+1.25*\val,\dy+7);
-    \node[anchor=east,font=\serif{19},text=\col] at (#1+105,\dy) {\val\%};
+\pgfplotstableread[col sep=comma]{profiles.csv}\profiles
+\pgfplotstableread[col sep=comma]{epochs.csv}\traininghistory
+\newcommand{\readloss}[1]{%
+  \pgfplotstablegetelem{#1}{shared}\of{\traininghistory}\edef\sharedloss{\pgfplotsretval}%
+  \pgfplotstablegetelem{#1}{private}\of{\traininghistory}\edef\grouploss{\pgfplotsretval}%
+  \pgfplotstablegetelem{#1}{orthogonal}\of{\traininghistory}\edef\orthloss{\pgfplotsretval}}
+\newcommand{\zrow}[5]{%
+  \foreach \j in {0,...,5}{
+    \pgfplotstablegetelem{\j}{#4}\of{\profiles}\edef\vnum{\pgfplotsretval}
+    \pgfmathtruncatemacro{\strength}{min(93,9+260*abs(\vnum))}
+    \ifdim\vnum pt<0pt\def\col{rust}\else\def\col{blue}\fi
+    \ifnum\strength>52\def\fg{white}\else\def\fg{ink}\fi
+    \fill[\col!\strength!white,rounded corners=4bp] (#1+\j*#3-#3/2+1.2,#2-23)
+       rectangle (#1+\j*#3+#3/2-1.2,#2+23);
+    \node[font=\sans{#5},text=\fg] at (#1+\j*#3,#2)
+      {\pgfmathprintnumber[fixed,precision=3,fixed zerofill]{\vnum}};
   }}
+\newcommand{\refnumbers}[3]{%
+  \foreach \j in {1,...,6}{\node[text=blue,font=\sz{19}] at (#1+\j*#3-#3,#2) {$a_{\j}$};}}
+\newcommand{\anchorline}[3]{%
+  \fill[tileorange,rounded corners=2bp] (#1-#3/2+2,#2) rectangle (#1+#3/2-2,#2+5);}
+
+\begin{document}
 \begin{plate}{base}
-  \fill[paper] (0,0) rectangle (540,600);
-  \draw[hair] (24,73) -- (516,73) (24,505) -- (516,505);
-  \foreach \x in {324,375,426,477}{\fill[light] (\x,36) rectangle (\x+39,41);}
+  \fill[white] (0,0) rectangle (1120,630);
+  \identity{16}{23}{1.03}
+  \node[anchor=east,text=brand,font=\boldface{21}] at (1095,49) {AiCOMP 2026};
+  \fill[tab!55!white] (0,96) rectangle (158,630);
+  \navitem{105}{特征提取}{tab}{fold}{black}
+  \navitem{235}{教师分组}{tab}{fold}{black}
+  \navitem{365}{分支蒸馏}{tab}{fold}{black}
+  \navitem{495}{模型推理}{tab}{fold}{black}
+  \fill[light] (179,612) rectangle (1096,616);
 \end{plate}
-\begin{plate}{group}
-  \mobilehead{01}{教师分组}{324}
-  \mobteacher{118}{ConvNeXt-Small}{blue}{$0.9:0.1$}
-  \mobteacher{287}{ConvNeXt-Tiny}{jade}{$0.8:0.2$}
-  \mobteacher{456}{PanDerm Base}{rust}{$0.1:0.9$}
-  \begin{scope}[x={(0,-.35bp)},y={(1.48bp,0)},shift={(200,-102.7)}]
-    \routes
-    \routeports
-    \foreach \y/\col in {183/blue,297/jade,410.6/rust}{
-      \fill[\col] (243,\y-38) rectangle (264,\y+38);
-    }
-  \end{scope}
-  \mobweights{133}{第 1 组\quad $m_1$}{50.00}{44.44}{5.56}
-  \mobweights{398}{第 2 组\quad $m_2$}{8.33}{16.67}{75.00}
-  \mobilefoot{色带宽度表示各教师分给两组的权重。}{组内归一化后，PanDerm 在第 2 组占 75\%。}
-\end{plate}
-\begin{plate}{group-progress}\mobprogress\end{plate}
-\newcommand{\mobrow}[5]{%
-  \node[anchor=west,font=\serif{23},text=#2] at (28,#1-52) {#3};
-  \node[anchor=east,font=\sz{22},text=secondary] at (510,#1-52) {$\overline{z}_{#4}$};
-  \foreach \x [count=\j from 0] in {65,147,229,311,393,475}{
-    \pgfplotstablegetelem{\j}{#5}\of{\profiles}
-    \edef\vnum{\pgfplotsretval}
-    \pgfmathtruncatemacro{\tint}{min(92,7+280*abs(\vnum))}
-    \ifdim\vnum pt<0pt\def\shadecolor{rust}\else\def\shadecolor{jade}\fi
-    \ifnum\tint>56\def\fg{white}\else\def\fg{ink}\fi
-    \path[fill=\shadecolor!\tint!paper] (\x-38,#1-26) rectangle (\x+38,#1+26);
-    \node[font=\sz{18},text=\fg] at (\x,#1)
-      {$\pgfmathprintnumber[fixed,precision=3,fixed zerofill,showpos]{\vnum}$};
-  }}
 \begin{plate}{align}
-  \mobilehead{02}{参照图对齐}{375}
-  \foreach \x [count=\j] in {65,147,229,311,393,475}{
-    \node[font=\sz{22},text=ink] at (\x,107) {$a_{\j}$};
+  \desktop{105}{特征提取}{核心技术}{三个教师对齐图像特征}
+  \card{179}{102}{211}{422}
+  \card{423}{102}{283}{422}
+  \card{739}{102}{357}{422}
+  \banner{179}{102}{211}{tileblue}{皮肤镜输入}
+  \banner{423}{102}{283}{tileblue}{冻结教师网络}
+  \banner{739}{102}{357}{tileblue}{6 维相似度向量}
+  \scopeimage{277}{231}{1.32}
+  \node[sub] at (284,335) {输入图像示意};
+  \draw[guide] (194,355)--(375,355);
+  \node[strongtext,text=blue] at (284,382) {6 张固定参照图};
+  \foreach \i/\x/\y/\ang in {1/224/419/8,2/284/419/72,3/344/419/148,4/224/479/190,5/284/479/260,6/344/479/305}{
+     \spot{\x}{\y}{.47}{\ang}
   }
-  \mobrow{203}{blue}{ConvNeXt-Small}{1}{small}
-  \mobrow{331}{jade}{ConvNeXt-Tiny}{2}{tiny}
-  \mobrow{459}{rust}{PanDerm Base}{3}{vit}
-  \mobilefoot{同一列对应同一张参照图。先逐图中心化和}{归一化，再对 12 张图像的相似度向量取均值。}
+  \foreach \y in {271,395}{\draw[guide] (439,\y)--(689,\y) (755,\y)--(1080,\y);}
+  \foreach \y in {209,333,457}{\arrowbar{392}{\y}{.91}\arrowbar{708}{\y}{.91}}
+  \node[strongtext,text=blue] at (564,171) {ConvNeXt-Small};
+  \node[strongtext,text=jade] at (564,296) {ConvNeXt-Tiny};
+  \node[strongtext,text=rust] at (564,420) {PanDerm Base};
+  \foreach \y in {178,302,426}{\refnumbers{775}{\y}{57}}
+  \zrow{775}{221}{57}{small}{16.4}
+  \zrow{775}{345}{57}{tiny}{16.4}
+  \zrow{775}{469}{57}{vit}{16.4}
+  \summaryline{参照对齐}{同一列对应同一张参照图。表中数值为 12 张训练图像归一化后的均值。}
+\end{plate}
+\begin{plate}{align-net1}\encoder{462}{220}{.79}\end{plate}
+\begin{plate}{align-net2}\encoder{483}{345}{.62}\end{plate}
+\begin{plate}{align-net3}\patchgrid{459}{472}{.86}\end{plate}
+\begin{plate}{align-scan}
+  \fill[aqua!70!white] (231,189) rectangle (323,195);
+  \fill[blue] (231,192) rectangle (323,194);
 \end{plate}
 \begin{plate}{align-focus}
-  \foreach \y in {203,331,459}{\draw[jade,line width=2bp] (25,\y-29) rectangle (105,\y+29);}
-  \fill[jade] (55,126) -- (75,126) -- (65,134) -- cycle;
+  \foreach \y in {248,372,496}{\anchorline{775}{\y}{57}}
+  \fill[tileorange] (769,154)--(781,154)--(775,162)--cycle;
 \end{plate}
-\begin{plate}{align-progress}\mobprogress\end{plate}
-\newcommand{\mobscale}[4]{%
-  \node[anchor=west,font=\headingfont{19},text=#2] at (25,#1-18) {#3};
-  \node[anchor=west,font=\sz{20}] at (25,#1+16) {$#4$};
-  \foreach \dy in {-39,39}{\draw[hair] (162,#1+\dy) -- (511,#1+\dy);}
-  \draw[rule,line width=1.4bp] (162,#1) -- (511,#1);}
-\newcommand{\mobbars}[3]{%
-  \foreach \x [count=\j from 0] in {190,248,306,364,422,480}{
+\begin{plate}{align-selected}
+  \draw[rust,line width=3bp] (224,419) circle[radius=24];
+\end{plate}
+\begin{plate}{align-progress}\stagebar\end{plate}
+
+% Ribbon width is proportional to q. The three sources share a 60-unit scale.
+\newcommand{\dtband}[4]{%
+  \path[fill=#4!48!white,draw=#4!60!white,line width=.6bp]
+    (0,#1) .. controls (155,#1) and (204,#2) .. (363,#2)
+    -- (363,#2+#3) .. controls (204,#2+#3) and (155,#1+#3) .. (0,#1+#3) -- cycle;
+  \draw[#4,line width=2bp] (0,#1+#3/2)
+    .. controls (155,#1+#3/2) and (204,#2+#3/2) .. (363,#2+#3/2);
+  \draw[white,line width=3.3bp,line cap=round] (0,#1+#3/2)
+    .. controls (155,#1+#3/2) and (204,#2+#3/2) .. (363,#2+#3/2);}
+\newcommand{\dtroutes}{%
+  \dtband{423}{274}{6}{rust}
+  \dtband{237}{403}{6}{blue}
+  \dtband{351}{409}{12}{jade}
+  \dtband{303}{226}{48}{jade}
+  \dtband{183}{172}{54}{blue}
+  \dtband{429}{421}{54}{rust}
+  \foreach \y/\col in {183/blue,303/jade,423/rust}{\fill[\col] (-12,\y) rectangle (0,\y+60);}
+  \foreach \y/\size/\col in {172/54/blue,226/48/jade,274/6/rust,403/6/blue,409/12/jade,421/54/rust}{
+    \fill[\col] (363,\y) rectangle (375,\y+\size);}}
+\newcommand{\dtteacher}[4]{%
+  \draw[draw=#2!42!white,fill=#2!6!white,rounded corners=8bp,line width=1bp]
+    (189,#1-44) rectangle (409,#1+44);
+  \node[font=\boldface{20},text=#2] at (299,#1-16) {#3};
+  \node[font=\sans{20},text=secondary] at (299,#1+17) {#4};}
+\newcommand{\dtweights}[5]{%
+  \node[font=\boldface{21},text=blue] at (964,#1) {#2};
+  \foreach \val/\col/\dy in {#3/blue/34,#4/jade/67,#5/rust/100}{
+    \fill[light!68!white,rounded corners=2bp] (854,#1+\dy-8) rectangle (992,#1+\dy+8);
+    \fill[\col,rounded corners=2bp] (854,#1+\dy-8) rectangle (854+1.38*\val,#1+\dy+8);
+    \node[anchor=east,font=\boldface{19},text=\col] at (1083,#1+\dy) {\val\%};}}
+\begin{plate}{group}
+  \desktop{235}{教师分组}{核心技术}{三教师软分组与权重分配}
+  \card{179}{102}{241}{422}
+  \card{839}{102}{257}{422}
+  \banner{179}{102}{241}{tileblue}{教师分配系数}
+  \banner{448}{102}{362}{tileblue}{权重分配路径}
+  \banner{839}{102}{257}{tileblue}{归一化组内权重}
+  \dtteacher{213}{blue}{ConvNeXt-Small}{0.9\quad /\quad 0.1}
+  \dtteacher{333}{jade}{ConvNeXt-Tiny}{0.8\quad /\quad 0.2}
+  \dtteacher{453}{rust}{PanDerm Base}{0.1\quad /\quad 0.9}
+  \begin{scope}[shift={(447,0)}]\dtroutes\end{scope}
+  \draw[guide] (852,331)--(1082,331);
+  \dtweights{181}{第 1 组\quad $m_1$}{50.00}{44.44}{5.56}
+  \dtweights{364}{第 2 组\quad $m_2$}{8.33}{16.67}{75.00}
+  \summaryline{组内权重}{两个卷积教师在第 1 组合计占 94.44\%，PanDerm 在第 2 组占 75.00\%。}
+\end{plate}
+\begin{plate}{group-progress}\stagebar\end{plate}
+
+\newcommand{\targetgrid}[4]{%
+  \card{#1-143}{102}{286}{246}
+  \banner{#1-143}{102}{286}{#2}{#3}
+  \node[font=\sz{21}] at (#1,171) {$#4$};
+  \draw[guide] (#1-120,200)--(#1+120,200) (#1-120,311)--(#1+120,311);
+  \draw[axis] (#1-120,255)--(#1+120,255);
+  \foreach \j in {1,...,6}{\node[text=ink,font=\sz{17}] at (#1-140+\j*40,330) {$a_{\j}$};}}
+\newcommand{\targetbars}[5]{%
+  \foreach \j in {0,...,5}{
     \pgfplotstablegetelem{\j}{#3}\of{\profiles}
     \edef\vnum{\pgfplotsretval}
-    \fill[#2] (\x-16,#1) rectangle (\x+16,#1-260*\vnum);
+    \fill[#2] (#1+\j*#5-#5*.34,#4) rectangle (#1+\j*#5+#5*.34,#4-365*\vnum);
   }}
+\newcommand{\dtloss}[4]{%
+  \fill[white] (310,546) rectangle (1094,596);
+  \node[anchor=west,text=blue,font=\boldface{20}] at (313,571) {#1};
+  \node[anchor=west,text=ink,font=\sans{20}] at (502,571) {共享项\quad #2};
+  \node[anchor=west,text=ink,font=\sans{20}] at (706,571) {分组项\quad #3};
+  \node[anchor=west,text=ink,font=\sans{20}] at (906,571) {正交项\quad #4};}
 \begin{plate}{fit}
-  \mobilehead{03}{分支蒸馏}{426}
-  \foreach \x [count=\j] in {190,248,306,364,422,480}{
-    \node[font=\sz{20}] at (\x,104) {$a_{\j}$};
+  \desktop{365}{分支蒸馏}{核心技术}{共享目标与两组正偏差}
+  \targetgrid{322}{tileblue}{共享目标}{c}
+  \targetgrid{637}{tileteal}{第 1 组目标}{\max(m_1-c,0)}
+  \targetgrid{953}{tileorange}{第 2 组目标}{\max(m_2-c,0)}
+  \foreach \x/\clr/\t in {322/blue/0,637/jade/1,953/rust/2}{
+    \draw[teach] (\x,351)--(\x,381);
+    \draw[draw=\clr,fill=\clr!8!white,line width=1.3bp,rounded corners=7bp]
+      (\x-120,382) rectangle (\x+120,428);
+    \node[text=\clr,font=\boldface{21}] at (\x,405) {学生分支\quad $u_{\t}$};
+    \draw[lead] (\x,448)--(\x,429);
   }
-  \mobscale{168}{blue}{共享分支}{c}
-  \mobscale{270}{jade}{第 1 组}{(m_1-c)_+}
-  \mobscale{372}{rust}{第 2 组}{(m_2-c)_+}
-  \node[cell,minimum width=474bp,minimum height=50bp] at (270,458)
-    {学生投影\quad $960 \rightarrow 18$\qquad $3\times 6$ 维};
-  \mobilefoot{柱高表示 12 张图像的平均监督目标。}{先逐图计算两组正偏差，再求样本均值。}
+  \draw[blue,line width=2bp] (322,448)--(953,448) (637,448)--(637,464);
+  \fill[blue] (637,448) circle[radius=3bp];
+  \fill[tileblue,rounded corners=9bp] (325,464) rectangle (949,519);
+  \node[font=\boldface{22},text=white] at (637,491) {学生特征 960 维\qquad 线性投影 18 维\qquad 3 个分支各 6 维};
+  \summaryline{加权损失}{}
 \end{plate}
-\begin{plate}{fit-shared}\mobbars{168}{blue}{shared}\end{plate}
-\begin{plate}{fit-first}\mobbars{270}{jade}{first}\end{plate}
-\begin{plate}{fit-second}\mobbars{372}{rust}{second}\end{plate}
-\begin{plate}{fit-progress}\mobprogress\end{plate}
-\begin{plate}{infer}
-  \mobilehead{04}{学生推理}{477}
-  \foreach \y in {179,282,384}{\draw[go] (126,\y) -- (126,\y+26);}
-  \node[anchor=west,font=\headingfont{22}] at (240,122) {输入图像};
-  \node[label] at (240,153) {$224\times224\times3$};
-  \node[anchor=west,font=\serif{24}] at (240,231) {MobileNetV3-Large};
-  \node[label] at (240,260) {提取图像特征};
-  \node[anchor=west,font=\headingfont{22}] at (240,329) {全局池化};
-  \node[label] at (240,361) {960 维特征};
-  \node[anchor=west,font=\headingfont{22}] at (240,437) {二分类头};
-  \node[label] at (240,466) {输出 MEL 分数};
-  \mobilefoot{导出的学生模型含 4,204,594 个参数。}{推理时不加载教师、参照图或投影层。}
+\begin{plate}{fit-shared}\targetbars{222}{tileblue}{shared}{255}{40}\end{plate}
+\begin{plate}{fit-first}\targetbars{537}{tileteal}{first}{255}{40}\end{plate}
+\begin{plate}{fit-second}\targetbars{853}{tileorange}{second}{255}{40}\end{plate}
+\begin{plate}{fit-supervise}
+  \foreach \x in {322,637,953}{\fill[lens] (\x,351) circle[radius=4bp];}
 \end{plate}
-\begin{plate}{infer-input}
-  \plane{88}{118}{48}{51}{rust}
-  \plane{105}{118}{48}{51}{jade}
-  \plane{122}{118}{48}{51}{blue}
-\end{plate}
-\begin{plate}{infer-features}
-  \foreach \x in {56,65,74}{\plane{\x}{224}{30}{47}{blue}}
-  \foreach \x in {112,120,128}{\plane{\x}{228}{22}{37}{jade}}
-  \foreach \x in {155,161,167,173}{\plane{\x}{233}{17}{24}{ink}}
-\end{plate}
-\begin{plate}{infer-pool}
-  \foreach \j in {0,...,9}{
-    \path[fill=jade!18!paper,draw=jade,line width=1.2bp]
-      (62+13*\j,324) rectangle (72+13*\j,366);
-  }
-\end{plate}
-\begin{plate}{infer-scores}
-  \foreach \dy in {426,474}{
-    \foreach \j in {0,1,2,3}{
-      \draw[blue!50!paper,line width=1.4bp] (75,417+22*\j) -- (175,\dy);
-    }
-  }
-  \foreach \j in {0,1,2,3}{\draw[blue,fill=mist,line width=1.6bp] (75,417+22*\j) circle[radius=7bp];}
-  \draw[secondary,fill=paper,line width=1.8bp] (175,426) circle[radius=10bp];
-  \draw[jade,fill=ice,line width=1.8bp] (175,474) circle[radius=10bp];
-\end{plate}
-\begin{plate}{infer-stream}
-  \foreach \y in {179,282,384}{\draw[jade,line width=4bp,line cap=round] (126,\y) -- (126,\y+18);}
-\end{plate}
-\begin{plate}{infer-progress}\mobprogress\end{plate}
+\begin{plate}{fit-epoch-one}\readloss{0}\dtloss{第 1 轮均值}{\sharedloss}{\grouploss}{\orthloss}\end{plate}
+\begin{plate}{fit-epoch-two}\readloss{1}\dtloss{第 2 轮均值}{\sharedloss}{\grouploss}{\orthloss}\end{plate}
+\begin{plate}{fit-progress}\stagebar\end{plate}
 
-% Paired AUROC differences share a zero line. No animation of measured effects.
+\pgfplotstableread[col sep=comma]{spatial.csv}\spatial
+% Relative RMS, normalized independently for each layer. One vector cell per spatial bin.
+\newcommand{\responsemap}[4]{%
+  \foreach \r in {0,...,6}{
+    \foreach \j in {0,...,6}{
+      \pgfmathtruncatemacro{\indexpos}{7*\r+\j}
+      \pgfplotstablegetelem{\indexpos}{#4}\of{\spatial}
+      \edef\energy{\pgfplotsretval}
+      \ifnum\energy<51
+        \pgfmathtruncatemacro{\value}{2*\energy}
+        \colorlet{mapfill}{aqua!\value!brand}
+      \else
+        \ifnum\energy<81
+          \pgfmathtruncatemacro{\value}{(\energy-50)*100/30}
+          \colorlet{mapfill}{warm!\value!aqua}
+        \else
+          \pgfmathtruncatemacro{\value}{5*(\energy-80)}
+          \colorlet{mapfill}{hot!\value!warm}
+        \fi
+      \fi
+      \fill[mapfill] (#1+\j*#3,#2+\r*#3) rectangle ++(#3+.1,#3+.1);
+    }}
+  \draw[border,line width=1bp] (#1,#2) rectangle ++(7*#3,7*#3);}
+\newcommand{\dtstack}[4]{%
+  \foreach \dx in {0,11,22}{
+    \featureplane{#1-43+\dx}{#2-.5*#3+8}{55}{#3}{#4}}}
+\newcommand{\dtstage}[6]{%
+  \dtstack{#1}{251}{#2}{#3}
+  \node[text=ink,font=\boldface{18}] at (#1,349) {#4};
+  \responsemap{#1-49}{374}{14}{#5}
+  \node[font=\sans{17},text=secondary] at (#1,495) {#6};}
+\begin{plate}{infer}
+  \desktop{495}{模型推理}{模型部署}{MobileNetV3-Large 独立推理}
+  \card{179}{102}{917}{422}
+  \banner{179}{102}{917}{tileblue}{学生网络\qquad 4,204,594 个参数\qquad 仅保留特征提取器与二分类头}
+  \foreach \x in {303,439,571,703,835,967}{\arrowbar{\x}{250}{.72}}
+  \scopeimage{240}{244}{.89}
+  \node[font=\boldface{18}] at (242,349) {输入示意};
+  \node[font=\sans{17}] at (242,389) {224 × 224};
+  \node[font=\sans{17}] at (242,417) {RGB};
+  \node[font=\sans{17},text=secondary] at (242,495) {输入尺寸};
+  \draw[guide] (316,365)--(316,506) (980,365)--(980,506);
+  \node[font=\boldface{18}] at (1035,349) {分类头};
+  \node[font=\sans{17},text=blue] at (1035,397) {960 维};
+  \node[font=\sans{17},text=blue] at (1035,426) {全局池化};
+  \node[font=\boldface{17},text=jade] at (1035,495) {MEL 分数};
+  \summaryline{响应分布}{下排为 12 张图像的特征响应均方根。各层独立归一化，暖色表示相对响应较高。}
+\end{plate}
+\begin{plate}{infer-f1}\dtstage{382}{126}{tileblue}{112 × 112}{f1}{16 通道}\end{plate}
+\begin{plate}{infer-f3}\dtstage{514}{106}{tileteal}{56 × 56}{f3}{24 通道}\end{plate}
+\begin{plate}{infer-f6}\dtstage{646}{86}{tileviolet}{28 × 28}{f6}{40 通道}\end{plate}
+\begin{plate}{infer-f12}\dtstage{778}{66}{tilepink}{14 × 14}{f12}{112 通道}\end{plate}
+\begin{plate}{infer-f16}\dtstage{910}{48}{tileorange}{7 × 7}{f16}{960 通道}\end{plate}
+\begin{plate}{infer-output}
+  \foreach \y in {222,277}{
+    \foreach \i in {0,...,3}{\draw[active,line width=1.4bp] (1005,205+30*\i)--(1061,\y);}
+  }
+  \foreach \i in {0,...,3}{\fill[lens] (1005,205+30*\i) circle[radius=8];}
+  \fill[tileteal] (1061,222) circle[radius=11];
+  \fill[tileorange] (1061,277) circle[radius=11];
+\end{plate}
+\begin{plate}{infer-cursor}
+  \draw[blue,line width=2.4bp,rounded corners=4bp] (328,369) rectangle (436,477);
+\end{plate}
+\begin{plate}{infer-progress}\stagebar\end{plate}
+
+% Narrow screens use the horizontal section markers from the technical talk.
+\renewcommand{\formatname}{compact}
+\renewcommand{\canvaswidth}{600}
+\renewcommand{\canvasheight}{752}
+\newcommand{\minitab}[4]{%
+  \fill[#3] (#1,78)--(#1+145,78)--(#1+145,121)--(#1+135,131)--(#1,131)--cycle;
+  \fill[#3!68!secondary] (#1+145,121)--(#1+136,122)--(#1+135,131)--cycle;
+  \node[text=#4,font=\boldface{20}] at (#1+71,104) {#2};}
+\newcommand{\minihead}[3]{%
+  \node[font=\boldface{25},text=blue,anchor=east] at (577,39) {#3};
+  \minitab{#1}{#2}{active}{white}}
+\newcommand{\mininote}[2]{%
+  \fill[blue] (24,661) rectangle (30,718);
+  \node[anchor=west,font=\sans{20}] at (47,673) {#1};
+  \node[anchor=west,font=\sans{20}] at (47,705) {#2};}
+\newcommand{\minibar}{\fill[active,rounded corners=2bp] (23,738) rectangle (577,743);}
+\begin{plate}{base}
+  \fill[white] (0,0) rectangle (600,752);
+  \identity{18}{17}{.79}
+  \minitab{4}{特征提取}{tab}{black}
+  \minitab{153}{教师分组}{tab}{black}
+  \minitab{302}{分支蒸馏}{tab}{black}
+  \minitab{451}{模型推理}{tab}{black}
+  \fill[light] (23,738) rectangle (577,743);
+\end{plate}
+\begin{plate}{align}
+  \minihead{4}{特征提取}{三教师特征对齐}
+  \card{23}{151}{554}{166}
+  \scopeimage{111}{219}{.84}
+  \node[font=\boldface{18},text=blue] at (110,293) {输入示意};
+  \arrowbar{197}{228}{.95}
+  \foreach \x/\ang in {266/22,320/69,374/150,428/214,482/277,536/340}{\spot{\x}{227}{.49}{\ang}}
+  \node[font=\boldface{19},text=blue] at (400,177) {6 张固定参照图};
+  \refnumbers{266}{277}{54}
+  \foreach \y/\col/\name/\field in {354/blue/ConvNeXt-Small/small,458/jade/ConvNeXt-Tiny/tiny,562/rust/PanDerm Base/vit}{
+    \node[font=\boldface{20},anchor=west,text=\col] at (28,\y) {\name};
+    \zrow{70}{\y+42}{92}{\field}{20}
+  }
+  \mininote{每列对应一张参照图，蓝色为正值，橙色为负值。}{图中为 12 张训练图像的归一化相似度均值。}
+\end{plate}
+\begin{plate}{align-net1}\encoder{421}{352}{.54}\end{plate}
+\begin{plate}{align-net2}\encoder{442}{456}{.45}\end{plate}
+\begin{plate}{align-net3}\patchgrid{420}{562}{.55}\end{plate}
+\begin{plate}{align-scan}
+  \fill[aqua] (82,195) rectangle (140,200);
+  \fill[blue] (82,198) rectangle (140,200);
+\end{plate}
+\begin{plate}{align-focus}
+  \foreach \y in {423,527,631}{\anchorline{70}{\y}{92}}
+\end{plate}
+\begin{plate}{align-selected}
+  \draw[rust,line width=3bp] (266,227) circle[radius=25];
+\end{plate}
+\begin{plate}{align-progress}\minibar\end{plate}
+
+\newcommand{\weightbox}[5]{%
+  \card{#1-130}{444}{260}{190}
+  \banner{#1-130}{444}{260}{tileblue}{#2}
+  \foreach \val/\col/\dy in {#3/blue/515,#4/jade/561,#5/rust/607}{
+    \fill[light] (#1-114,\dy-8) rectangle (#1+25,\dy+8);
+    \fill[\col] (#1-114,\dy-8) rectangle (#1-114+1.39*\val,\dy+8);
+    \node[font=\boldface{19},text=\col,anchor=east] at (#1+115,\dy) {\val\%};}}
+\begin{plate}{group}
+  \minihead{153}{教师分组}{三教师软分组}
+  \foreach \x/\col/\titletext/\ratio in {118/blue/ConvNeXt-Small/0.9:0.1,301/jade/ConvNeXt-Tiny/0.8:0.2,483/rust/PanDerm Base/0.1:0.9}{
+    \node[font=\boldface{18},text=\col] at (\x,169) {\titletext};
+    \node[font=\sans{20}] at (\x,201) {\ratio};
+  }
+  \begin{scope}[x={(0,-.50bp)},y={(1.52bp,0)},shift={(482,-135)}]
+    \dtroutes
+  \end{scope}
+  \weightbox{153}{第 1 组}{50.00}{44.44}{5.56}
+  \weightbox{447}{第 2 组}{8.33}{16.67}{75.00}
+  \mininote{色带宽度表示各教师的分配系数。}{组内归一化后，PanDerm 在第 2 组占 75\%。}
+\end{plate}
+\begin{plate}{group-progress}\minibar\end{plate}
+
+\newcommand{\minigrid}[4]{%
+  \card{24}{#1-61}{552}{122}
+  \node[anchor=west,text=#2,font=\boldface{20}] at (41,#1-17) {#3};
+  \node[anchor=west,font=\sz{18}] at (41,#1+20) {$#4$};
+  \foreach \dy in {-51,51}{\draw[guide] (194,#1+\dy)--(555,#1+\dy);}
+  \draw[axis] (194,#1)--(555,#1);}
+\newcommand{\miniloss}[4]{%
+  \fill[white] (30,657) rectangle (575,724);
+  \node[anchor=west,text=blue,font=\boldface{19}] at (45,672) {#1};
+  \node[anchor=west,font=\sans{19}] at (45,705) {共享项 #2\quad 分组项 #3\quad 正交项 #4};}
+\begin{plate}{fit}
+  \minihead{302}{分支蒸馏}{共享目标与分组正偏差}
+  \refnumbers{225}{157}{60}
+  \minigrid{238}{blue}{共享分支}{c}
+  \minigrid{373}{jade}{第 1 组分支}{\max(m_1-c,0)}
+  \minigrid{508}{rust}{第 2 组分支}{\max(m_2-c,0)}
+  \banner{24}{591}{552}{tileblue}{学生投影\quad $960 \rightarrow 18$\qquad 3 个分支各 6 维}
+  \fill[blue] (24,661) rectangle (30,718);
+\end{plate}
+\begin{plate}{fit-shared}\targetbars{225}{tileblue}{shared}{238}{60}\end{plate}
+\begin{plate}{fit-first}\targetbars{225}{tileteal}{first}{373}{60}\end{plate}
+\begin{plate}{fit-second}\targetbars{225}{tileorange}{second}{508}{60}\end{plate}
+\begin{plate}{fit-epoch-one}\readloss{0}\miniloss{第 1 轮加权损失均值}{\sharedloss}{\grouploss}{\orthloss}\end{plate}
+\begin{plate}{fit-epoch-two}\readloss{1}\miniloss{第 2 轮加权损失均值}{\sharedloss}{\grouploss}{\orthloss}\end{plate}
+\begin{plate}{fit-progress}\minibar\end{plate}
+
+\newcommand{\ministage}[6]{%
+  \begin{scope}[shift={(#1,300)},scale=.84]\dtstack{0}{0}{#2}{#3}\end{scope}
+  \node[font=\boldface{17}] at (#1,393) {#4};
+  \responsemap{#1-42}{421}{12}{#5}
+  \node[font=\sans{16},text=secondary] at (#1,531) {#6};}
+\begin{plate}{infer}
+  \minihead{451}{模型推理}{学生网络独立推理}
+  \card{20}{153}{560}{402}
+  \banner{20}{153}{560}{tileblue}{MobileNetV3-Large\qquad 4,204,594 个参数}
+  \node[font=\sans{19},text=blue] at (300,222) {输入 224 × 224 的 RGB 图像};
+  \mininote{五层特征响应均方根按各层峰值归一化。}{色块由 12 张训练图像汇总，暖色表示相对高值。}
+\end{plate}
+\begin{plate}{infer-f1}\ministage{84}{108}{tileblue}{112 × 112}{f1}{16 通道}\end{plate}
+\begin{plate}{infer-f3}\ministage{192}{92}{tileteal}{56 × 56}{f3}{24 通道}\end{plate}
+\begin{plate}{infer-f6}\ministage{300}{78}{tileviolet}{28 × 28}{f6}{40 通道}\end{plate}
+\begin{plate}{infer-f12}\ministage{408}{62}{tilepink}{14 × 14}{f12}{112 通道}\end{plate}
+\begin{plate}{infer-f16}\ministage{516}{48}{tileorange}{7 × 7}{f16}{960 通道}\end{plate}
+\begin{plate}{infer-output}
+  \banner{21}{588}{560}{tileteal}{960 维池化特征\qquad 二分类头\qquad MEL 分数}
+\end{plate}
+\begin{plate}{infer-cursor}
+  \draw[blue,line width=2.5bp,rounded corners=4bp] (38,417) rectangle (130,509);
+\end{plate}
+\begin{plate}{infer-progress}\minibar\end{plate}
+
+% Paired differences use the original ISIC 2020 evaluation data.
 \pgfplotstableread[col sep=comma]{effects.csv}\effectsdata
 \newcommand{\effectdata}[1]{%
   \pgfplotstablegetelem{#1}{low}\of{\effectsdata}\edef\lowerci{\pgfplotsretval}
@@ -436,20 +537,20 @@
   \foreach \v in {\lowerci,\upperci}{
     \draw[blue,line width=2bp] (#1+#2*\v,#3-8) -- (#1+#2*\v,#3+8);
   }
-  \draw[fill=blue,draw=paper,line width=1.8bp] (#1+#2*\pointdelta,#3) circle[radius=7bp];}
+  \draw[fill=blue,draw=white,line width=1.8bp] (#1+#2*\pointdelta,#3) circle[radius=7bp];}
 \newcommand{\change}[1]{\ifnum#1=0 0\else\pgfmathprintnumber[fixed,precision=0,showpos]{#1}\fi}
 \newcommand{\deltavalue}{\pgfmathprintnumber[fixed,precision=4,fixed zerofill,showpos]{\pointdelta}}
 \newcommand{\effectrow}[4]{%
   \effectdata{#1}
-  \node[anchor=west,font=\serif{22}] at (30,#2-12) {#3};
-  \node[label] at (30,#2+15) {#4};
+  \node[anchor=west,font=\boldface{22}] at (30,#2-12) {#3};
+  \node[sub,anchor=west] at (30,#2+15) {#4};
   \interval{410}{4500}{#2}
   \node[font=\sz{22}] at (716,#2) {$\deltavalue$};
   \node[font=\sz{23}] at (860,#2) {$\change{\tpchange}$};
   \node[font=\sz{23}] at (1000,#2) {$\change{\fpchange}$};}
 \newcommand{\effectaxis}[4]{%
   \foreach \t in {-0.04,-0.02,0.02,0.04}{
-    \draw[hair] (#1+#2*\t,#3) -- (#1+#2*\t,#4);
+    \draw[guide] (#1+#2*\t,#3) -- (#1+#2*\t,#4);
     \node[font=\sz{17},text=secondary] at (#1+#2*\t,#4+23) {$\pgfmathprintnumber[fixed,precision=2,showpos]{\t}$};
   }
   \draw[ink,line width=1.4bp,dash pattern=on 5bp off 3bp] (#1,#3) -- (#1,#4);
@@ -458,13 +559,15 @@
 \renewcommand{\canvaswidth}{1080}
 \renewcommand{\canvasheight}{353}
 \begin{plate}{effects}
-  \fill[paper] (0,0) rectangle (1080,353);
-  \node[anchor=west,font=\headingfont{21}] at (30,37) {消融对照};
-  \node[font=\headingfont{21}] at (410,37) {AUROC 差值与 95\% 置信区间};
-  \node[font=\headingfont{20}] at (716,37) {差值};
-  \node[font=\headingfont{20}] at (860,37) {检出变化};
-  \node[font=\headingfont{20}] at (1000,37) {误报变化};
-  \foreach \y in {68,148,228,308}{\draw[hair] (28,\y) -- (1052,\y);}
+  \fill[white] (0,0) rectangle (1080,353);
+  \fill[tileblue] (0,0) rectangle (1080,68);
+  \fill[surface] (0,148) rectangle (1080,228);
+  \node[anchor=west,font=\boldface{21},text=white] at (30,35) {消融对照};
+  \node[font=\boldface{21},text=white] at (410,35) {AUROC 差值与 95\% 置信区间};
+  \node[font=\boldface{20},text=white] at (716,35) {差值};
+  \node[font=\boldface{20},text=white] at (860,35) {检出变化};
+  \node[font=\boldface{20},text=white] at (1000,35) {误报变化};
+  \foreach \y in {148,228,308}{\draw[guide] (28,\y) -- (1052,\y);}
   \effectaxis{410}{4500}{68}{308}
   \effectrow{0}{108}{M1 $-$ M0}{分类蒸馏}
   \effectrow{1}{188}{M2 $-$ M1}{双教师特征}
@@ -474,17 +577,18 @@
 \renewcommand{\canvasheight}{414}
 \newcommand{\mobileresult}[3]{%
   \effectdata{#1}
-  \node[anchor=west,font=\serif{21},fill=paper,inner xsep=3bp] at (26,#2-34) {#3};
-  \node[anchor=east,font=\sz{20},fill=paper,inner xsep=3bp] at (305,#2-34) {$\deltavalue$};
+  \node[anchor=west,font=\serif{21},fill=white,inner xsep=3bp] at (26,#2-34) {#3};
+  \node[anchor=east,font=\sz{20},fill=white,inner xsep=3bp] at (305,#2-34) {$\deltavalue$};
   \interval{166}{2950}{#2}
   \node[font=\sz{22}] at (389,#2) {$\change{\tpchange}$};
   \node[font=\sz{22}] at (486,#2) {$\change{\fpchange}$};}
 \begin{plate}{effects-mobile}
-  \fill[paper] (0,0) rectangle (540,414);
-  \node[font=\headingfont{20}] at (166,34) {AUROC 差值与 95\% 置信区间};
-  \node[font=\headingfont{19}] at (389,34) {检出变化};
-  \node[font=\headingfont{19}] at (486,34) {误报变化};
-  \foreach \y in {64,165,266,367}{\draw[hair] (22,\y) -- (518,\y);}
+  \fill[white] (0,0) rectangle (540,414);
+  \fill[tileblue] (0,0) rectangle (540,64);
+  \node[font=\boldface{20},text=white] at (166,32) {AUROC 差值与 95\% 置信区间};
+  \node[font=\boldface{19},text=white] at (389,32) {检出变化};
+  \node[font=\boldface{19},text=white] at (486,32) {误报变化};
+  \foreach \y in {165,266,367}{\draw[guide] (22,\y) -- (518,\y);}
   \effectaxis{166}{2950}{64}{367}
   \mobileresult{0}{128}{M1 $-$ M0}
   \mobileresult{1}{229}{M2 $-$ M1}

@@ -1,17 +1,18 @@
 # 基于多教师分组蒸馏的黑色素瘤图像分类
 
-DermTriage 用三个教师模型训练一个轻量级皮肤镜图像分类器。学生网络通过一个共享分支和两个分组分支学习教师特征。推理时只运行 MobileNetV3-Large，输出单张图像的黑色素瘤（MEL）分数。
+DermTriage 用三个教师模型训练轻量级皮肤镜图像分类器。训练时，学生网络通过一个共享分支学习三个教师的平均响应，通过两个分组分支分别学习各组高于总体均值的部分。推理时只运行 MobileNetV3-Large，输出单张图像的黑色素瘤（MEL）分数。
 
-[分步图解](docs/animation/README.md) · [分组实现](derm/grouped.py) · [训练与推理](docs/run.md) · [实验结果](docs/experiments.md)
+[工作站仿真](docs/application/README.md) · [算法分步图解](docs/animation/README.md) · [分组实现](derm/grouped.py) · [训练与推理](docs/run.md) · [实验结果](docs/experiments.md)
 
 <picture>
-  <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/animation/frames/group-mobile.svg" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/animation/frames/group.svg" />
-  <source media="(max-width: 700px)" srcset="docs/animation/distillation-mobile.svg" />
-  <img src="docs/animation/distillation.svg" width="1080" alt="三教师分组蒸馏动画。ConvNeXt-Small、ConvNeXt-Tiny 和 PanDerm 按权重分成两组，通过六张参照图对齐特征。一个共享分支和两个分组分支只用于训练，推理时仅保留学生模型。">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/application/workstation.jpg" />
+  <source media="(max-width: 700px)" srcset="docs/application/workstation-mobile.webp" />
+  <img src="docs/application/workstation.webp" width="960" alt="皮肤镜工作站三维仿真。探头下降至硅胶仿体表面，镜内视野放大色斑，屏幕依次显示五层特征响应和未校准的 MEL 分数 0.0378。">
 </picture>
 
-*三教师原型，24 秒循环。相似度与分支目标取自 [12 张训练图像的汇总数据](results/grouped_profile_means.json)。[查看静态结构图](docs/grouped-distillation.svg)*
+**皮肤镜采集与推理演示**　[18 秒视频 · 1080p](docs/application/workstation.mp4?raw=true) · [高清静帧](docs/application/workstation.jpg) · [仿体输入与模型输出](docs/application/README.md)
+
+工作站、探头和硅胶仿体均为三维仿真。学生模型对这张[仿体图像](docs/application/phantom.png)做了一次前向计算，屏幕依次显示五层特征的响应分布和 MEL 分数 0.0378。该分数未经临床校准。
 
 ## 1. 分组蒸馏架构
 
@@ -20,6 +21,17 @@ DermTriage 用三个教师模型训练一个轻量级皮肤镜图像分类器。
 OrthKD 为两个教师各设置一个学生投影，并在两个投影之间施加正交约束。[原论文第 6.6 节](https://arxiv.org/html/2607.25545v1#S6.SS6)将多教师扩展列为后续研究方向。若直接扩展至 10 个教师并对所有投影两两施加约束，需要计算 45 对向量的余弦相似度。
 
 分组方案将投影数量与组数关联。固定为两组时，学生端始终保留三个训练分支，最多计算三对正交约束。教师端仍需对每个模型分别执行前向计算。
+
+<picture>
+  <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/animation/frames/align-mobile.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/animation/frames/align.svg" />
+  <source media="(max-width: 700px)" srcset="docs/animation/distillation-mobile.svg" />
+  <img src="docs/animation/distillation.svg" width="1120" alt="三教师分组蒸馏的四个阶段。三个教师用六张参照图对齐特征，按权重分成两组，监督一个共享分支和两个分组分支。导出的学生网络独立推理。">
+</picture>
+
+**三教师分组蒸馏**　[24 秒视频 · 1080p](docs/animation/method.mp4?raw=true) · [四幅分步图解](docs/animation/README.md) · [完整结构图](docs/grouped-distillation.svg)
+
+动画中的相似度、分支目标和学生特征响应取自 12 张训练图像的汇总结果。第三幕按训练轮次显示共享、分组和正交三项损失的加权均值。
 
 <details>
 <summary>展开网络结构图和张量维度</summary>
@@ -126,7 +138,7 @@ M2 和 M3 检出了相同的 47 张 MEL。加入正交约束后，70 张非 MEL 
 
 ## 4. 运行与验证
 
-使用 Python 3.11 或更高版本，在仓库根目录安装依赖并执行测试。测试覆盖分组计算、学生参数量和实验计数，无需下载图像或模型权重。
+使用 Python 3.11 或更高版本，在仓库根目录安装依赖并执行测试。测试覆盖分组计算、学生参数量、实验计数、特征统计和仿体输入，无需另行下载数据集或模型权重。
 
 ```bash
 python -m pip install -r requirements.txt
@@ -142,6 +154,6 @@ python -m derm.predict runs/grouped/student.pt data/image.jpg
 
 复用第 2 节的小规模配置时，将配置副本中的 `anchors` 设为 `6`，通过 `--config` 指定该副本，并将训练命令中的 `--device cuda` 替换为 `--device cpu --batch 4 --steps 3 --epochs 2 --workers 0`。
 
-仓库提供代码和汇总统计，不含原始图像、逐图预测与模型权重。PanDerm 的模型和代码采用 CC BY-NC-ND 4.0 许可，基础权重由原项目提供。
+仓库提供代码、汇总统计和仿真样本。训练与评估所用的原始皮肤镜图像、逐图预测和模型权重保存在本地。PanDerm 的模型和代码采用 CC BY-NC-ND 4.0 许可，基础权重由原项目提供。
 
 非 MEL 包括其他皮肤疾病。`mel_score` 未经临床概率校准，仅供图像分类研究使用。

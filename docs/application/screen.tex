@@ -1,0 +1,146 @@
+% Workstation monitor textures. The phantom is a rendered input, not a slide background.
+\RequirePackage{fix-cm}
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+\setmainfont{Segoe UI}
+\setCJKmainfont{Microsoft YaHei}
+\newfontfamily\digits{Segoe UI Semibold}
+\definecolor{blue}{HTML}{075BB3}
+\definecolor{navy}{HTML}{092D5A}
+\definecolor{ink}{HTML}{0B2649}
+\definecolor{muted}{HTML}{2B4967}
+\definecolor{line}{HTML}{C1D6E5}
+\definecolor{frost}{HTML}{ECF5FC}
+\definecolor{ice}{HTML}{70E1FA}
+\definecolor{sea}{HTML}{00877D}
+\definecolor{frame}{HTML}{0B2036}
+\definecolor{low}{HTML}{254DA4}
+\definecolor{mid}{HTML}{42BACC}
+\definecolor{warm}{HTML}{FFDE77}
+\definecolor{high}{HTML}{DF5926}
+\definecolor{purple}{HTML}{6E51BC}
+\definecolor{rose}{HTML}{C94B83}
+\newcommand{\sizept}[1]{\fontsize{#1bp}{#1bp}\selectfont}
+\newcommand{\boldpt}[1]{\bfseries\sizept{#1}}
+\newcommand{\maptile}[3]{%
+  \begin{scope}[shift={(#1,233)}]
+    \ifnum#2<#3
+      \foreach \k in {0,...,48}{
+        \pgfmathtruncatemacro{\idx}{#2*49+\k}
+        \pgfplotstablegetelem{\idx}{rms}\of\modeldata
+        \edef\v{\pgfplotsretval}
+        \pgfmathtruncatemacro{\rownum}{floor(\k/7)}
+        \pgfmathtruncatemacro{\colnum}{mod(\k,7)}
+        \ifnum\v<40
+           \pgfmathtruncatemacro{\p}{2.5*\v}
+           \colorlet{cell}{mid!\p!low}
+        \else\ifnum\v<74
+           \pgfmathtruncatemacro{\p}{100*(\v-40)/34}
+           \colorlet{cell}{warm!\p!mid}
+        \else
+           \pgfmathtruncatemacro{\p}{100*(\v-74)/26}
+           \colorlet{cell}{high!\p!warm}
+        \fi\fi
+        \fill[cell] (11*\colnum,11*\rownum) rectangle ++(11.1,11.1);
+      }
+    \else
+      \fill[frost] (0,0) rectangle (77,77);
+      \draw[step=11bp,line,very thin] (0,0) grid (77,77);
+    \fi
+    \pgfmathtruncatemacro{\firstrow}{#2*49}
+    \pgfplotstablegetelem{\firstrow}{width}\of\modeldata
+    \edef\sz{\pgfplotsretval}
+    \node[font=\digits\sizept{16},text=muted] at (38.5,95) {\sz\,×\,\sz};
+  \end{scope}}
+\newcommand{\pyramid}{%
+  \foreach \j/\paint/\h in {0/blue/56,1/sea/50,2/purple/44,3/rose/38,4/high/32}{
+    \begin{scope}[shift={(458+98.7*\j,271)}]
+      \foreach \dx in {0,10,20}{
+        \shade[left color=\paint!74!black,right color=\paint!82!white]
+          (8+\dx,-\h/2+6)--(49+\dx,-\h/2-9)--(49+\dx,\h/2-9)--(8+\dx,\h/2+6)--cycle;
+        \fill[\paint!48!black] (2+\dx,-\h/2+5)--(8+\dx,-\h/2+6)--(8+\dx,\h/2+6)
+          --(2+\dx,\h/2+5)--cycle;
+        \fill[\paint!32!white] (2+\dx,-\h/2+5)--(8+\dx,-\h/2+6)--(49+\dx,-\h/2-9)
+          --(43+\dx,-\h/2-10)--cycle;}
+      \pgfmathtruncatemacro{\firstrow}{\j*49}
+      \pgfplotstablegetelem{\firstrow}{width}\of\modeldata
+      \edef\sz{\pgfplotsretval}
+      \node[font=\digits\sizept{16},text=muted] at (38.5,57) {\sz\,×\,\sz};
+    \end{scope}}}
+\newcommand{\wordmark}{%
+  \begin{scope}[shift={(28,15)},scale=.71]
+    \fill[white] (0,54)--(25,0)--(37,0)--(61,54)--(49,54)--(31,12)--(12,54)--cycle;
+    \fill[white] (24,38)--(28,29)--(43,29)--(47,38)--cycle;
+    \fill[white] (65,54)--(65,22)--(75,15)--(75,54)--cycle;
+    \fill[ice] (65,0)--(76,0)--(76,7)--(65,14)--cycle;
+  \end{scope}
+  \node[anchor=west,text=white,font=\boldpt{24}] at (99,34) {智慧识肤};
+  \draw[white!55!blue,line width=1.1bp] (220,20)--(220,49);
+  \node[anchor=west,text=white,font=\digits\sizept{24}] at (242,34) {DermTriage};
+  \fill[ice] (731,35) circle[radius=5bp];
+  \node[text=white,anchor=east,font=\boldpt{19}] at (930,35) {三维仿真　硅胶仿体};}
+\newcommand{\monitor}[1]{%
+  \begin{tikzpicture}[x=1bp,y=-1bp,text=ink,
+     every node/.style={inner sep=0pt,outer sep=0pt,font=\sizept{18}}]
+    \fill[white] (0,0) rectangle (960,540);
+    \shade[left color=navy,right color=blue] (0,0) rectangle (960,70);
+    \wordmark
+    \fill[frame,rounded corners=8bp] (24,92) rectangle (424,517);
+    \node at (224,285) {\includegraphics[width=356bp,height=356bp]{phantom.png}};
+    \foreach \ax/\ay/\dx/\dy in {40/101/1/1,408/101/-1/1,40/469/1/-1,408/469/-1/-1}{
+      \draw[ice,line width=2.6bp] (\ax+20*\dx,\ay)--(\ax,\ay)--(\ax,\ay+20*\dy);}
+    \node[anchor=west,text=white,font=\digits\sizept{17}] at (46,490) {22 × 22 mm};
+    \draw[white,line width=2bp] (248,483)--(248,494) (328.91,483)--(328.91,494)
+          (248,489)--(328.91,489);
+    \node[anchor=east,text=white,font=\digits\sizept{17}] at (402,489) {5 mm};
+    \node[anchor=west,font=\boldpt{28}] at (457,112) {皮肤镜图像分类};
+    \node[anchor=east,text=blue,font=\digits\sizept{21}] at (930,113) {MobileNetV3-Large};
+    \node[anchor=west,text=muted,font=\boldpt{18}] at (458,153) {模型输入　224 × 224　RGB};
+    \draw[line,line width=1bp] (457,177)--(931,177);
+    \ifnum#1=0
+      \node[anchor=west,text=ink,font=\boldpt{19}] at (457,204) {学生网络};
+      \node[anchor=east,text=muted,font=\boldpt{17}] at (931,204) {五个尺度的特征图};
+      \pyramid
+    \else
+      \node[anchor=west,text=ink,font=\boldpt{19}] at (457,204) {特征响应};
+      \node[anchor=east,text=muted,font=\boldpt{17}] at (931,204) {均方根　逐层归一化};
+      \foreach \j in {0,...,4}{\maptile{458+98.7*\j}{\j}{#1}}
+    \fi
+    \draw[line,line width=1bp] (457,362)--(931,362);
+    \ifnum#1=6
+      \node[anchor=west,text=navy,font=\boldpt{25}] at (457,413) {MEL 分数};
+      \pgfplotstablegetelem{0}{score}\of\modeldata
+      \node[anchor=east,text=blue,font=\digits\sizept{64}] at (930,410) {\pgfplotsretval};
+      \node[anchor=west,text=muted,font=\boldpt{18}] at (457,482) {模型输出未经临床校准};
+      \node[anchor=east,text=sea,font=\boldpt{18}] at (930,482) {推理完成};
+    \else
+      \ifnum#1=0
+        \node[anchor=west,text=blue,font=\boldpt{28}] at (457,413) {仿体预览};
+        \node[anchor=east,text=sea,font=\boldpt{18}] at (930,413) {等待采集};
+      \else
+        \node[anchor=west,text=blue,font=\boldpt{28}] at (457,413) {提取图像特征};
+        \node[anchor=east,text=sea,font=\boldpt{18}] at (930,413) {已采集};
+      \fi
+      \foreach \k/\labeltext in {0/图像采集,1/特征提取,2/分类输出}{
+        \node[anchor=west,text=muted,font=\boldpt{18}] at (458+185*\k,482) {\labeltext};
+      }
+      \draw[muted,line width=1.5bp,->] (553,482)--(618,482);
+      \draw[muted,line width=1.5bp,->] (738,482)--(803,482);
+    \fi
+    \pgfresetboundingbox
+    \path[use as bounding box] (0,0) rectangle (960,540);
+  \end{tikzpicture}}
+
+\begin{document}
+\pgfplotstableread[col sep=comma]{screen.csv}\modeldata
+\monitor{0}
+\monitor{1}
+\monitor{2}
+\monitor{3}
+\monitor{4}
+\monitor{5}
+\monitor{6}
+\end{document}

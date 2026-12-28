@@ -1,97 +1,124 @@
-/* Four six-second chapters. Without motion the routing diagram stays visible. */
-#group path[stroke-linecap="round"], #align-focus, #fit-supervise, #infer-stream { opacity: 0 }
-svg { --step: 127px }
-svg.compact { --step: 82px }
+/* Four synchronized six-second sequences. Each focus indicator moves between cells in a single step. */
+#align-focus, #align-selected, #align-scan, #fit-supervise, #infer-cursor,
+#fit-epoch-one, #group path[stroke-linecap="round"][stroke="#ffffff"] { opacity: 0 }
+svg { --col: 57px; --layer: 132px; --travel: 78px }
+svg.compact { --col: 92px; --layer: 108px; --travel: 46px }
 @media (prefers-reduced-motion: no-preference) {
-  #scene-group { --phase: 0s }
-  #scene-align { --phase: -18s }
+  #scene-align { --phase: 0s }
+  #scene-group { --phase: -18s }
   #scene-fit   { --phase: -12s }
   #scene-infer { --phase: -6s }
   #scene-group, #scene-align, #scene-fit, #scene-infer {
-    animation: chapter 24s linear var(--phase) infinite;
+    animation: chapter 24s steps(1,end) var(--phase) infinite;
   }
-  #group-progress { transform-origin: 36px 78px }
-  #align-progress { transform-origin: 300px 78px }
-  #fit-progress   { transform-origin: 565px 78px }
-  #infer-progress { transform-origin: 830px 78px }
-  .compact #group-progress, .compact #align-progress, .compact #fit-progress,
-  .compact #infer-progress { transform-origin: 24px 73px }
   #group-progress, #align-progress, #fit-progress, #infer-progress {
+    transform-origin: 179px 614px;
     animation: progress 24s linear var(--phase) infinite;
   }
-  #align-focus, #fit-supervise, #infer-stream { opacity: 1 }
-  #group path[stroke-linecap="round"] {
+  .compact #group-progress, .compact #align-progress, .compact #fit-progress,
+  .compact #infer-progress { transform-origin: 23px 740px }
+  #align-focus, #align-selected, #align-scan, #fit-supervise, #infer-cursor { opacity: 1 }
+  #align-focus { animation: column 6s steps(1,end) infinite }
+  #align-selected { animation: reference 6s steps(1,end) infinite }
+  .compact #align-selected { animation-name: reference-strip }
+  #align-scan { animation: acquire 3s ease-in-out infinite }
+  #align-net1, #align-net2, #align-net3 { animation: encode 3s ease-in-out infinite }
+  #align-net2 { animation-delay: -.8s }
+  #align-net3 { animation-delay: -1.6s }
+  #group path[stroke-linecap="round"][stroke="#ffffff"] {
     opacity: 1;
-    stroke: #fff;
-    stroke-width: 3.7;
-    stroke-dasharray: 13 97;
-    animation: flow 1s linear infinite;
+    stroke-dasharray: 12 84;
+    animation: flow 1.2s linear infinite;
   }
-  #group path[stroke-linecap="round"]:nth-child(even) { animation-delay: -.36s }
-  #group path[stroke-linecap="round"]:nth-child(3n) { animation-delay: -.65s }
-  #align-focus { animation: scan 24s ease-in-out var(--phase) infinite }
+  #group path[stroke-linecap="round"]:nth-child(even) { animation-delay: -.4s }
+  #group path[stroke-linecap="round"]:nth-child(3n) { animation-delay: -.8s }
   #fit-shared, #fit-first, #fit-second {
-    transform-origin: 0 224px;
-    animation: grow 24s cubic-bezier(.2, .7, .2, 1) var(--phase) infinite;
+    transform-origin: 0 255px;
+    animation: grow 24s cubic-bezier(.16,.7,.25,1) var(--phase) infinite;
   }
   #fit-first  { animation-delay: -11.52s }
   #fit-second { animation-delay: -11.04s }
-  .compact #fit-shared { transform-origin: 0 168px }
-  .compact #fit-first { transform-origin: 0 270px }
-  .compact #fit-second { transform-origin: 0 372px }
+  .compact #fit-shared { transform-origin: 0 238px }
+  .compact #fit-first { transform-origin: 0 373px }
+  .compact #fit-second { transform-origin: 0 508px }
   #fit-supervise { animation: guide 1.2s ease-in-out infinite }
-  #infer-input, #infer-features, #infer-pool, #infer-scores {
-    animation: pass 24s ease-in-out var(--phase) infinite;
+  #fit-epoch-one { animation: epoch 6s steps(1,end) infinite }
+  #fit-epoch-two { animation: epoch 6s steps(1,end) -3s infinite }
+  #infer-f1, #infer-f3, #infer-f6, #infer-f12, #infer-f16, #infer-output {
+    animation: forward 24s ease-out var(--phase) infinite;
   }
-  #infer-features { animation-delay: -5.15s }
-  #infer-pool { animation-delay: -4.30s }
-  #infer-scores { animation-delay: -3.45s }
-  #infer-stream path {
-    stroke-dasharray: 17 92;
-    animation: signal 24s ease-in-out var(--phase) infinite;
+  #infer-f3 { animation-delay: -5.15s }
+  #infer-f6 { animation-delay: -4.30s }
+  #infer-f12 { animation-delay: -3.45s }
+  #infer-f16 { animation-delay: -2.60s }
+  #infer-output { animation-delay: -1.75s }
+  #infer-cursor {
+    animation: trace 6s steps(5,end) infinite, trace-visibility 6s steps(1,end) infinite;
   }
-  #infer-stream path:nth-child(2) { animation-delay: -5.15s }
-  #infer-stream path:nth-child(3) { animation-delay: -4.30s }
 }
 @keyframes chapter {
-  0%, 23.5% { opacity: 1 }
-  25%, 98.5% { opacity: 0 }
-  100% { opacity: 1 }
+  0%, 100% { opacity: 1 }
+  25% { opacity: 0 }
 }
 @keyframes progress {
-  0% { transform: scaleX(.025) }
-  24%, 96% { transform: scaleX(1) }
-  98%, 100% { transform: scaleX(.025) }
+  0%, 100% { transform:scaleX(.01) }
+  25%, 99% { transform:scaleX(1) }
 }
-@keyframes flow { to { stroke-dashoffset: -110 } }
-@keyframes scan {
-  0%, 3% { transform: translateX(0) }
-  4%, 7% { transform: translateX(var(--step)) }
-  8%, 11% { transform: translateX(calc(2 * var(--step))) }
-  12%, 15% { transform: translateX(calc(3 * var(--step))) }
-  16%, 19% { transform: translateX(calc(4 * var(--step))) }
-  20%, 25% { transform: translateX(calc(5 * var(--step))) }
-  26%, 100% { transform: translateX(0) }
+@keyframes column {
+  0% { transform:translateX(0) }
+  16.66666% { transform:translateX(var(--col)) }
+  33.33333% { transform:translateX(calc(2 * var(--col))) }
+  50% { transform:translateX(calc(3 * var(--col))) }
+  66.66666% { transform:translateX(calc(4 * var(--col))) }
+  83.33333% { transform:translateX(calc(5 * var(--col))) }
 }
+@keyframes reference {
+  0% { transform:translate(0,0) }
+  16.66666% { transform:translate(60px,0) }
+  33.33333% { transform:translate(120px,0) }
+  50% { transform:translate(0,60px) }
+  66.66666% { transform:translate(60px,60px) }
+  83.33333% { transform:translate(120px,60px) }
+}
+@keyframes reference-strip {
+  0% { transform:translateX(0) }
+  16.66666% { transform:translateX(54px) }
+  33.33333% { transform:translateX(108px) }
+  50% { transform:translateX(162px) }
+  66.66666% { transform:translateX(216px) }
+  83.33333% { transform:translateX(270px) }
+}
+@keyframes acquire {
+  0%,100% { opacity:.35; transform:translateY(0) }
+  50% { opacity:.85; transform:translateY(var(--travel)) }
+}
+@keyframes encode {
+  0%,100% { transform:translateX(-3px) }
+  45% { transform:translateX(4px) }
+}
+@keyframes flow { to { stroke-dashoffset:-96 } }
 @keyframes grow {
-  0%, 100% { transform: scaleY(0) }
-  4%, 90% { transform: scaleY(1) }
-  92% { transform: scaleY(0) }
+  0%, 100% { transform:scaleY(0) }
+  4%, 90% { transform:scaleY(1) }
+  92% { transform:scaleY(0) }
 }
 @keyframes guide {
-  0% { opacity: 0; transform: translateY(0) }
-  18% { opacity: 1 }
-  85% { opacity: 1 }
-  100% { opacity: 0; transform: translateY(26px) }
+  0% { opacity:0; transform:translateY(0) }
+  18%,85% { opacity:1 }
+  100% { opacity:0; transform:translateY(24px) }
 }
-@keyframes pass {
-  0%, 100% { opacity: .23; transform: translateX(-6px) }
-  2.5%, 80% { opacity: 1; transform: translateX(0) }
-  82% { opacity: .23; transform: translateX(-6px) }
+@keyframes epoch { 0% { opacity:1 } 50% { opacity:0 } }
+@keyframes forward {
+  0%,100% { opacity:.18 }
+  2.3%,75% { opacity:1 }
+  78% { opacity:.18 }
 }
-@keyframes signal {
-  0%, 2%, 100% { opacity: 0; stroke-dashoffset: 23 }
-  2.4% { opacity: 1; stroke-dashoffset: 16 }
-  5.5% { opacity: 1; stroke-dashoffset: -75 }
-  5.7%, 96% { opacity: 0; stroke-dashoffset: -84 }
+/* Highlight each feature map for 850 ms, then hide the cursor for classification. */
+@keyframes trace {
+  0% { transform:translateX(0) }
+  70.83333%,100% { transform:translateX(calc(5 * var(--layer))) }
+}
+@keyframes trace-visibility {
+  0% { opacity:1 }
+  70.83333%,100% { opacity:0 }
 }
