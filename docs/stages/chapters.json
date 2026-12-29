@@ -1,0 +1,90 @@
+[
+  {
+    "id": 0,
+    "name": "system",
+    "title": "分组蒸馏的训练与推理路径",
+    "file": "system.svg",
+    "states": 10,
+    "seconds": 20
+  },
+  {
+    "id": 1,
+    "name": "01-anchors",
+    "title": "按病灶抽样与固定参照图",
+    "file": "01-anchors.svg",
+    "states": 6,
+    "seconds": 9
+  },
+  {
+    "id": 2,
+    "name": "02-encoders",
+    "title": "三个教师如何编码同一张图",
+    "file": "02-encoders.svg",
+    "states": 3,
+    "seconds": 6
+  },
+  {
+    "id": 3,
+    "name": "03-alignment",
+    "title": "用参照图对齐不同网络的特征",
+    "file": "03-alignment.svg",
+    "states": 6,
+    "seconds": 9
+  },
+  {
+    "id": 4,
+    "name": "04-weights",
+    "title": "教师软分组与加权平均",
+    "file": "04-weights.svg",
+    "states": 9,
+    "seconds": 13.5
+  },
+  {
+    "id": 5,
+    "name": "05-targets",
+    "title": "共享目标与两组正偏差",
+    "file": "05-targets.svg",
+    "states": 6,
+    "seconds": 18
+  },
+  {
+    "id": 6,
+    "name": "06-projection",
+    "title": "学生投影与正交约束",
+    "file": "06-projection.svg",
+    "states": 6,
+    "seconds": 12
+  },
+  {
+    "id": 7,
+    "name": "07-update",
+    "title": "联合损失与反向传播",
+    "file": "07-update.svg",
+    "states": 6,
+    "seconds": 12
+  },
+  {
+    "id": 8,
+    "name": "08-input",
+    "title": "从采集视野到模型输入",
+    "file": "08-input.svg",
+    "states": 3,
+    "seconds": 6
+  },
+  {
+    "id": 9,
+    "name": "09-classifier",
+    "title": "学生特征提取与分类输出",
+    "file": "09-classifier.svg",
+    "states": 7,
+    "seconds": 10.5
+  },
+  {
+    "id": 10,
+    "name": "10-evaluation",
+    "title": "校准阈值与逐图配对评估",
+    "file": "10-evaluation.svg",
+    "states": 4,
+    "seconds": 10
+  }
+]

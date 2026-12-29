@@ -1,0 +1,163 @@
+% The diverging bars and the retained components use the same scale.
+\RequirePackage{fix-cm}
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\usepackage{pgfplotstable}
+\usepackage{amsmath}
+\pgfplotsset{compat=1.18}
+\setmainfont{Times New Roman}
+\setCJKmainfont{Microsoft YaHei}
+\newfontfamily\metric{Segoe UI Semibold}[Numbers=Monospaced]
+\definecolor{ink}{HTML}{102D55}
+\definecolor{sub}{HTML}{405C77}
+\definecolor{blue}{HTML}{075BB0}
+\definecolor{ice}{HTML}{F0F6FE}
+\definecolor{rulecolor}{HTML}{CCDDEF}
+\definecolor{first}{HTML}{007B76}
+\definecolor{second}{HTML}{B94B12}
+\definecolor{tealbar}{HTML}{008D92}
+\definecolor{orangebar}{HTML}{D36720}
+\definecolor{band}{HTML}{1361C0}
+\newcommand{\sz}[1]{\fontsize{#1bp}{#1bp}\selectfont}
+\newcommand{\bfsize}[1]{\bfseries\sz{#1}}
+\newcommand{\numberfont}[1]{\metric\sz{#1}}
+\newcommand{\boxarea}{%
+  \pgfresetboundingbox
+  \path[use as bounding box] (0,0) rectangle (\w,\h);}
+\tikzset{chart/.style={x=1bp,y=-1bp,text=ink,every node/.style={inner sep=0pt,outer sep=0pt}},
+          slim/.style={draw=rulecolor,line width=1bp}}
+\newcommand{\setupplot}[1]{%
+  \def\compact{#1}
+  \ifnum\compact=0
+    \def\w{1120}\def\h{590}\def\scaleunit{390}\def\zero{340}\def\start{682}
+    \def\firstrow{166}\def\pitch{45}\def\rowlabel{52}\def\valuex{1016}\def\barsize{11}
+    \def\foot{474}\def\valuesize{22}\def\labelsize{21}\def\ticksize{18}
+  \else
+    \def\w{600}\def\h{730}\def\scaleunit{200}\def\zero{188}\def\start{346}
+    \def\firstrow{179}\def\pitch{48}\def\rowlabel{32}\def\valuex{528}\def\barsize{12}
+    \def\foot{500}\def\valuesize{19}\def\labelsize{22}\def\ticksize{18}
+  \fi}
+\newcommand{\getvalues}[1]{%
+  \pgfplotstablegetelem{#1}{shared}\of\observations\edef\common{\pgfplotsretval}
+  \pgfplotstablegetelem{#1}{mOne}\of\observations\edef\meanone{\pgfplotsretval}
+  \pgfplotstablegetelem{#1}{mTwo}\of\observations\edef\meantwo{\pgfplotsretval}
+  \pgfplotstablegetelem{#1}{dOne}\of\observations\edef\diffone{\pgfplotsretval}
+  \pgfplotstablegetelem{#1}{dTwo}\of\observations\edef\difftwo{\pgfplotsretval}
+  \pgfplotstablegetelem{#1}{pOne}\of\observations\edef\pone{\pgfplotsretval}
+  \pgfplotstablegetelem{#1}{pTwo}\of\observations\edef\ptwo{\pgfplotsretval}
+  \pgfplotstablegetelem{#1}{barOne}\of\observations\edef\bone{\pgfplotsretval}
+  \pgfplotstablegetelem{#1}{barTwo}\of\observations\edef\btwo{\pgfplotsretval}}
+\newcommand{\legend}[3]{%
+  \fill[#2,rounded corners=2bp] (#1,26) rectangle ++(15,15);
+  \node[anchor=west,font=\bfsize{\labelsize},text=#2] at (#1+23,33) {#3};}
+\newcommand{\titles}{%
+  \ifnum\compact=0
+    \fill[blue] (26,19) rectangle (32,50);
+    \node[anchor=west,font=\bfsize{29}] at (49,34) {仿体算例};
+    \draw[rulecolor,line width=2bp] (192,17)--(192,51);
+    \node[anchor=west,font=\bfsize{28},text=blue] at (217,34) {从组内偏差到分组目标};
+    \legend{847}{first}{第 1 组}\legend{989}{second}{第 2 组}
+    \fill[band,rounded corners=7bp] (25,68) rectangle (606,110);
+    \fill[band,rounded corners=7bp] (635,68) rectangle (1095,110);
+    \node[text=white,font=\bfsize{21}] at (315,89) {计算偏差\qquad $d_k=m_k-c$};
+    \node[text=white,font=\bfsize{21}] at (865,89) {负值置零\qquad $p_k=\max(d_k,0)$};
+  \else
+    \fill[blue] (16,20) rectangle (22,47);
+    \node[anchor=west,font=\bfsize{25}] at (35,34) {仿体算例\quad 分组目标};
+    \legend{358}{first}{第 1 组}\legend{485}{second}{第 2 组}
+    \fill[band,rounded corners=7bp] (14,69) rectangle (321,117);
+    \fill[band,rounded corners=7bp] (334,69) rectangle (586,117);
+    \node[text=white,font=\bfsize{21}] at (167,93) {偏差\quad $d_k=m_k-c$};
+    \node[text=white,font=\bfsize{21}] at (460,93) {正值\quad $p_k=\max(d_k,0)$};
+  \fi}
+\newcommand{\tickguide}[3]{%
+  \draw[slim] (#1,\firstrow-19)--(#1,\firstrow+5*\pitch+19);
+  \node[font=\sz{\ticksize},text=sub] at (#1,\firstrow-#2) {$#3$};}
+\newcommand{\bars}{%
+  \foreach \v in {-.6,-.3,0,.3,.6}{
+    \tickguide{\zero+\v*\scaleunit}{35}{\pgfmathprintnumber{\v}}}
+  \foreach \v in {0,.3,.6}{
+    \tickguide{\start+\v*\scaleunit}{35}{\pgfmathprintnumber{\v}}}
+  \ifnum\compact=0
+    \node[font=\bfsize{18},text=sub] at (1016,131) {非零分量};
+  \else
+    \node[font=\bfsize{18},text=sub] at (528,144) {非零分量};
+  \fi
+  \foreach \index in {0,...,5}{
+    \getvalues{\index}
+    \pgfmathtruncatemacro{\anchorindex}{\index+1}
+    \pgfmathtruncatemacro{\y}{\firstrow+\index*\pitch}
+    \node[font=\sz{23}] at (\rowlabel,\y) {$a_{\anchorindex}$};
+    \fill[tealbar] (\zero,\y-\barsize) rectangle (\zero+\scaleunit*\bone,\y+\barsize);
+    \fill[orangebar] (\zero,\y-\barsize) rectangle (\zero+\scaleunit*\btwo,\y+\barsize);
+    \ifdim\bone pt>0pt
+      \fill[tealbar] (\start,\y-\barsize) rectangle (\start+\scaleunit*\bone,\y+\barsize);
+      \fill[first] (\start+\scaleunit*\bone,\y) circle[radius=3.2bp];
+      \node[text=first,font=\numberfont{\valuesize}] at (\valuex,\y) {$p_1=$\pone};
+    \else
+      \fill[orangebar] (\start,\y-\barsize) rectangle (\start+\scaleunit*\btwo,\y+\barsize);
+      \fill[second] (\start+\scaleunit*\btwo,\y) circle[radius=3.2bp];
+      \node[text=second,font=\numberfont{\valuesize}] at (\valuex,\y) {$p_2=$\ptwo};
+    \fi
+    \ifnum\compact=0
+      \draw[blue,line width=1.8bp,->] (604,\y)--(637,\y);
+    \fi}
+  \draw[sub,line width=1bp] (\zero,\firstrow-19)--(\zero,\firstrow+5*\pitch+19);
+  \ifnum\compact=0
+    \node[font=\sz{22},text=ink] at (326,441) {方向相反\quad $\cos^2(d_1,d_2)=1$};
+    \node[font=\sz{22},text=ink] at (863,441) {两组正交\quad $\cos^2(p_1,p_2)=0$};
+  \else
+    \node[font=\sz{22}] at (167,466) {$\cos^2(d_1,d_2)=1$};
+    \node[font=\sz{22}] at (455,466) {$\cos^2(p_1,p_2)=0$};
+  \fi}
+\newcommand{\background}{%
+  \begin{tikzpicture}[chart]
+    \fill[white] (0,0) rectangle (\w,\h);
+    \titles\bars
+    \fill[ice] (0,\foot) rectangle (\w,\h);
+    \ifnum\compact=0
+      \draw[slim] (253,491)--(253,572);
+      \foreach \x/\caption in {326/组别,502/组内均值,751/偏差,1000/分组目标}{
+        \node[text=sub,font=\bfsize{18}] at (\x,496) {\caption};}
+    \else
+      \draw[slim] (20,558)--(580,558);
+      \foreach \x/\caption in {63/组别,211/组内均值,364/偏差,520/分组目标}{
+        \node[text=sub,font=\bfsize{20}] at (\x,585) {\caption};}
+    \fi
+    \boxarea
+  \end{tikzpicture}}
+\newcommand{\readingrow}[6]{%
+  \node[font=\bfsize{\labelsize},text=#2] at (\colA,#1) {第 #3 组};
+  \node[font=\numberfont{23}] at (\colB,#1) {#4};
+  \node[font=\numberfont{23}] at (\colC,#1) {#5};
+  \draw[blue,line width=1.6bp,->] (\colC+55,#1)--(\colD-54,#1);
+  \node[text=#2,font=\numberfont{23}] at (\colD,#1) {#6};}
+\newcommand{\highlight}[1]{%
+  \getvalues{#1}
+  \pgfmathtruncatemacro{\anchorindex}{#1+1}
+  \pgfmathtruncatemacro{\y}{\firstrow+#1*\pitch}
+  \begin{tikzpicture}[chart]
+    \draw[blue,rounded corners=6bp,line width=2.2bp] (10,\y-20) rectangle (\w-10,\y+20);
+    \ifnum\compact=0
+      \def\colA{326}\def\colB{502}\def\colC{751}\def\colD{1000}
+      \node[font=\bfsize{22},text=blue] at (123,511) {参照图\quad $a_{\anchorindex}$};
+      \node[font=\numberfont{22},text=ink] at (123,553) {共享 $c=\common$};
+      \readingrow{530}{first}{1}{\meanone}{\diffone}{\pone}
+      \readingrow{566}{second}{2}{\meantwo}{\difftwo}{\ptwo}
+    \else
+      \def\colA{63}\def\colB{211}\def\colC{364}\def\colD{520}
+      \node[anchor=west,font=\bfsize{24},text=blue] at (25,529) {参照图\quad $a_{\anchorindex}$};
+      \node[anchor=east,font=\numberfont{24},text=ink] at (574,529) {共享目标\quad $c=\common$};
+      \readingrow{634}{first}{1}{\meanone}{\diffone}{\pone}
+      \readingrow{691}{second}{2}{\meantwo}{\difftwo}{\ptwo}
+    \fi
+    \boxarea
+  \end{tikzpicture}}
+\begin{document}
+\pgfplotstableread[col sep=comma]{example.csv}\observations
+\setupplot{0}\background
+\foreach \r in {0,...,5}{\highlight{\r}}
+\setupplot{1}\background
+\foreach \r in {0,...,5}{\highlight{\r}}
+\end{document}

@@ -1,26 +1,53 @@
 # 基于多教师分组蒸馏的黑色素瘤图像分类
 
-DermTriage 用三个教师模型训练轻量级皮肤镜图像分类器。训练时，学生网络通过一个共享分支学习三个教师的平均响应，通过两个分组分支分别学习各组高于总体均值的部分。推理时只运行 MobileNetV3-Large，输出单张图像的黑色素瘤（MEL）分数。
+我在 [OrthKD（IJCAI 2026）](https://ijcai.org/proceedings/2026/774) 的双教师框架上设计了多教师分组蒸馏。训练时，三个教师用同一组参照图对齐特征，学生分别学习总体均值和两组的正偏差。推理时只运行 MobileNetV3-Large，输出单张皮肤镜图像的黑色素瘤（MEL）分数。
 
-[工作站仿真](docs/application/README.md) · [算法分步图解](docs/animation/README.md) · [分组实现](derm/grouped.py) · [训练与推理](docs/run.md) · [实验结果](docs/experiments.md)
+[分章视频 · 98 秒 · 1080p](docs/stages/dermtriage.mp4?raw=true) · [系统架构](#architecture) · [十个环节](#stages) · [消融实验](#stage-10) · [运行与复算](#verification)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/application/workstation.jpg" />
+  <source type="image/avif" media="(max-width: 700px)" srcset="docs/application/workstation-mobile.avif" />
+  <source type="image/avif" srcset="docs/application/workstation.avif" />
   <source media="(max-width: 700px)" srcset="docs/application/workstation-mobile.webp" />
   <img src="docs/application/workstation.webp" width="960" alt="皮肤镜工作站三维仿真。探头下降至硅胶仿体表面，镜内视野放大色斑，屏幕依次显示五层特征响应和未校准的 MEL 分数 0.0378。">
 </picture>
 
-**皮肤镜采集与推理演示**　[18 秒视频 · 1080p](docs/application/workstation.mp4?raw=true) · [高清静帧](docs/application/workstation.jpg) · [仿体输入与模型输出](docs/application/README.md)
+**皮肤镜工作站**　探头沿导轨下降 73 mm，接触环贴合仿体表面后，画面切换到镜内视野。设备和硅胶仿体用 Blender 建模。屏幕上的五层特征响应和 MEL 分数 **0.0378** 来自学生模型对[仿体图像](docs/application/phantom.png)的计算。该分数未经临床校准。
 
-工作站、探头和硅胶仿体均为三维仿真。学生模型对这张[仿体图像](docs/application/phantom.png)做了一次前向计算，屏幕依次显示五层特征的响应分布和 MEL 分数 0.0378。该分数未经临床校准。
+[工作站原片 · 18 秒](docs/application/workstation.mp4?raw=true) · [四张高清静帧](docs/application/README.md) · [推理记录](docs/application/phantom.json)
+
+<a name="architecture"></a>
 
 ## 1. 分组蒸馏架构
 
-项目源于第八届全球校园人工智能算法精英大赛 AI + 医学赛道。我负责轻量级学生网络的结构设计，将 [OrthKD（IJCAI 2026）](https://ijcai.org/proceedings/2026/774) 的双教师蒸馏方法用于皮肤镜图像分类，并在此基础上设计了多教师分组蒸馏方案。比赛提交版本采用单个卷积神经网络。双教师对照实验在备赛期间完成，三教师分组原型在赛后实现。
+项目源于第八届全球校园人工智能算法精英大赛 AI + 医学赛道。我负责轻量级学生网络的结构设计。双教师对照实验在备赛期间完成，比赛提交版本采用单个卷积神经网络。赛后，我把分组方案实现为三教师原型。
 
-OrthKD 为两个教师各设置一个学生投影，并在两个投影之间施加正交约束。[原论文第 6.6 节](https://arxiv.org/html/2607.25545v1#S6.SS6)将多教师扩展列为后续研究方向。若直接扩展至 10 个教师并对所有投影两两施加约束，需要计算 45 对向量的余弦相似度。
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/stages/system-mobile.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/system.svg" />
+  <img src="docs/stages/system.svg" width="1120" alt="训练时三个冻结的教师计算分组特征目标，ConvNeXt-Small 还提供类别监督。五项损失更新学生网络与投影层。推理时仅保留学生网络和分类头。第十段单独展示双教师消融。">
+</picture>
 
-分组方案将投影数量与组数关联。固定为两组时，学生端始终保留三个训练分支，最多计算三对正交约束。教师端仍需对每个模型分别执行前向计算。
+OrthKD 为两个教师各设置一个学生投影，并在两个投影之间施加正交约束。[原论文第 6.6 节](https://arxiv.org/html/2607.25545v1#S6.SS6)将多教师扩展列为后续研究方向。我将学生投影按组设置，再单独保留一个共享分支，拟合所有教师的平均响应。
+
+三位教师分成两组时，逐教师投影和分组投影都最多计算三对正交约束。若教师增加到十位，逐教师投影需要比较 45 对向量。固定两组时，分组方案仍只比较三对。教师端的前向计算量随教师数量增加。
+
+<a name="stages"></a>
+
+### 分环节动画
+
+| 阶段 | 环节 | 数据来源 |
+| --- | --- | --- |
+| 参照集与教师 | [① 按病灶抽样](#stage-1) · [② 三教师编码](#stage-2) · [③ 特征对齐](#stage-3) | 原型的 6 张参照图与 1 张仿体图 |
+| 监督目标 | [④ 软分组](#stage-4) · [⑤ 正偏差](#stage-5) | 同一张仿体图的三个相似度向量 |
+| 训练更新 | [⑥ 学生投影](#stage-6) · [⑦ 联合损失](#stage-7) | HAM10000 训练子集，6 次更新 |
+| 独立推理 | [⑧ 图像预处理](#stage-8) · [⑨ 分类输出](#stage-9) | 工作站仿体图与导出的学生模型 |
+| 双教师对照 | [⑩ 阈值校准与配对评估](#stage-10) | ISIC 2020 开发集，M0 至 M3 |
+
+[分章时间轴与绘图数据](docs/stages/README.md) · [静态总图](docs/stages/stills/system.svg) · [分组实现](derm/grouped.py) · [训练与推理](docs/run.md)
+
+<details>
+<summary>训练集汇总动画与网络结构图</summary>
 
 <picture>
   <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/animation/frames/align-mobile.svg" />
@@ -33,22 +60,85 @@ OrthKD 为两个教师各设置一个学生投影，并在两个投影之间施�
 
 动画中的相似度、分支目标和学生特征响应取自 12 张训练图像的汇总结果。第三幕按训练轮次显示共享、分组和正交三项损失的加权均值。
 
-<details>
-<summary>展开网络结构图和张量维度</summary>
-
 ![多教师分组蒸馏结构。三个教师生成共享目标和两个分组目标，学生从 960 维特征生成三路投影。推理时只保留 MobileNetV3-Large 和二分类头。](docs/grouped-distillation.svg)
 
 图 1　采用 6 张参照图时的特征蒸馏与推理路径。红色虚线表示教师目标对学生分支的监督。分类损失与正交损失单独计算。[LaTeX 源文件](docs/grouped-distillation.tex)
 
 </details>
 
-### 1.1 教师特征与参照图
+<a name="stage-1"></a>
+
+### ① 按病灶抽样，建立固定参照集
+
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/stages/01-anchors-mobile.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/01-anchors.svg" />
+  <img src="docs/stages/01-anchors.svg" width="1120" alt="12 张图像来自 10 个病灶，其中 8 个各有 1 张照片，2 个各有 2 张。抽取 6 个不同的病灶，每个病灶取一张参照图。">
+</picture>
+
+[Lesions.anchors](derm/data.py) 先按数据来源和病灶编号归集照片。原型有 12 张训练图像，分属 10 个病灶。固定随机种子 42 后，程序不放回地抽取 6 个病灶，各取一张图像。三个教师始终使用相同的参照顺序。[静态图](docs/stages/stills/01-anchors.svg)
+
+<details>
+<summary>为什么先抽病灶，再取图像？</summary>
+
+同一个病灶可能拍摄多次。直接按图像抽取，照片较多的病灶有更多机会占据参照位置。按病灶抽取可以让六个位置对应六个不同病灶。参照图关闭随机增强，训练批次中的图像仍按训练配置做随机翻转和颜色扰动。
+
+</details>
+
+<a name="stage-2"></a>
+
+### ② 用三个冻结的教师提取特征
+
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/stages/02-encoders-mobile.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/02-encoders.svg" />
+  <img src="docs/stages/02-encoders.svg" width="1120" alt="ConvNeXt-Small、ConvNeXt-Tiny 和 PanDerm Base 对同一张仿体图各输出 768 维特征。每行的 24 根柱子展示每 32 维的均方根。">
+</picture>
+
+②至⑤用工作站的仿体图演示训练目标如何形成。三个教师通过 [encode](derm/models.py) 各自输出 768 维特征。图中每 32 维合成一段，绘制该段的均方根，每行按自身峰值归一化。后续计算仍使用完整向量。[静态图](docs/stages/stills/02-encoders.svg)
+
+<details>
+<summary>三位教师分别提供什么监督？</summary>
+
+下文 T1、T2、T3 依次对应 ConvNeXt-Small、ConvNeXt-Tiny、PanDerm Base。三位教师都参与特征蒸馏。类别蒸馏只使用 ConvNeXt-Small 的二分类输出。三教师原型使用 PanDerm 的基础预训练编码器，文末 M2、M3 使用经过任务微调的 PanDerm。
+
+</details>
+
+<a name="stage-3"></a>
+
+### ③ 将教师特征对齐到六个参照位置
+
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/stages/03-alignment-mobile.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/03-alignment.svg" />
+  <img src="docs/stages/03-alignment.svg" width="1120" alt="三个教师分别计算六个余弦相似度，按行减去均值并做 L2 归一化。两个矩阵同步标出同一参照位置。">
+</picture>
+
+第 2 列对应同一张参照图。三个教师给出的余弦相似度依次为 −0.343、−0.158 和 0.854。经过 [profile](derm/grouped.py) 处理后，三个值变为 −0.641、−0.651 和 0.620。[静态图](docs/stages/stills/03-alignment.svg)
+
+<details>
+<summary>为什么不直接对三个 768 维向量求平均？</summary>
 
 不同网络的特征向量即使维数相同，对应位置也未必表示相同的图像特征。为使教师输出可以逐项比较，训练开始前先从不同病灶各选一张图像，组成固定的参照集。每个教师分别提取并缓存参照图特征。
 
 对输入图像 $x$，教师 $i$ 计算其特征与每张参照图特征的余弦相似度。将所得向量减去自身均值，再做 L2 归一化，得到 $z_i$。各教师的第 $j$ 个分量都对应同一张参照图 $a_j$。
 
-### 1.2 分组权重与监督目标
+</details>
+
+<a name="stage-4"></a>
+
+### ④ 分配教师权重，计算共享均值和组内均值
+
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/stages/04-weights-mobile.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/04-weights.svg" />
+  <img src="docs/stages/04-weights.svg" width="1120" alt="先分配每个教师的权重，再按组归一化。随后逐列比较总体均值与两组均值。两组内的权重比分别为 9 比 8 比 1 和 1 比 2 比 9。">
+</picture>
+
+[routing](derm/grouped.py) 允许一个教师同时参与两组。第 1 组中两个 ConvNeXt 教师合计占 94.44%，第 2 组中 PanDerm 占 75%。动画先跟踪三个教师的权重分配，再切换到仿体图的六列加权结果。[静态图](docs/stages/stills/04-weights.svg)
+
+<details>
+<summary>分配系数为什么与实际组内权重不同？</summary>
 
 原型采用 ConvNeXt-Small、ConvNeXt-Tiny 和 [PanDerm Base](https://github.com/SiyuanYan1/PanDerm) 作为教师。三个模型在总体均值 $c$ 中各占三分之一。分配系数 $q_{ik}$ 表示教师 $i$ 分配给第 $k$ 组的权重比例。每个教师的分配系数之和为 1，计算组内均值时再按列归一化。
 
@@ -67,11 +157,43 @@ $$
 
 共享分支拟合总体均值 $c=(z_1+z_2+z_3)/3$。第 $k$ 个分组分支拟合 $p_k=\max(m_k-c,0)$，按分量保留高于总体均值的部分。
 
-在当前权重下，两组偏差满足 $m_2-c=-1.5(m_1-c)$。直接拟合带符号的差值时，两个非零目标方向相反，余弦相似度的平方达到最大值 1。将负差值置零后，两个分组目标的内积为零。
+</details>
 
-[分组计算与损失函数](docs/grouped.md) · [GroupedHeads 实现](derm/grouped.py) · [教师配置](configs/grouped.json)
+<a name="stage-5"></a>
 
-### 1.3 学生投影与模型导出
+### ⑤ 保留各组高于总体均值的部分
+
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/stages/05-targets-mobile.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/05-targets.svg" />
+  <img src="docs/stages/05-targets.svg" width="1120" alt="仿体图的六个参照位置。负值置零后，第 1 组在第 1、4、6 个位置为正，第 2 组在第 2、3、5 个位置为正。两个分组目标的内积为零。">
+</picture>
+
+每行对应一张参照图。第 2 行中，第 1 组低于总体均值 0.3515，目标取 0。第 2 组高出 0.5272，目标保留 0.5272。[decompose](derm/grouped.py) 逐图逐列计算正偏差。图中比较的是两个完整的六维目标向量。[静态图](docs/stages/stills/05-targets.svg)
+
+<details>
+<summary>两组偏差方向相反，为什么正交损失反而最大？</summary>
+
+在当前权重下，两组偏差满足 $m_2-c=-1.5(m_1-c)$。如果直接拟合这两个非零向量，目标方向相反，余弦相似度为 −1，平方后达到最大值 1。将负差值置零后，同一位置至多有一组为正，两个分组目标的内积为零。训练时，正交损失约束学生分支的输出。两组目标之间正交，学生输出仍需通过训练拟合。
+
+[逐列计算与损失函数](docs/grouped.md) · [归一化相似度向量](docs/animation/phantom_profiles.json) · [分组实现](derm/grouped.py) · [教师配置](configs/grouped.json)
+
+</details>
+
+<a name="stage-6"></a>
+
+### ⑥ 拆分学生投影，计算正交损失
+
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/stages/06-projection-mobile.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/06-projection.svg" />
+  <img src="docs/stages/06-projection.svg" width="1120" alt="逐批展示三个学生分支的输出均值和三种配对的平方余弦。每批四张图，共十二个有效配对。">
+</picture>
+
+⑥和⑦展示三教师原型的[六次训练更新](results/stage_trace.json)。[GroupedHeads](derm/grouped.py) 把 960 维特征投影为 18 维，再拆成一个共享分支和两个分组分支。图中矩阵显示每批四张图的投影均值。正交项先在每张图内计算平方余弦，再对有效配对求平均。[静态图](docs/stages/stills/06-projection.svg)
+
+<details>
+<summary>三路投影需要多少参数？哪些配对参与计算？</summary>
 
 学生分类头接收 960 维特征。训练时从同一特征引出一个线性层，将输出拆分成三个等长向量。每个向量的长度等于参照图数量 $A$。计入偏置后，投影层包含 $(960+1)\times 3A$ 个可训练参数。
 
@@ -79,6 +201,25 @@ $$
 | --- | ---: | --- | --- | ---: |
 | 原型验证 | 6 | 960 → 18 | 3 × 6 | 17,298 |
 | 仓库默认配置 | 32 | 960 → 96 | 3 × 32 | 92,256 |
+
+仅当两个分支的目标向量范数均大于 $10^{-5}$ 时，该对输出才参与正交损失计算。正交项取整批有效配对的平方余弦均值。若无有效配对，该项为零。本次六批各有 12 个有效配对。
+
+</details>
+
+<a name="stage-7"></a>
+
+### ⑦ 合并五项损失，更新学生网络
+
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/stages/07-update-mobile.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/07-update.svg" />
+  <img src="docs/stages/07-update.svg" width="1120" alt="两轮共六次更新。五项损失按权重相加，反向传播后将全局梯度范数裁剪至 5，AdamW 更新学生和训练投影层。">
+</picture>
+
+第 1 批的加权总损失为 4.62095，第 4 批回升至 3.28438，第 6 批为 0.96011。[训练程序](derm/train.py)在反向传播后将全局梯度范数限制在 5 以内，再由 AdamW 更新学生网络和投影层。重放六次更新后，学生模型的 312 个状态张量与存档逐项相同。[静态图](docs/stages/stills/07-update.svg)
+
+<details>
+<summary>五项损失分别更新哪些参数？</summary>
 
 蒸馏阶段冻结三个教师，仅更新学生网络和训练投影层。[训练目标](derm/losses.py)由五项损失加权组成。
 
@@ -89,19 +230,71 @@ $$
 
 分类项包括真实标签的交叉熵和 ConvNeXt-Small 的类别分布蒸馏损失。蒸馏温度为 3，KL 散度乘以温度的平方。共享项取 $u_0$ 与 $c$ 的平方欧氏距离。分组项分别计算 $u_1$ 和 $u_2$ 与各自目标的平方欧氏距离，再取两者的平均值。
 
-仅当两个分支的目标向量范数均大于 $10^{-5}$ 时，该对输出才参与正交损失计算。正交项取整批有效配对的平方余弦均值。若无有效配对，该项为零。
+两项分类损失通过分类头更新学生特征提取器。共享、分组与正交三项通过投影层更新同一个特征提取器。三个教师始终冻结。
+
+</details>
+
+<a name="stage-8"></a>
+
+### ⑧ 从采集视野得到模型输入
+
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/stages/08-input-mobile.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/08-input.svg" />
+  <img src="docs/stages/08-input.svg" width="1120" alt="仿体图像由 1024 像素见方缩放至 224 像素见方，依次展示红、绿、蓝三个通道的像素直方图和标准化均值。">
+</picture>
+
+[预处理程序](derm/data.py)将仿体中央 22 mm × 22 mm 的图像用双线性插值缩放到 224 × 224，再按 RGB 三个通道分别标准化。直方图依次显示各通道 50,176 个像素的分布。[静态图](docs/stages/stills/08-input.svg)
+
+<details>
+<summary>标尺和探头刻度会进入模型吗？</summary>
+
+模型直接读取[原始仿体图](docs/application/phantom.png)。工作站界面的刻度、标尺和说明文字在图像外单独绘制。为便于观察，图中将每个 16 × 16 像素区域按 RGB 三通道求平均，得到 14 × 14 的色块。学生网络读取完整的 224 × 224 输入。
+
+</details>
+
+<a name="stage-9"></a>
+
+### ⑨ 导出学生模型，完成单图分类
+
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/stages/09-classifier-mobile.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/09-classifier.svg" />
+  <img src="docs/stages/09-classifier.svg" width="1120" alt="逐层放大五幅特征响应图。最后一层池化为 960 维向量，分类头输出两个分数，softmax 后 MEL 分数为 0.0378。">
+</picture>
+
+在同一张仿体图上，学生网络将特征图从 112 × 112 逐级缩小到 7 × 7。全局平均池化后，分类头接收 960 维特征，输出非 MEL 和 MEL 的两个原始分数 1.6629、−1.5727。经过 softmax，MEL 分数为 **0.0378**。[静态图](docs/stages/stills/09-classifier.svg)
+
+<details>
+<summary>为什么部署时可以移除三个教师和投影层？</summary>
 
 [训练程序](derm/train.py)导出的 `student.pt` 只包含学生参数和实验组名。[推理程序](derm/predict.py)将输入转换为 224 × 224 的 RGB 图像，按 ImageNet 均值和标准差归一化，输出 softmax 的第 2 列 `mel_score`。推理无需教师权重、参照图或蒸馏投影层。
+
+训练投影与分类头并联，共用学生网络的池化特征。三个投影不在分类头的输入路径上。图中每层的空间响应均方根只按本层的最大值归一化，用于定位该层的相对高值区域。
+
+</details>
 
 ## 2. 三教师原型验证
 
 原型从 HAM10000 训练集中选取 10 个病灶的 12 张图像，其中 6 张作为固定参照图。PanDerm 使用基础预训练权重。训练采用 CPU 和单精度浮点计算，随机种子为 42。按每批 4 张、每轮 3 批训练 2 轮，共完成 [6 次参数更新](results/grouped_training.json)。
 
-对这 12 张图像关闭随机增强并执行前向计算，每个教师输出的特征张量形状为 `[12, 768]`。分组目标的形状为 `[12, 3, 6]`，三个维度依次表示图像、分支和参照图。以相同的归一化相似度向量为输入，用第 1.2 节的公式以双精度复算分组目标，与 PyTorch 单精度实现的最大绝对差为 $1.36\times10^{-7}$。
+对这 12 张图像关闭随机增强并执行前向计算，每个教师输出的特征张量形状为 `[12, 768]`。分组目标的形状为 `[12, 3, 6]`，三个维度依次表示图像、分支和参照图。以相同的归一化相似度向量为输入，用[④的公式](#stage-4)以双精度复算分组目标，与 PyTorch 单精度实现的最大绝对差为 $1.36\times10^{-7}$。
 
 导出的学生模型含 4,204,594 个参数，可独立加载。12 张图像对应的分类输出形状为 `[12, 2]`。三教师原型已完成分组计算、训练和模型导出的功能验证，尚未进行独立的分类性能评估。
 
+<a name="stage-10"></a>
+
 ## 3. 双教师消融实验
+
+### ⑩ 校准阈值并比较同一批评估图像
+
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/stages/10-evaluation-mobile.svg" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/10-evaluation.svg" />
+  <img src="docs/stages/10-evaluation.svg" width="1120" alt="M0 至 M3 各自在校准集选取阈值，再对相同的 3091 张评估图像统计检出、误报和 AUROC。">
+</picture>
+
+[评估程序](derm/evaluate.py)在校准集的 69 张 MEL 图像中要求至少检出 63 张。每个模型取满足该条件的最高阈值。动画依次显示 M0 至 M3 的阈值和评估结果。[静态图](docs/stages/stills/10-evaluation.svg)
 
 四组实验使用同一份 MobileNetV3-Large 初始权重和相同的病灶抽样顺序，各更新 960 次。评估集含 206 名患者的 3,091 张图像，其中 53 张为 MEL。每个模型的分类阈值在另一批患者的图像上确定。
 
@@ -136,14 +329,20 @@ M2 和 M3 检出了相同的 47 张 MEL。加入正交约束后，70 张非 MEL 
 
 [实验数据与权重校验值](results/ablation.json) · [实验设计及 ISIC 2019 阈值迁移结果](docs/experiments.md)
 
+<a name="verification"></a>
+
 ## 4. 运行与验证
 
-使用 Python 3.11 或更高版本，在仓库根目录安装依赖并执行测试。测试覆盖分组计算、学生参数量、实验计数、特征统计和仿体输入，无需另行下载数据集或模型权重。
+使用 Python 3.11 或更高版本，在仓库根目录执行以下命令。`docs.animation.example` 读取三个教师对仿体图的归一化相似度，逐列输出共享目标和分组目标。复算与测试均无需下载数据集或模型权重。
 
 ```bash
 python -m pip install -r requirements.txt
+python -m docs.animation.example
+python -m docs.stages.records
 python -m unittest discover -s tests -v
 ```
+
+`docs.stages.records` 核对教师相似度、每批损失、正交配对数、梯度范数、仿体分数和消融计数。视频各章、宽屏与手机动图、静态图和绘图命令见[分环节说明](docs/stages/README.md)。
 
 按[运行说明](docs/run.md)准备本地图像清单、学生初始权重和教师权重。以下命令使用 CUDA 训练分组模型，使用 CPU 执行单图推理。默认配置需要至少 32 个不同的训练病灶。教师权重顺序与 `configs/grouped.json` 一致，输出目录由程序新建。
 

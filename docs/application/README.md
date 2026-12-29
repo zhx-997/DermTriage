@@ -39,7 +39,20 @@ python docs/application/encode.py .work/application
 
 [屏幕构建程序](display.py)先核对输入图像的 SHA-256 摘要，再用 [TikZ](screen.tex) 生成七幅屏幕画面。[Blender 场景](workstation.py)按每秒 24 帧渲染 432 帧，可用 `--start` 和 `--end` 指定起止帧，帧号从 1 开始。
 
-[编码程序](encode.py)将同一组画面输出为 1920 × 1080 的 MP4 和两版循环 WebP。首页在宽屏上使用 960 × 540 版，视口宽度不超过 700 像素时使用 672 × 378 版。系统开启“减少动态效果”时，首页显示工作站全景静帧。四幅 JPEG 静帧单独以 2880 × 1620 渲染。输出文件保存在 `.work/application/export/`。
+[编码程序](encode.py)将同一组画面输出为 1920 × 1080 的 MP4 和两版循环 WebP。四幅 JPEG 静帧单独以 2880 × 1620 渲染。输出文件保存在 `.work/application/export/`。
+
+### 重建带读数的首页动画
+
+[说明条](captions.tex)与工作站共用[探头行程和屏幕切换时间](workstation_motion.py)。说明条显示接触环与仿体表面的距离、采集视野、各层特征图的尺寸和 MEL 分数。时间按演示节奏编排。每帧的距离取自三维场景，模型输出取自[单图记录](phantom.json)。
+
+以下命令直接使用仓库内的原片，另需 PyMuPDF 和带 libaom-av1 编码器的 FFmpeg。输出目录为 `.work/application/captions/export/`。
+
+```bash
+python -m pip install PyMuPDF
+python docs/application/captions.py .work/application
+```
+
+首页优先加载 [960 × 694 宽屏版](workstation.avif)或 [672 × 574 窄屏版](workstation-mobile.avif)，视口分界为 700 像素。兼容版本使用 WebP，启用“减少动态效果”时显示全景静帧。独立的[预处理](../../README.md#stage-8)与[学生推理](../../README.md#stage-9)动画分别展示三个颜色通道和五个尺度的响应。
 
 ### 重新计算模型输出
 

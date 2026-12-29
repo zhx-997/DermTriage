@@ -7,11 +7,13 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
+# Blender runs this file directly. The caption renderer uses the same timing module.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from workstation_motion import END, FIELD_VIEW, FPS, LIFT_START, PROBE_VIEW, SCREEN_TIMES, TRAVEL_MM, ramp, state_at
+
 MM = 0.001
 X, Y = -190, -95
 SURFACE = 56
-FPS = 24
-END = 18 * FPS
 
 
 def m(point):
@@ -704,14 +706,9 @@ def lab(mats):
     point_at(obj,(0,0,50))
 
 
-def ramp(value,start,end):
-    t=min(1.,max(0.,(value-start)/(end-start)))
-    return t*t*(3-2*t)
-
-
 def pose_camera(cam,t,z):
-    if t<3.25 or t>=15.25:
-        q=(t+2.75 if t<3.25 else t-15.25)/6.
+    if t<PROBE_VIEW or t>=LIFT_START:
+        q=(t+2.75 if t<PROBE_VIEW else t-LIFT_START)/6.
         a=ramp(q,0,1)
         eye=(-596+411*a,-1295+222*a,448+68*a)
         look=(39-10*a,1,161+5*a)
@@ -719,7 +716,7 @@ def pose_camera(cam,t,z):
         lens=45.1-5.9*a
         aperture=7.1
     elif t<5.25:
-        a=(t-3.25)/2
+        a=(t-PROBE_VIEW)/2
         angle=radians(-141+33*a)
         dist=321-58*a
         eye=(X+dist*cos(angle),Y+dist*sin(angle),185-46*a)
@@ -727,7 +724,7 @@ def pose_camera(cam,t,z):
         focus=(X,Y-11,78-14*a)
         lens=48
         aperture=10
-    elif t<7.625:
+    elif t<FIELD_VIEW:
         a=(t-5.25)/2.375
         angle=radians(-67-17*a)
         dist=254-32*a
@@ -736,15 +733,15 @@ def pose_camera(cam,t,z):
         focus=(X,Y-9-11*a,z+4)
         lens=65
         aperture=12
-    elif t<9.625:
-        a=ramp(t,7.625,9.625)
+    elif t<SCREEN_TIMES[0]:
+        a=ramp(t,FIELD_VIEW,SCREEN_TIMES[0])
         eye=(X,Y,SURFACE+25.1)
         look=(X,Y,SURFACE)
-        focus=(X,Y,SURFACE+2.65*(1-ramp(t,7.625,8.49)))
+        focus=(X,Y,SURFACE+2.65*(1-ramp(t,FIELD_VIEW,8.49)))
         lens=11.3+12.7*a
         aperture=18
     else:
-        a=1-(1-(t-9.625)/5.625)**2
+        a=1-(1-(t-SCREEN_TIMES[0])/5.625)**2
         depth=934-124*a
         offset=-202+199*a
         eye=(SCREEN[0]+sin(AZIMUTH)*depth+cos(AZIMUTH)*offset,
@@ -763,24 +760,24 @@ def pose_camera(cam,t,z):
 
 
 def pose(t,cam,head,cable,lamp,lcd,panels,mats):
-    travel=ramp(t,2.65,7.03)-ramp(t,15.25,17.56)
-    z=SURFACE+73*(1-travel)
-    if z<SURFACE or z>SURFACE+73:
+    state=state_at(t)
+    travel=state.travel
+    z=SURFACE+state.gap_mm
+    if z<SURFACE or z>SURFACE+TRAVEL_MM:
         raise ValueError("Probe outside permitted travel")
     head.location.z=z*MM
-    # Endpoints remain at the real terminals. The centre bows to take up slack.
+    # The visible cable runs from the travelling probe to the column guide.
     curve=cable.data.splines[0].bezier_points
     curve[0].co=m((X,Y,z+189))
     curve[1].co=m((X,Y,z+211))
     curve[2].co=m((X-18-51*travel,-79,z+252))
     curve[3].co=m((X-43-39*travel,-19,409-16*travel))
     curve[4].co=m((X-10,28,395-15*travel))
-    light=ramp(t,3.4,4.35)-ramp(t,9.625,9.875)
+    light=ramp(t,3.4,4.35)-ramp(t,SCREEN_TIMES[0],9.875)
     lamp.data.energy=.0002+light*(.009+.133*(1-travel))
     mats["ring"].node_tree.nodes["Light"].inputs["Strength"].default_value=.3+3.65*light
     mats["led"].node_tree.nodes["Light"].inputs["Strength"].default_value=.94+3.2*light
-    stage=sum(t>=moment for moment in (9.625,10.20,10.75,11.3,11.85,12.4))
-    lcd.image=panels[stage if t<17.58 else 0]
+    lcd.image=panels[state.panel]
     pose_camera(cam,t,z)
 
 

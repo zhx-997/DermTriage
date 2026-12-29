@@ -1,0 +1,13 @@
+/* Switch rows and their numeric readouts together, without sweeping over adjacent labels. */
+@media (prefers-reduced-motion: no-preference) {
+  .reading { animation: reading 18s steps(1,end) infinite }
+  #anchor-2 { animation-delay: -15s }
+  #anchor-3 { animation-delay: -12s }
+  #anchor-4 { animation-delay: -9s }
+  #anchor-5 { animation-delay: -6s }
+  #anchor-6 { animation-delay: -3s }
+}
+@keyframes reading {
+  0%, 100% { opacity:1 }
+  16.66666% { opacity:0 }
+}

@@ -1,0 +1,93 @@
+% Two layouts of the readout beneath the uncropped Cycles frames.
+\RequirePackage{fix-cm}
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+\setmainfont{Segoe UI}
+\setCJKmainfont{Microsoft YaHei}
+\newfontfamily\digits{Segoe UI Semibold}[Numbers=Monospaced]
+\definecolor{ink}{HTML}{0D2C52}
+\definecolor{blue}{HTML}{095CB3}
+\definecolor{edge}{HTML}{083D7E}
+\definecolor{cyan}{HTML}{52C9EC}
+\definecolor{frost}{HTML}{E9F0F7}
+\definecolor{muted}{HTML}{44617D}
+\definecolor{fold}{HTML}{A9BFD5}
+\newcommand{\sz}[1]{\fontsize{#1bp}{#1bp}\selectfont}
+\newcommand{\bold}[1]{\bfseries\sz{#1}}
+\newcommand{\num}[1]{\digits\sz{#1}}
+\newcommand{\tab}[3]{%
+  \begin{scope}[shift={(#1*\slot,\topbar)}]
+    \ifnum\stage=#2
+      \colorlet{navtext}{white}
+      \colorlet{corner}{edge}
+      \shade[left color=edge,right color=blue] (0,0)--(\slot-3,0)
+        --(\slot-3,\barheight-12)--(\slot-15,\barheight)--(0,\barheight)--cycle;
+    \else
+      \colorlet{navtext}{muted}
+      \colorlet{corner}{fold}
+      \fill[frost] (0,0)--(\slot-3,0)--(\slot-3,\barheight-12)
+        --(\slot-15,\barheight)--(0,\barheight)--cycle;
+    \fi
+    \fill[corner] (\slot-3,\barheight-12)--(\slot-15,\barheight-12)--(\slot-15,\barheight)--cycle;
+    \node[font=\bold{\tabsz},text=navtext] at (\slot/2-3,\barheight/2-1) {0#2\hspace{.45em}#3};
+  \end{scope}}
+\newcommand{\info}[4]{%
+  \draw[blue,line width=5bp] (\pad,\topy-6)--(\pad,\mainy+13);
+  \node[font=\bold{\smallsize},anchor=west,text=muted] at (\pad+20,\topy) {#1};
+  \node[font=\bold{\mainsize},anchor=west,text=ink] at (\pad+20,\mainy) {#2};
+  \node[font=\bold{\smallsize},anchor=east,text=muted] at (\w-\pad,\topy) {#3};
+  \node[font=\num{\metricsize},anchor=east,text=blue] at (\w-\pad,\mainy-1) {#4};}
+\newcommand{\readout}{%
+  \ifcase\kind
+    \info{三维仿真}{探头对准硅胶仿体}{距仿体表面}{\gapvalue\;mm}
+  \or
+    \info{环形照明}{探头沿导轨下降}{距仿体表面}{\gapvalue\;mm}
+  \or
+    \info{环形照明}{接触环贴合仿体表面}{距仿体表面}{0.0\;mm}
+  \or
+    \info{镜内视野}{采集中央色斑图像}{视野尺寸}{22\;×\;22\;mm}
+  \or
+    \info{图像预处理}{缩放 RGB 图像}{输入尺寸}{224\;×\;224}
+  \or
+    \info{输入 224 × 224 RGB}{MobileNetV3-Large}{高 × 宽 × 通道}{\mapsize\;×\;\mapsize\;×\;\channels}
+  \or
+    \info{全局平均池化}{960 维特征送入分类头}{MEL 分数}{\scorevalue}
+  \or
+    \info{硅胶仿体}{推理完成，探头复位}{MEL 分数 · 未校准}{\scorevalue}
+  \fi}
+\newcommand{\plate}[2]{%
+  \ifnum#2=0
+    \def\w{960}\def\h{154}\def\pad{29}\def\topy{25}\def\mainy{64}
+    \def\topbar{98}\def\barheight{49}\def\smallsize{19}\def\mainsize{30}
+    \def\metricsize{36}\def\tabsz{21}\def\slot{240.75}
+  \else
+    \def\w{672}\def\h{196}\def\pad{19}\def\topy{30}\def\mainy{79}
+    \def\topbar{121}\def\barheight{67}\def\smallsize{24}\def\mainsize{31}
+    \def\metricsize{38}\def\tabsz{24}\def\slot{168.75}
+  \fi
+  \pgfplotstablegetelem{#1}{step}\of\records\edef\stage{\pgfplotsretval}
+  \pgfplotstablegetelem{#1}{kind}\of\records\edef\kind{\pgfplotsretval}
+  \pgfplotstablegetelem{#1}{gap}\of\records\edef\gapvalue{\pgfplotsretval}
+  \pgfplotstablegetelem{#1}{width}\of\records\edef\mapsize{\pgfplotsretval}
+  \pgfplotstablegetelem{#1}{channels}\of\records\edef\channels{\pgfplotsretval}
+  \pgfplotstablegetelem{#1}{score}\of\records\edef\scorevalue{\pgfplotsretval}
+  \begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=0pt,outer sep=0pt}]
+    \fill[white] (0,0) rectangle (\w,\h);
+    \readout
+    \tab{0}{1}{定位}
+    \tab{1}{2}{采集}
+    \tab{2}{3}{推理}
+    \tab{3}{4}{输出}
+    \fill[frost] (0,\topbar+\barheight) rectangle (\w,\h);
+    \pgfresetboundingbox
+    \path[use as bounding box] (0,0) rectangle (\w,\h);
+  \end{tikzpicture}}
+\begin{document}
+\pgfplotstableread[col sep=comma]{readouts.csv}\records
+\pgfplotstablegetrowsof{\records}
+\pgfmathtruncatemacro{\lastrow}{\pgfplotsretval-1}
+\foreach \i in {0,...,\lastrow}{\plate{\i}{0}\plate{\i}{1}}
+\end{document}

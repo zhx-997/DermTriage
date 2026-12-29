@@ -7,6 +7,8 @@ import torch
 from derm.grouped import decompose, profile, routing
 from derm.data import read_image, transform
 from derm.models import digest, student
+from docs.animation.example import calculate
+from docs.application.workstation_motion import END, FPS, chapter_position, state_at
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -137,3 +139,69 @@ class StudyChecks(unittest.TestCase):
         self.assertEqual(tensor.shape, (3, 224, 224))
         self.assertTrue(torch.isfinite(tensor).all())
         self.assertTrue(0 <= sample["mel_score"] <= 1)
+
+
+class PhantomDemonstration(unittest.TestCase):
+    def setUp(self):
+        self.trace = read("docs/animation/phantom_profiles.json")
+        self.z, self.means, self.targets = calculate(self.trace)
+
+    def test_workstation_and_teachers_share_the_same_input(self):
+        sample = read("docs/application/phantom.json")
+        self.assertEqual(self.trace["image_sha256"], sample["image_sha256"])
+        self.assertEqual(self.trace["input"], sample["source"])
+        self.assertEqual(self.z.shape, (3, 6))
+        torch.testing.assert_close(self.z.mean(1), torch.zeros(3), atol=1e-5, rtol=0)
+        torch.testing.assert_close(self.z.norm(dim=1), torch.ones(3))
+
+    def test_all_six_targets_against_the_weighted_formulas(self):
+        a, b, c = self.z.double()
+        shared = (a + b + c) / 3
+        means = torch.stack([(9*a + 8*b + c)/18, (a + 2*b + 9*c)/12])
+        torch.testing.assert_close(self.means.double(), means, atol=1e-7, rtol=0)
+        torch.testing.assert_close(self.targets[0].double(), shared, atol=1e-7, rtol=0)
+        torch.testing.assert_close(self.targets[1:].double(), (means - shared).relu(), atol=1e-7, rtol=0)
+
+    def test_two_groups_preserve_deviations_after_clipping(self):
+        common, p1, p2 = self.targets
+        d1, d2 = self.means - common
+        self.assertGreater(float(p1.norm() * p2.norm()), 0.)
+        self.assertTrue(torch.all(p1 * p2 == 0))
+        self.assertAlmostEqual(float(torch.cosine_similarity(d1, d2, dim=0)), -1., places=6)
+        torch.testing.assert_close(p1 - p2 / 1.5, d1, atol=2e-7, rtol=0)
+        torch.testing.assert_close(p2 - p1 * 1.5, d2, atol=2e-7, rtol=0)
+
+    def test_target_positions_in_the_figure(self):
+        _, p1, p2 = self.targets
+        self.assertEqual((p1 > 0).nonzero().flatten().add(1).tolist(), [1, 4, 6])
+        self.assertEqual((p2 > 0).nonzero().flatten().add(1).tolist(), [2, 3, 5])
+        self.assertEqual(f"{p2[1]:.6f}", "0.527228")
+        self.assertEqual(f"{p2[4]:.4f}", "0.0007")
+
+
+class WorkstationTiming(unittest.TestCase):
+    def test_probe_travel_and_contact(self):
+        gaps = [state_at(i/FPS).gap_mm for i in range(END)]
+        self.assertEqual((len(gaps), FPS), (432, 24))
+        self.assertEqual((min(gaps), max(gaps)), (0., 73.))
+        self.assertEqual([i+1 for i, gap in enumerate(gaps) if gap == 0], list(range(170, 368)))
+        self.assertEqual(state_at(0), state_at(END/FPS))
+        self.assertEqual(chapter_position(0), chapter_position(END/FPS))
+
+    def test_captions_follow_the_monitor(self):
+        stages, panels = [], []
+        for i in range(END):
+            state = state_at(i / FPS)
+            stage, progress = chapter_position(i / FPS)
+            self.assertEqual(1 + int(progress * 4), stage)
+            if not panels or state.panel != panels[-1][1]:
+                panels.append((i+1, state.panel))
+            if not stages or stage != stages[-1][1]:
+                stages.append((i+1, stage))
+            if stage == 3:
+                self.assertIn(state.panel, range(1, 6))
+            if stage == 4:
+                self.assertEqual(state.panel, 6)
+        self.assertEqual(stages, [(1, 1), (79, 2), (232, 3), (299, 4), (423, 1)])
+        self.assertEqual(panels, [(1, 0), (232, 1), (246, 2), (259, 3),
+                                  (273, 4), (286, 5), (299, 6), (423, 0)])
