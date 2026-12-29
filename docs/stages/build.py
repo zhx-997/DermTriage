@@ -73,7 +73,9 @@ def build():
     for i,(slug,title,scope,footer,count,seconds,index,draw) in enumerate(CHAPTERS):
         chapters.append({"id":i,"name":slug,"title":title,"file":slug+".svg","states":count,"seconds":seconds})
         if not draw:
-            poster(etree.parse(HERE/f"{slug}.svg").getroot(), HERE/f"stills/{slug}.svg")
+            for suffix in ("", "-mobile"):
+                file = f"{slug}{suffix}.svg"
+                poster(etree.parse(HERE/file).getroot(), HERE/"stills"/file)
             continue
         for compact in (False,True):
             p=Plate(i,title,scope,footer,"。".join(footer)+"。",count,seconds,index,compact)

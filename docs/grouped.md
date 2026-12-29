@@ -7,6 +7,7 @@
 下面用[工作站演示中的硅胶仿体](application/phantom.png)说明分组目标的计算。三个教师分别提取仿体和六张固定参照图的特征。这次单独计算只用于展示训练方法。工作站显示的分类分数由学生网络独立输出。
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="stages/stills/05-targets-mobile.svg" />
   <source media="(max-width: 700px)" srcset="stages/05-targets-mobile.svg" />
   <source media="(prefers-reduced-motion: reduce)" srcset="stages/stills/05-targets.svg" />
   <img src="stages/05-targets.svg" width="1120" alt="六张参照图上，两组偏差逐项异号。保留正值后，第 1 组在第 1、4、6 列为正，第 2 组在第 2、3、5 列为正。">

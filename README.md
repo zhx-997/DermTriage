@@ -23,6 +23,7 @@
 项目源于第八届全球校园人工智能算法精英大赛 AI + 医学赛道。我负责轻量级学生网络的结构设计。双教师对照实验在备赛期间完成，比赛提交版本采用单个卷积神经网络。赛后，我把分组方案实现为三教师原型。
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/stages/stills/system-mobile.svg" />
   <source media="(max-width: 700px)" srcset="docs/stages/system-mobile.svg" />
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/system.svg" />
   <img src="docs/stages/system.svg" width="1120" alt="训练时三个冻结的教师计算分组特征目标，ConvNeXt-Small 还提供类别监督。五项损失更新学生网络与投影层。推理时仅保留学生网络和分类头。第十段单独展示双教师消融。">
@@ -71,6 +72,7 @@ OrthKD 为两个教师各设置一个学生投影，并在两个投影之间施�
 ### ① 按病灶抽样，建立固定参照集
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/stages/stills/01-anchors-mobile.svg" />
   <source media="(max-width: 700px)" srcset="docs/stages/01-anchors-mobile.svg" />
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/01-anchors.svg" />
   <img src="docs/stages/01-anchors.svg" width="1120" alt="12 张图像来自 10 个病灶，其中 8 个各有 1 张照片，2 个各有 2 张。抽取 6 个不同的病灶，每个病灶取一张参照图。">
@@ -90,6 +92,7 @@ OrthKD 为两个教师各设置一个学生投影，并在两个投影之间施�
 ### ② 用三个冻结的教师提取特征
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/stages/stills/02-encoders-mobile.svg" />
   <source media="(max-width: 700px)" srcset="docs/stages/02-encoders-mobile.svg" />
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/02-encoders.svg" />
   <img src="docs/stages/02-encoders.svg" width="1120" alt="ConvNeXt-Small、ConvNeXt-Tiny 和 PanDerm Base 对同一张仿体图各输出 768 维特征。每行的 24 根柱子展示每 32 维的均方根。">
@@ -109,6 +112,7 @@ OrthKD 为两个教师各设置一个学生投影，并在两个投影之间施�
 ### ③ 将教师特征对齐到六个参照位置
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/stages/stills/03-alignment-mobile.svg" />
   <source media="(max-width: 700px)" srcset="docs/stages/03-alignment-mobile.svg" />
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/03-alignment.svg" />
   <img src="docs/stages/03-alignment.svg" width="1120" alt="三个教师分别计算六个余弦相似度，按行减去均值并做 L2 归一化。两个矩阵同步标出同一参照位置。">
@@ -130,12 +134,22 @@ OrthKD 为两个教师各设置一个学生投影，并在两个投影之间施�
 ### ④ 分配教师权重，计算共享均值和组内均值
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/stages/stills/04-weights-mobile.svg" />
   <source media="(max-width: 700px)" srcset="docs/stages/04-weights-mobile.svg" />
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/04-weights.svg" />
   <img src="docs/stages/04-weights.svg" width="1120" alt="先分配每个教师的权重，再按组归一化。随后逐列比较总体均值与两组均值。两组内的权重比分别为 9 比 8 比 1 和 1 比 2 比 9。">
 </picture>
 
 [routing](derm/grouped.py) 允许一个教师同时参与两组。第 1 组中两个 ConvNeXt 教师合计占 94.44%，第 2 组中 PanDerm 占 75%。动画先跟踪三个教师的权重分配，再切换到仿体图的六列加权结果。[静态图](docs/stages/stills/04-weights.svg)
+
+按 ConvNeXt-Small、ConvNeXt-Tiny、PanDerm Base 的顺序，将三个教师的归一化相似度向量记为 $z_1,z_2,z_3$。两组的加权均值分别为
+
+$$
+\begin{aligned}
+m_1 &= (9z_1 + 8z_2 + z_3)/18,\\
+m_2 &= (z_1 + 2z_2 + 9z_3)/12.
+\end{aligned}
+$$
 
 <details>
 <summary>分配系数为什么与实际组内权重不同？</summary>
@@ -148,12 +162,7 @@ OrthKD 为两个教师各设置一个学生投影，并在两个投影之间施�
 | ConvNeXt-Tiny | 0.8 | 0.2 | 44.44% | 16.67% |
 | PanDerm Base | 0.1 | 0.9 | 5.56% | 75.00% |
 
-第 1 组的分配系数之和为 1.8，因此 ConvNeXt-Small 在组内的实际权重为 $0.9/1.8=0.5$。按表中顺序将三个教师的相似度向量记为 $z_1,z_2,z_3$，两组的加权均值分别为
-
-$$
-m_1 = (9z_1 + 8z_2 + z_3)/18,\qquad
-m_2 = (z_1 + 2z_2 + 9z_3)/12.
-$$
+第 1 组的分配系数之和为 1.8，因此 ConvNeXt-Small 在组内的实际权重为 $0.9/1.8=0.5$。
 
 共享分支拟合总体均值 $c=(z_1+z_2+z_3)/3$。第 $k$ 个分组分支拟合 $p_k=\max(m_k-c,0)$，按分量保留高于总体均值的部分。
 
@@ -164,6 +173,7 @@ $$
 ### ⑤ 保留各组高于总体均值的部分
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/stages/stills/05-targets-mobile.svg" />
   <source media="(max-width: 700px)" srcset="docs/stages/05-targets-mobile.svg" />
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/05-targets.svg" />
   <img src="docs/stages/05-targets.svg" width="1120" alt="仿体图的六个参照位置。负值置零后，第 1 组在第 1、4、6 个位置为正，第 2 组在第 2、3、5 个位置为正。两个分组目标的内积为零。">
@@ -185,6 +195,7 @@ $$
 ### ⑥ 拆分学生投影，计算正交损失
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/stages/stills/06-projection-mobile.svg" />
   <source media="(max-width: 700px)" srcset="docs/stages/06-projection-mobile.svg" />
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/06-projection.svg" />
   <img src="docs/stages/06-projection.svg" width="1120" alt="逐批展示三个学生分支的输出均值和三种配对的平方余弦。每批四张图，共十二个有效配对。">
@@ -211,6 +222,7 @@ $$
 ### ⑦ 合并五项损失，更新学生网络
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/stages/stills/07-update-mobile.svg" />
   <source media="(max-width: 700px)" srcset="docs/stages/07-update-mobile.svg" />
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/07-update.svg" />
   <img src="docs/stages/07-update.svg" width="1120" alt="两轮共六次更新。五项损失按权重相加，反向传播后将全局梯度范数裁剪至 5，AdamW 更新学生和训练投影层。">
@@ -218,15 +230,18 @@ $$
 
 第 1 批的加权总损失为 4.62095，第 4 批回升至 3.28438，第 6 批为 0.96011。[训练程序](derm/train.py)在反向传播后将全局梯度范数限制在 5 以内，再由 AdamW 更新学生网络和投影层。重放六次更新后，学生模型的 312 个状态张量与存档逐项相同。[静态图](docs/stages/stills/07-update.svg)
 
-<details>
-<summary>五项损失分别更新哪些参数？</summary>
-
 蒸馏阶段冻结三个教师，仅更新学生网络和训练投影层。[训练目标](derm/losses.py)由五项损失加权组成。
 
 $$
-L = 0.2L_{\mathrm{CE}}+0.4L_{\mathrm{KD}}+0.2L_{\mathrm{shared}}
-    +0.1L_{\mathrm{group}}+0.1L_{\mathrm{orth}}.
+\begin{aligned}
+L={}&0.2L_{\mathrm{CE}}+0.4L_{\mathrm{KD}}\\
+&+0.2L_{\mathrm{shared}}+0.1L_{\mathrm{group}}\\
+&+0.1L_{\mathrm{orth}}.
+\end{aligned}
 $$
+
+<details>
+<summary>五项损失分别更新哪些参数？</summary>
 
 分类项包括真实标签的交叉熵和 ConvNeXt-Small 的类别分布蒸馏损失。蒸馏温度为 3，KL 散度乘以温度的平方。共享项取 $u_0$ 与 $c$ 的平方欧氏距离。分组项分别计算 $u_1$ 和 $u_2$ 与各自目标的平方欧氏距离，再取两者的平均值。
 
@@ -239,6 +254,7 @@ $$
 ### ⑧ 从采集视野得到模型输入
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/stages/stills/08-input-mobile.svg" />
   <source media="(max-width: 700px)" srcset="docs/stages/08-input-mobile.svg" />
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/08-input.svg" />
   <img src="docs/stages/08-input.svg" width="1120" alt="仿体图像由 1024 像素见方缩放至 224 像素见方，依次展示红、绿、蓝三个通道的像素直方图和标准化均值。">
@@ -258,6 +274,7 @@ $$
 ### ⑨ 导出学生模型，完成单图分类
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/stages/stills/09-classifier-mobile.svg" />
   <source media="(max-width: 700px)" srcset="docs/stages/09-classifier-mobile.svg" />
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/09-classifier.svg" />
   <img src="docs/stages/09-classifier.svg" width="1120" alt="逐层放大五幅特征响应图。最后一层池化为 960 维向量，分类头输出两个分数，softmax 后 MEL 分数为 0.0378。">
@@ -289,6 +306,7 @@ $$
 ### ⑩ 校准阈值并比较同一批评估图像
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" srcset="docs/stages/stills/10-evaluation-mobile.svg" />
   <source media="(max-width: 700px)" srcset="docs/stages/10-evaluation-mobile.svg" />
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/stages/stills/10-evaluation.svg" />
   <img src="docs/stages/10-evaluation.svg" width="1120" alt="M0 至 M3 各自在校准集选取阈值，再对相同的 3091 张评估图像统计检出、误报和 AUROC。">

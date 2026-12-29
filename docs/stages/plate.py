@@ -236,8 +236,7 @@ class Plate:
         source = etree.fromstring(self.d.tostring().encode())
         name = stem + ("-mobile" if self.compact else "")
         (HERE / f"{name}.svg").write_bytes(etree.tostring(source,encoding="utf-8"))
-        if not self.compact:
-            poster(source, HERE / "stills" / f"{stem}.svg")
+        poster(source, HERE / "stills" / f"{name}.svg")
 
 
 def poster(root, path):
