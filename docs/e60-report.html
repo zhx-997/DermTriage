@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>三教师分组蒸馏能否改善黑色素瘤图像排序？｜DermTriage</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f6;color:#192f46;font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1000px;margin:25px auto;padding:40px 54px 33px;background:white;border-top:6px solid #16548c}
+header,footer{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+header{font-size:14px;letter-spacing:.04em;color:#405b73}
+header b{font-size:19px;color:#12568d;letter-spacing:.01em}
+h1{font-size:clamp(25px,3.2vw,34px);line-height:1.35;margin:22px 0 13px;letter-spacing:-.03em}
+p{margin:8px 0} strong{color:#114c82}
+.finding{font-size:18px;line-height:1.65;border-left:4px solid #167575;background:#edf7f6;padding:13px 18px}
+.finding strong{color:#115d5d}
+h2{font-size:19px;line-height:1.45;margin:23px 0 8px}
+.method,.note,footer{font-size:14px;color:#496077}
+.method{margin:15px 0}
+.scroll{overflow-x:auto}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;text-align:right}
+th,td{border-bottom:1px solid #dae4ee;padding:6px 9px}
+thead th{font-size:13px;font-weight:600;color:#3d556d;background:#f1f5f9;border-top:1px solid #b7c7d8}
+td:first-child,th:first-child{text-align:left}
+tbody th{font-weight:400} tbody b{display:inline-block;min-width:24px;color:#315574}
+.base{background:#edf4fb}.group{background:#e3f4f2}.group th,.base th{font-weight:600}
+.teacher{border-top:2px solid #99afc3;color:#48617b}
+.note{margin:9px 0 0}
+.findings{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:21px 0 12px}
+.findings section{border-top:2px solid #b4c9d9;font-size:15px}
+.findings h2{margin:11px 0 6px}
+details{margin-top:13px;padding-top:10px;border-top:1px solid #d1dfeb}
+summary{color:#16548c;font-weight:600;cursor:pointer}
+details p{font-size:15px}
+footer{border-top:1px solid #c3d3e2;margin-top:17px;padding-top:10px;font-size:13px}
+@media(max-width:760px){main{margin:0;padding:20px 17px}header{font-size:12px}.finding{font-size:16px}.findings{grid-template-columns:1fr;gap:9px}td,th{padding:6px 7px}table{font-size:14px}}
+@page{size:A4 portrait;margin:13mm}
+@media print{body{background:white;font-size:10pt;line-height:1.48;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{border-top-width:3pt;padding:9pt 0 0;margin:0;max-width:none}
+header{font-size:9pt}header b{font-size:13pt}h1{font-size:19pt;margin:11pt 0 7pt}.finding{font-size:11pt;padding:7pt 10pt}
+.method,.note{font-size:9pt;margin:6pt 0}h2{font-size:12pt;margin:11pt 0 5pt}.scroll{overflow:visible}
+table{font-size:9.5pt}td,th{padding:3.2pt 4pt}thead th{font-size:8.5pt}
+.findings{grid-template-columns:1fr 1fr;gap:13pt;margin:12pt 0 5pt}.findings section{font-size:9.5pt}.findings h2{margin:6pt 0 3pt}
+details{display:none}footer{font-size:8pt;margin-top:8pt;padding-top:6pt}}
+</style>
+</head>
+<body>
+<main>
+<header><b>DermTriage</b><span>皮肤镜图像分类研究　/　E60 三教师消融</span></header>
+<h1>三教师分组蒸馏能否改善黑色素瘤图像排序？</h1>
+<p class="finding"><strong>固定分组未显示稳定优势。</strong>在相同投影参数量下，固定分组与逐教师投影的平均 AUROC 分别为 0.8817 和 0.8827。按患者配对重采样，平均差为 −0.00092，95% 区间为 [−0.00627, +0.00349]。</p>
+<p class="method">三个教师各自将输入图与同一组 32 张参照图逐一比较，得到三个 32 维归一化相似度向量。对照组 C 让学生分别拟合这三个向量。我设计的 E 组让学生拟合一个总体均值，以及两组教师各自高于总体均值的分量。推理只保留 420 万参数的 MobileNetV3-Large。</p>
+<h2>11 组学生与 E60 教师的分类结果</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="全部实验结果，可横向滚动">
+<table aria-label="学生的三次训练均值与教师单模型结果">
+<thead><tr><th scope="col">训练方式</th><th>AUROC</th><th>平均精度 AP</th><th>检出 / 53</th><th>每百张提示</th><th>达标次数</th><th>跨年 AUROC</th></tr></thead>
+<tbody>
+<tr><th scope="row"><b>A</b> 仅标签</th><td>0.8678</td><td>0.2459</td><td>48.00</td><td>41.18</td><td>2/3</td><td>0.7903</td></tr>
+<tr><th scope="row"><b>B</b> 增加 E60 分类蒸馏</th><td>0.8811</td><td>0.2412</td><td>48.67</td><td>38.59</td><td>3/3</td><td>0.8009</td></tr>
+<tr class="base"><th scope="row"><b>C</b> 逐教师投影</th><td>0.8827</td><td>0.2568</td><td>47.67</td><td>38.49</td><td>1/3</td><td>0.8041</td></tr>
+<tr><th scope="row"><b>D</b> 仅共享均值</th><td>0.8825</td><td>0.2455</td><td>48.00</td><td>39.25</td><td>3/3</td><td>0.8004</td></tr>
+<tr class="group"><th scope="row"><b>E</b> 固定分组</th><td>0.8817</td><td>0.2487</td><td>48.33</td><td>40.91</td><td>3/3</td><td>0.7999</td></tr>
+<tr><th scope="row"><b>P</b> 交换教师的分组权重</th><td>0.8840</td><td>0.2514</td><td>48.67</td><td>42.22</td><td>3/3</td><td>0.8022</td></tr>
+<tr><th scope="row"><b>O</b> 全部分支两两正交约束</th><td>0.8844</td><td>0.2501</td><td>49.00</td><td>41.25</td><td>3/3</td><td>0.8036</td></tr>
+<tr><th scope="row"><b>V</b> 仅分组分支正交约束</th><td>0.8821</td><td>0.2464</td><td>48.67</td><td>42.36</td><td>3/3</td><td>0.8027</td></tr>
+<tr><th scope="row"><b>R</b> 匹配分支间相关性</th><td>0.8856</td><td>0.2406</td><td>48.33</td><td>39.76</td><td>3/3</td><td>0.8037</td></tr>
+<tr><th scope="row"><b>F</b> 逐图自适应分组</th><td>0.8842</td><td>0.2590</td><td>49.33</td><td>39.69</td><td>3/3</td><td>0.8008</td></tr>
+<tr><th scope="row"><b>G</b> 自适应分组与相关性匹配</th><td>0.8819</td><td>0.2601</td><td>47.33</td><td>37.68</td><td>1/3</td><td>0.8016</td></tr>
+<tr class="teacher"><th scope="row">E60　分类教师</th><td>0.9120</td><td>0.2836</td><td>49</td><td>35.33</td><td>1/1</td><td>0.7947</td></tr>
+</tbody></table>
+</div>
+<p class="note">学生指标为三个随机种子的均值。除 A 外，各组均用 E60 做分类蒸馏。每个模型在 3,550 张图像上单独确定阈值，再用于另外 206 名患者的 3,091 张图像。检出至少 48/53 张黑色素瘤图像且提示不超过 1,545 张即达标。跨年列使用 ISIC 2019 的 2,741 张图像。</p>
+<div class="findings">
+<section><h2>固定分组改变了哪些判断？</h2>
+<p>在校准后的阈值下，E 比 C 平均多检出 0.67 张，也多提示 75 张。若把两组提示数量都固定为 1,545 张，两组平均都覆盖 50/53 张阳性图像。固定分组的达标次数更多，排序优势仍缺乏证据。</p></section>
+<section><h2>逐图分配提供了什么线索？</h2>
+<p>F 比 E 平均多检出 1 张，少提示 38 张。三次 AUROC 都略高，平均差为 +0.00244，95% 区间为 [−0.00360, +0.01006]。该比较属于探索性分析，后续应在独立数据上验证。</p></section>
+</div>
+<p class="note"><strong>跨来源表现</strong>　沿用 ISIC 2020 的阈值时，固定分组在 ISIC 2019 上每百张提示 91.38 张。两个来源均已用于开发，跨年数据缺少患者编号。所有指标描述图像分类表现。</p>
+<details>
+<summary>展开实验条件与配对结果</summary>
+<p>训练池含 36,305 张图像、27,750 个病灶。三个特征教师为 ConvNeXt-Small、ConvNeXt-Tiny（E60）和微调后的 PanDerm。所有学生从相同初始权重开始，各更新 960 次。同一随机种子的各组共用增强图像、采样顺序和分类头随机状态。C 与 E 均使用 92,256 个训练投影参数。C 平均分配三个特征目标的权重，E 的共享目标占三分之二。主比较衡量目标变换及其权重分配的合计效果。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="按种子配对结果">
+<table><thead><tr><th>随机种子</th><th>C 的 AUROC</th><th>E 的 AUROC</th><th>E − C</th><th>检出变化</th><th>提示变化</th></tr></thead>
+<tbody>
+<tr><th scope="row">42</th><td>0.89591</td><td>0.88989</td><td>−0.00602</td><td>+2</td><td>+88</td></tr>
+<tr><th scope="row">137</th><td>0.88734</td><td>0.89121</td><td>+0.00387</td><td>−1</td><td>−59</td></tr>
+<tr><th scope="row">2027</th><td>0.86471</td><td>0.86411</td><td>−0.00060</td><td>+1</td><td>+196</td></tr>
+</tbody></table></div>
+<p>对每个种子分别计算成对差值后取平均。每次重采样以患者为单位，同一患者的图像一起入样，三次训练使用同一组患者抽样次数。2,000 次重采样得到的区间反映固定模型下的患者抽样波动。表中指标按原始精度计算后分别四舍五入。</p>
+<p>F 按每张图像上教师与各组平均响应的余弦相似度更新分配比例。固定分组 E 与仅共享均值 D 的 AUROC 平均差为 −0.00073，与交换分配权重 P 的平均差为 −0.00228，两项区间均跨零。</p>
+</details>
+<footer><span>DermTriage　·　赛后三教师蒸馏研究</span><span>33 个学生模型　/　2,000 次患者配对重采样</span></footer>
+</main>
+</body>
+</html>

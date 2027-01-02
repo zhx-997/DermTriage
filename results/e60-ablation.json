@@ -1,0 +1,2923 @@
+{
+  "protocol": "G3-E60",
+  "inference": "Kaggle CPU FP32",
+  "seeds": [
+    42,
+    137,
+    2027
+  ],
+  "arms": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "P",
+    "O",
+    "V",
+    "R",
+    "F",
+    "G"
+  ],
+  "primary": "E-C",
+  "calibration": {
+    "images": 3550,
+    "mel": 69,
+    "patients": 206,
+    "required": 63
+  },
+  "dev": {
+    "images": 3091,
+    "mel": 53,
+    "patients": 206,
+    "mel_patients": 43,
+    "capacity": 1545
+  },
+  "stress": {
+    "images": 2741,
+    "mel": 534,
+    "patients_known": false
+  },
+  "bootstrap": {
+    "replicates": 2000,
+    "unit": "patient",
+    "seed": 20270102,
+    "fixed_models": true
+  },
+  "teacher": {
+    "threshold": 6.033843965269625e-05,
+    "dev": {
+      "auroc": 0.9120324940688387,
+      "ap": 0.2836022491110513,
+      "detected": 49,
+      "flagged": 1092,
+      "false_positive": 1043,
+      "sensitivity": 0.9245283018867925,
+      "flags_per_100": 35.32837269492074,
+      "top_half": 50,
+      "meets_goal": true
+    },
+    "stress": {
+      "auroc": 0.7947465419019157,
+      "ap": 0.5580471886097274,
+      "detected": 521,
+      "flagged": 2459,
+      "false_positive": 1938,
+      "sensitivity": 0.9756554307116105,
+      "flags_per_100": 89.7117840204305,
+      "top_half": 442,
+      "meets_goal": false
+    }
+  },
+  "runs": [
+    {
+      "A": {
+        "threshold": 0.02281966805458069,
+        "dev": {
+          "auroc": 0.8944191188343871,
+          "ap": 0.21701912665656944,
+          "detected": 49,
+          "flagged": 1241,
+          "false_positive": 1192,
+          "sensitivity": 0.9245283018867925,
+          "flags_per_100": 40.148819152377875,
+          "top_half": 51,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.7963061012882062,
+          "ap": 0.5316868564312097,
+          "detected": 524,
+          "flagged": 2378,
+          "false_positive": 1854,
+          "sensitivity": 0.9812734082397003,
+          "flags_per_100": 86.75665815395841,
+          "top_half": 443,
+          "meets_goal": false
+        }
+      },
+      "B": {
+        "threshold": 0.00027357295039109886,
+        "dev": {
+          "auroc": 0.8895748195809061,
+          "ap": 0.2473189001470988,
+          "detected": 49,
+          "flagged": 1220,
+          "false_positive": 1171,
+          "sensitivity": 0.9245283018867925,
+          "flags_per_100": 39.46942736978325,
+          "top_half": 50,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.8070253144149786,
+          "ap": 0.5622457551136492,
+          "detected": 526,
+          "flagged": 2434,
+          "false_positive": 1908,
+          "sensitivity": 0.9850187265917603,
+          "flags_per_100": 88.7997081357169,
+          "top_half": 455,
+          "meets_goal": false
+        }
+      },
+      "C": {
+        "threshold": 0.0006201471551321447,
+        "dev": {
+          "auroc": 0.8959096724508427,
+          "ap": 0.2616304955913415,
+          "detected": 47,
+          "flagged": 1069,
+          "false_positive": 1022,
+          "sensitivity": 0.8867924528301887,
+          "flags_per_100": 34.58427693303138,
+          "top_half": 50,
+          "meets_goal": false
+        },
+        "stress": {
+          "auroc": 0.8058645542188713,
+          "ap": 0.5541952436893135,
+          "detected": 525,
+          "flagged": 2388,
+          "false_positive": 1863,
+          "sensitivity": 0.9831460674157303,
+          "flags_per_100": 87.12148850784385,
+          "top_half": 453,
+          "meets_goal": false
+        }
+      },
+      "D": {
+        "threshold": 0.0007493270677514374,
+        "dev": {
+          "auroc": 0.8959469362912541,
+          "ap": 0.24871657235419303,
+          "detected": 48,
+          "flagged": 1015,
+          "false_positive": 967,
+          "sensitivity": 0.9056603773584906,
+          "flags_per_100": 32.83726949207376,
+          "top_half": 51,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.8069616762463324,
+          "ap": 0.5561726358085791,
+          "detected": 524,
+          "flagged": 2393,
+          "false_positive": 1869,
+          "sensitivity": 0.9812734082397003,
+          "flags_per_100": 87.30390368478658,
+          "top_half": 449,
+          "meets_goal": false
+        }
+      },
+      "E": {
+        "threshold": 0.000297549064271152,
+        "dev": {
+          "auroc": 0.8898853515843343,
+          "ap": 0.2547915777175787,
+          "detected": 49,
+          "flagged": 1157,
+          "false_positive": 1108,
+          "sensitivity": 0.9245283018867925,
+          "flags_per_100": 37.43125202199935,
+          "top_half": 50,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.8017043150072377,
+          "ap": 0.5577226418707175,
+          "detected": 525,
+          "flagged": 2450,
+          "false_positive": 1925,
+          "sensitivity": 0.9831460674157303,
+          "flags_per_100": 89.3834367019336,
+          "top_half": 449,
+          "meets_goal": false
+        }
+      },
+      "P": {
+        "threshold": 0.0004095989279448986,
+        "dev": {
+          "auroc": 0.8936427888258163,
+          "ap": 0.25972401769636816,
+          "detected": 48,
+          "flagged": 1163,
+          "false_positive": 1115,
+          "sensitivity": 0.9056603773584906,
+          "flags_per_100": 37.625363959883536,
+          "top_half": 50,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.8061505017233215,
+          "ap": 0.5678172600310119,
+          "detected": 525,
+          "flagged": 2480,
+          "false_positive": 1955,
+          "sensitivity": 0.9831460674157303,
+          "flags_per_100": 90.47792776358993,
+          "top_half": 452,
+          "meets_goal": false
+        }
+      },
+      "O": {
+        "threshold": 0.0003814671654254198,
+        "dev": {
+          "auroc": 0.8973319090265442,
+          "ap": 0.261330317969931,
+          "detected": 50,
+          "flagged": 1144,
+          "false_positive": 1094,
+          "sensitivity": 0.9433962264150944,
+          "flags_per_100": 37.01067615658363,
+          "top_half": 51,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.8086256022292024,
+          "ap": 0.570643963633884,
+          "detected": 528,
+          "flagged": 2450,
+          "false_positive": 1922,
+          "sensitivity": 0.9887640449438202,
+          "flags_per_100": 89.3834367019336,
+          "top_half": 451,
+          "meets_goal": false
+        }
+      },
+      "V": {
+        "threshold": 0.00025923288194462657,
+        "dev": {
+          "auroc": 0.8937918441874619,
+          "ap": 0.2524672895322266,
+          "detected": 48,
+          "flagged": 1268,
+          "false_positive": 1220,
+          "sensitivity": 0.9056603773584906,
+          "flags_per_100": 41.022322872856684,
+          "top_half": 50,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.8050678043474202,
+          "ap": 0.5577793053063878,
+          "detected": 528,
+          "flagged": 2510,
+          "false_positive": 1982,
+          "sensitivity": 0.9887640449438202,
+          "flags_per_100": 91.57241882524626,
+          "top_half": 456,
+          "meets_goal": false
+        }
+      },
+      "R": {
+        "threshold": 0.0006037194980308414,
+        "dev": {
+          "auroc": 0.8987293030419714,
+          "ap": 0.2469347695925442,
+          "detected": 48,
+          "flagged": 1091,
+          "false_positive": 1043,
+          "sensitivity": 0.9056603773584906,
+          "flags_per_100": 35.29602070527337,
+          "top_half": 51,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.8086264507381179,
+          "ap": 0.5590664732364968,
+          "detected": 524,
+          "flagged": 2406,
+          "false_positive": 1882,
+          "sensitivity": 0.9812734082397003,
+          "flags_per_100": 87.77818314483766,
+          "top_half": 447,
+          "meets_goal": false
+        }
+      },
+      "F": {
+        "threshold": 0.0005187665810808539,
+        "dev": {
+          "auroc": 0.8931583589004684,
+          "ap": 0.2537384306412003,
+          "detected": 49,
+          "flagged": 1105,
+          "false_positive": 1056,
+          "sensitivity": 0.9245283018867925,
+          "flags_per_100": 35.748948560336466,
+          "top_half": 50,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.8052536277998673,
+          "ap": 0.5665615629542361,
+          "detected": 525,
+          "flagged": 2441,
+          "false_positive": 1916,
+          "sensitivity": 0.9831460674157303,
+          "flags_per_100": 89.05508938343671,
+          "top_half": 449,
+          "meets_goal": false
+        }
+      },
+      "G": {
+        "threshold": 0.0007085046381689608,
+        "dev": {
+          "auroc": 0.8900965133466655,
+          "ap": 0.26920688020854994,
+          "detected": 47,
+          "flagged": 1047,
+          "false_positive": 1000,
+          "sensitivity": 0.8867924528301887,
+          "flags_per_100": 33.87253316078939,
+          "top_half": 49,
+          "meets_goal": false
+        },
+        "stress": {
+          "auroc": 0.8080426766044032,
+          "ap": 0.5675435552695689,
+          "detected": 524,
+          "flagged": 2397,
+          "false_positive": 1873,
+          "sensitivity": 0.9812734082397003,
+          "flags_per_100": 87.44983582634075,
+          "top_half": 449,
+          "meets_goal": false
+        }
+      }
+    },
+    {
+      "A": {
+        "threshold": 0.008910061791539192,
+        "dev": {
+          "auroc": 0.8659930192405629,
+          "ap": 0.27794281976455115,
+          "detected": 48,
+          "flagged": 1199,
+          "false_positive": 1151,
+          "sensitivity": 0.9056603773584906,
+          "flags_per_100": 38.79003558718861,
+          "top_half": 49,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.8078738233302618,
+          "ap": 0.5455252334750884,
+          "detected": 523,
+          "flagged": 2288,
+          "false_positive": 1765,
+          "sensitivity": 0.9794007490636704,
+          "flags_per_100": 83.47318496898943,
+          "top_half": 453,
+          "meets_goal": false
+        }
+      },
+      "B": {
+        "threshold": 0.00016430698451586068,
+        "dev": {
+          "auroc": 0.8850596842510589,
+          "ap": 0.22218294107967435,
+          "detected": 48,
+          "flagged": 1139,
+          "false_positive": 1091,
+          "sensitivity": 0.9056603773584906,
+          "flags_per_100": 36.848916208346814,
+          "top_half": 48,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.804773371753817,
+          "ap": 0.5379269428890465,
+          "detected": 525,
+          "flagged": 2487,
+          "false_positive": 1962,
+          "sensitivity": 0.9831460674157303,
+          "flags_per_100": 90.73330901130974,
+          "top_half": 457,
+          "meets_goal": false
+        }
+      },
+      "C": {
+        "threshold": 6.730133463861421e-05,
+        "dev": {
+          "auroc": 0.8873389891562224,
+          "ap": 0.25015338056498154,
+          "detected": 49,
+          "flagged": 1304,
+          "false_positive": 1255,
+          "sensitivity": 0.9245283018867925,
+          "flags_per_100": 42.18699450016176,
+          "top_half": 49,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.8056889128734076,
+          "ap": 0.5448555279572783,
+          "detected": 531,
+          "flagged": 2577,
+          "false_positive": 2046,
+          "sensitivity": 0.9943820224719101,
+          "flags_per_100": 94.01678219627873,
+          "top_half": 453,
+          "meets_goal": false
+        }
+      },
+      "D": {
+        "threshold": 5.418891669251025e-05,
+        "dev": {
+          "auroc": 0.8850286310507162,
+          "ap": 0.2364642362253559,
+          "detected": 48,
+          "flagged": 1328,
+          "false_positive": 1280,
+          "sensitivity": 0.9056603773584906,
+          "flags_per_100": 42.96344225169848,
+          "top_half": 50,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.8056235776869308,
+          "ap": 0.5442153081049783,
+          "detected": 531,
+          "flagged": 2573,
+          "false_positive": 2042,
+          "sensitivity": 0.9943820224719101,
+          "flags_per_100": 93.87085005472456,
+          "top_half": 456,
+          "meets_goal": false
+        }
+      },
+      "E": {
+        "threshold": 8.873476326698437e-05,
+        "dev": {
+          "auroc": 0.8912082179189388,
+          "ap": 0.2503987934458771,
+          "detected": 48,
+          "flagged": 1245,
+          "false_positive": 1197,
+          "sensitivity": 0.9056603773584906,
+          "flags_per_100": 40.27822711096732,
+          "top_half": 50,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.8055056349477064,
+          "ap": 0.5422082943983498,
+          "detected": 530,
+          "flagged": 2559,
+          "false_positive": 2029,
+          "sensitivity": 0.9925093632958801,
+          "flags_per_100": 93.36008755928493,
+          "top_half": 455,
+          "meets_goal": false
+        }
+      },
+      "P": {
+        "threshold": 3.9104317693272606e-05,
+        "dev": {
+          "auroc": 0.8897673494230316,
+          "ap": 0.24192271550332947,
+          "detected": 49,
+          "flagged": 1426,
+          "false_positive": 1377,
+          "sensitivity": 0.9245283018867925,
+          "flags_per_100": 46.13393723714008,
+          "top_half": 49,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.7999470530436863,
+          "ap": 0.5306801243684208,
+          "detected": 531,
+          "flagged": 2636,
+          "false_positive": 2105,
+          "sensitivity": 0.9943820224719101,
+          "flags_per_100": 96.16928128420284,
+          "top_half": 451,
+          "meets_goal": false
+        }
+      },
+      "O": {
+        "threshold": 6.32027949905023e-05,
+        "dev": {
+          "auroc": 0.8895499770206319,
+          "ap": 0.24199566170843995,
+          "detected": 49,
+          "flagged": 1334,
+          "false_positive": 1285,
+          "sensitivity": 0.9245283018867925,
+          "flags_per_100": 43.15755418958266,
+          "top_half": 49,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.8062243219989513,
+          "ap": 0.5475673031384602,
+          "detected": 531,
+          "flagged": 2585,
+          "false_positive": 2054,
+          "sensitivity": 0.9943820224719101,
+          "flags_per_100": 94.30864647938708,
+          "top_half": 452,
+          "meets_goal": false
+        }
+      },
+      "V": {
+        "threshold": 6.767105514882132e-05,
+        "dev": {
+          "auroc": 0.8914504328816129,
+          "ap": 0.23508447234069915,
+          "detected": 50,
+          "flagged": 1353,
+          "false_positive": 1303,
+          "sensitivity": 0.9433962264150944,
+          "flags_per_100": 43.77224199288256,
+          "top_half": 50,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.805609153035371,
+          "ap": 0.5432491857142382,
+          "detected": 531,
+          "flagged": 2588,
+          "false_positive": 2057,
+          "sensitivity": 0.9943820224719101,
+          "flags_per_100": 94.41809558555272,
+          "top_half": 456,
+          "meets_goal": false
+        }
+      },
+      "R": {
+        "threshold": 0.00010386025678599253,
+        "dev": {
+          "auroc": 0.8897114536624144,
+          "ap": 0.24476752972872004,
+          "detected": 49,
+          "flagged": 1267,
+          "false_positive": 1218,
+          "sensitivity": 0.9245283018867925,
+          "flags_per_100": 40.98997088320932,
+          "top_half": 50,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.8061216524202018,
+          "ap": 0.5374285840659739,
+          "detected": 530,
+          "flagged": 2551,
+          "false_positive": 2021,
+          "sensitivity": 0.9925093632958801,
+          "flags_per_100": 93.06822327617658,
+          "top_half": 456,
+          "meets_goal": false
+        }
+      },
+      "F": {
+        "threshold": 6.49680441711098e-05,
+        "dev": {
+          "auroc": 0.8919100202466865,
+          "ap": 0.26902359900841716,
+          "detected": 49,
+          "flagged": 1279,
+          "false_positive": 1230,
+          "sensitivity": 0.9245283018867925,
+          "flags_per_100": 41.37819475897768,
+          "top_half": 50,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.8018901384596848,
+          "ap": 0.5391276845621387,
+          "detected": 531,
+          "flagged": 2577,
+          "false_positive": 2046,
+          "sensitivity": 0.9943820224719101,
+          "flags_per_100": 94.01678219627873,
+          "top_half": 452,
+          "meets_goal": false
+        }
+      },
+      "G": {
+        "threshold": 5.506968227564357e-05,
+        "dev": {
+          "auroc": 0.8882084787658217,
+          "ap": 0.2536542926230927,
+          "detected": 48,
+          "flagged": 1272,
+          "false_positive": 1224,
+          "sensitivity": 0.9056603773584906,
+          "flags_per_100": 41.15173083144613,
+          "top_half": 50,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.8004069448757698,
+          "ap": 0.5384939004369373,
+          "detected": 531,
+          "flagged": 2590,
+          "false_positive": 2059,
+          "sensitivity": 0.9943820224719101,
+          "flags_per_100": 94.4910616563298,
+          "top_half": 450,
+          "meets_goal": false
+        }
+      }
+    },
+    {
+      "A": {
+        "threshold": 0.012002158910036087,
+        "dev": {
+          "auroc": 0.8428645956252252,
+          "ap": 0.2427622229543237,
+          "detected": 47,
+          "flagged": 1379,
+          "false_positive": 1332,
+          "sensitivity": 0.8867924528301887,
+          "flags_per_100": 44.613393723714005,
+          "top_half": 48,
+          "meets_goal": false
+        },
+        "stress": {
+          "auroc": 0.7665938646017354,
+          "ap": 0.49631412558733995,
+          "detected": 516,
+          "flagged": 2251,
+          "false_positive": 1735,
+          "sensitivity": 0.9662921348314607,
+          "flags_per_100": 82.12331265961328,
+          "top_half": 424,
+          "meets_goal": false
+        }
+      },
+      "B": {
+        "threshold": 0.0002196197456214577,
+        "dev": {
+          "auroc": 0.8687194902306631,
+          "ap": 0.25412435927153837,
+          "detected": 49,
+          "flagged": 1219,
+          "false_positive": 1170,
+          "sensitivity": 0.9245283018867925,
+          "flags_per_100": 39.43707538013588,
+          "top_half": 49,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.7909384338901249,
+          "ap": 0.5296365559956006,
+          "detected": 525,
+          "flagged": 2398,
+          "false_positive": 1873,
+          "sensitivity": 0.9831460674157303,
+          "flags_per_100": 87.4863188617293,
+          "top_half": 446,
+          "meets_goal": false
+        }
+      },
+      "C": {
+        "threshold": 0.00016120082000270486,
+        "dev": {
+          "auroc": 0.86470741674637,
+          "ap": 0.25867810451770384,
+          "detected": 47,
+          "flagged": 1196,
+          "false_positive": 1149,
+          "sensitivity": 0.8867924528301887,
+          "flags_per_100": 38.69297961824652,
+          "top_half": 51,
+          "meets_goal": false
+        },
+        "stress": {
+          "auroc": 0.8006224661402517,
+          "ap": 0.5519206389702712,
+          "detected": 525,
+          "flagged": 2391,
+          "false_positive": 1866,
+          "sensitivity": 0.9831460674157303,
+          "flags_per_100": 87.23093761400949,
+          "top_half": 444,
+          "meets_goal": false
+        }
+      },
+      "D": {
+        "threshold": 0.00011857860226882622,
+        "dev": {
+          "auroc": 0.8664153427652254,
+          "ap": 0.25139928307786513,
+          "detected": 48,
+          "flagged": 1297,
+          "false_positive": 1249,
+          "sensitivity": 0.9056603773584906,
+          "flags_per_100": 41.96053057263022,
+          "top_half": 50,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.7886517023634367,
+          "ap": 0.5373401198402393,
+          "detected": 525,
+          "flagged": 2437,
+          "false_positive": 1912,
+          "sensitivity": 0.9831460674157303,
+          "flags_per_100": 88.90915724188253,
+          "top_half": 439,
+          "meets_goal": false
+        }
+      },
+      "E": {
+        "threshold": 7.862180791562423e-05,
+        "dev": {
+          "auroc": 0.8641111952997876,
+          "ap": 0.24087424453566741,
+          "detected": 48,
+          "flagged": 1392,
+          "false_positive": 1344,
+          "sensitivity": 0.9056603773584906,
+          "flags_per_100": 45.03396958912973,
+          "top_half": 50,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.7924207789651245,
+          "ap": 0.5469676513551729,
+          "detected": 529,
+          "flagged": 2505,
+          "false_positive": 1976,
+          "sensitivity": 0.9906367041198502,
+          "flags_per_100": 91.39000364830355,
+          "top_half": 434,
+          "meets_goal": false
+        }
+      },
+      "P": {
+        "threshold": 0.00011140464630443603,
+        "dev": {
+          "auroc": 0.8686263306296347,
+          "ap": 0.2525645492175991,
+          "detected": 49,
+          "flagged": 1326,
+          "false_positive": 1277,
+          "sensitivity": 0.9245283018867925,
+          "flags_per_100": 42.898738272403754,
+          "top_half": 49,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.8006402848274726,
+          "ap": 0.5522323676184437,
+          "detected": 524,
+          "flagged": 2439,
+          "false_positive": 1915,
+          "sensitivity": 0.9812734082397003,
+          "flags_per_100": 88.98212331265961,
+          "top_half": 442,
+          "meets_goal": false
+        }
+      },
+      "O": {
+        "threshold": 9.958624286809936e-05,
+        "dev": {
+          "auroc": 0.8662041810028942,
+          "ap": 0.24705560787796077,
+          "detected": 48,
+          "flagged": 1347,
+          "false_positive": 1299,
+          "sensitivity": 0.9056603773584906,
+          "flags_per_100": 43.57813005499838,
+          "top_half": 51,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.7958860893751409,
+          "ap": 0.5457736363014416,
+          "detected": 524,
+          "flagged": 2463,
+          "false_positive": 1939,
+          "sensitivity": 0.9812734082397003,
+          "flags_per_100": 89.85771616198468,
+          "top_half": 445,
+          "meets_goal": false
+        }
+      },
+      "V": {
+        "threshold": 0.00012560802861116827,
+        "dev": {
+          "auroc": 0.8609872433452992,
+          "ap": 0.2517330426523289,
+          "detected": 48,
+          "flagged": 1307,
+          "false_positive": 1259,
+          "sensitivity": 0.9056603773584906,
+          "flags_per_100": 42.28405046910385,
+          "top_half": 49,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.7974066173513286,
+          "ap": 0.5448808365397417,
+          "detected": 525,
+          "flagged": 2422,
+          "false_positive": 1897,
+          "sensitivity": 0.9831460674157303,
+          "flags_per_100": 88.36191171105436,
+          "top_half": 445,
+          "meets_goal": false
+        }
+      },
+      "R": {
+        "threshold": 0.00013735020183958113,
+        "dev": {
+          "auroc": 0.8684275901474406,
+          "ap": 0.2301217450417664,
+          "detected": 48,
+          "flagged": 1329,
+          "false_positive": 1281,
+          "sensitivity": 0.9056603773584906,
+          "flags_per_100": 42.99579424134584,
+          "top_half": 49,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.7962967676901382,
+          "ap": 0.5439153296546595,
+          "detected": 526,
+          "flagged": 2459,
+          "false_positive": 1933,
+          "sensitivity": 0.9850187265917603,
+          "flags_per_100": 89.7117840204305,
+          "top_half": 445,
+          "meets_goal": false
+        }
+      },
+      "F": {
+        "threshold": 0.0001379996247123927,
+        "dev": {
+          "auroc": 0.8674587302967444,
+          "ap": 0.2541946836373649,
+          "detected": 50,
+          "flagged": 1296,
+          "false_positive": 1246,
+          "sensitivity": 0.9433962264150944,
+          "flags_per_100": 41.92817858298285,
+          "top_half": 50,
+          "meets_goal": true
+        },
+        "stress": {
+          "auroc": 0.7951954031181006,
+          "ap": 0.5469930653782514,
+          "detected": 526,
+          "flagged": 2433,
+          "false_positive": 1907,
+          "sensitivity": 0.9850187265917603,
+          "flags_per_100": 88.76322510032834,
+          "top_half": 443,
+          "meets_goal": false
+        }
+      },
+      "G": {
+        "threshold": 0.00017295275756623596,
+        "dev": {
+          "auroc": 0.8674959941371557,
+          "ap": 0.25731193339144154,
+          "detected": 47,
+          "flagged": 1175,
+          "false_positive": 1128,
+          "sensitivity": 0.8867924528301887,
+          "flags_per_100": 38.01358783565189,
+          "top_half": 50,
+          "meets_goal": false
+        },
+        "stress": {
+          "auroc": 0.7963909521797348,
+          "ap": 0.546445970038437,
+          "detected": 521,
+          "flagged": 2346,
+          "false_positive": 1825,
+          "sensitivity": 0.9756554307116105,
+          "flags_per_100": 85.58920102152499,
+          "top_half": 442,
+          "meets_goal": false
+        }
+      }
+    }
+  ],
+  "means": {
+    "A": {
+      "dev": {
+        "auroc": 0.8677589112333918,
+        "ap": 0.24590805645848143,
+        "detected": 48.0,
+        "flagged": 1273.0,
+        "false_positive": 1225.0,
+        "sensitivity": 0.9056603773584907,
+        "flags_per_100": 41.184082821093504,
+        "top_half": 49.333333333333336,
+        "seeds_meeting_goal": 2
+      },
+      "stress": {
+        "auroc": 0.7902579297400679,
+        "ap": 0.5245087384978794,
+        "detected": 521.0,
+        "flagged": 2305.6666666666665,
+        "false_positive": 1784.6666666666667,
+        "sensitivity": 0.9756554307116105,
+        "flags_per_100": 84.11771859418704,
+        "top_half": 440.0,
+        "seeds_meeting_goal": 0
+      }
+    },
+    "B": {
+      "dev": {
+        "auroc": 0.881117998020876,
+        "ap": 0.2412087334994372,
+        "detected": 48.666666666666664,
+        "flagged": 1192.6666666666667,
+        "false_positive": 1144.0,
+        "sensitivity": 0.9182389937106917,
+        "flags_per_100": 38.58513965275531,
+        "top_half": 49.0,
+        "seeds_meeting_goal": 3
+      },
+      "stress": {
+        "auroc": 0.8009123733529734,
+        "ap": 0.5432697513327654,
+        "detected": 525.3333333333334,
+        "flagged": 2439.6666666666665,
+        "false_positive": 1914.3333333333333,
+        "sensitivity": 0.9837702871410737,
+        "flags_per_100": 89.00644533625199,
+        "top_half": 452.6666666666667,
+        "seeds_meeting_goal": 0
+      }
+    },
+    "C": {
+      "dev": {
+        "auroc": 0.8826520261178117,
+        "ap": 0.25682066022467565,
+        "detected": 47.666666666666664,
+        "flagged": 1189.6666666666667,
+        "false_positive": 1142.0,
+        "sensitivity": 0.89937106918239,
+        "flags_per_100": 38.488083683813215,
+        "top_half": 50.0,
+        "seeds_meeting_goal": 1
+      },
+      "stress": {
+        "auroc": 0.8040586444108436,
+        "ap": 0.5503238035389543,
+        "detected": 527.0,
+        "flagged": 2452.0,
+        "false_positive": 1925.0,
+        "sensitivity": 0.9868913857677902,
+        "flags_per_100": 89.4564027727107,
+        "top_half": 450.0,
+        "seeds_meeting_goal": 0
+      }
+    },
+    "D": {
+      "dev": {
+        "auroc": 0.8824636367023985,
+        "ap": 0.24552669721913803,
+        "detected": 48.0,
+        "flagged": 1213.3333333333333,
+        "false_positive": 1165.3333333333333,
+        "sensitivity": 0.9056603773584907,
+        "flags_per_100": 39.25374743880082,
+        "top_half": 50.333333333333336,
+        "seeds_meeting_goal": 3
+      },
+      "stress": {
+        "auroc": 0.8004123187655666,
+        "ap": 0.545909354584599,
+        "detected": 526.6666666666666,
+        "flagged": 2467.6666666666665,
+        "false_positive": 1941.0,
+        "sensitivity": 0.986267166042447,
+        "flags_per_100": 90.0279703271312,
+        "top_half": 448.0,
+        "seeds_meeting_goal": 0
+      }
+    },
+    "E": {
+      "dev": {
+        "auroc": 0.8817349216010203,
+        "ap": 0.24868820523304105,
+        "detected": 48.333333333333336,
+        "flagged": 1264.6666666666667,
+        "false_positive": 1216.3333333333333,
+        "sensitivity": 0.9119496855345912,
+        "flags_per_100": 40.91448290736546,
+        "top_half": 50.0,
+        "seeds_meeting_goal": 3
+      },
+      "stress": {
+        "auroc": 0.7998769096400228,
+        "ap": 0.5489661958747467,
+        "detected": 528.0,
+        "flagged": 2504.6666666666665,
+        "false_positive": 1976.6666666666667,
+        "sensitivity": 0.9887640449438203,
+        "flags_per_100": 91.37784263650735,
+        "top_half": 446.0,
+        "seeds_meeting_goal": 0
+      }
+    },
+    "P": {
+      "dev": {
+        "auroc": 0.8840121562928275,
+        "ap": 0.2514037608057656,
+        "detected": 48.666666666666664,
+        "flagged": 1305.0,
+        "false_positive": 1256.3333333333333,
+        "sensitivity": 0.9182389937106917,
+        "flags_per_100": 42.21934648980912,
+        "top_half": 49.333333333333336,
+        "seeds_meeting_goal": 3
+      },
+      "stress": {
+        "auroc": 0.8022459465314934,
+        "ap": 0.5502432506726255,
+        "detected": 526.6666666666666,
+        "flagged": 2518.3333333333335,
+        "false_positive": 1991.6666666666667,
+        "sensitivity": 0.9862671660424468,
+        "flags_per_100": 91.8764441201508,
+        "top_half": 448.3333333333333,
+        "seeds_meeting_goal": 0
+      }
+    },
+    "O": {
+      "dev": {
+        "auroc": 0.8843620223500235,
+        "ap": 0.2501271958521106,
+        "detected": 49.0,
+        "flagged": 1275.0,
+        "false_positive": 1226.0,
+        "sensitivity": 0.9245283018867925,
+        "flags_per_100": 41.248786800388224,
+        "top_half": 50.333333333333336,
+        "seeds_meeting_goal": 3
+      },
+      "stress": {
+        "auroc": 0.8035786712010982,
+        "ap": 0.5546616343579286,
+        "detected": 527.6666666666666,
+        "flagged": 2499.3333333333335,
+        "false_positive": 1971.6666666666667,
+        "sensitivity": 0.988139825218477,
+        "flags_per_100": 91.18326644776846,
+        "top_half": 449.3333333333333,
+        "seeds_meeting_goal": 0
+      }
+    },
+    "V": {
+      "dev": {
+        "auroc": 0.8820765068047912,
+        "ap": 0.24642826817508487,
+        "detected": 48.666666666666664,
+        "flagged": 1309.3333333333333,
+        "false_positive": 1260.6666666666667,
+        "sensitivity": 0.9182389937106917,
+        "flags_per_100": 42.3595384449477,
+        "top_half": 49.666666666666664,
+        "seeds_meeting_goal": 3
+      },
+      "stress": {
+        "auroc": 0.8026945249113732,
+        "ap": 0.5486364425201226,
+        "detected": 528.0,
+        "flagged": 2506.6666666666665,
+        "false_positive": 1978.6666666666667,
+        "sensitivity": 0.9887640449438203,
+        "flags_per_100": 91.45080870728445,
+        "top_half": 452.3333333333333,
+        "seeds_meeting_goal": 0
+      }
+    },
+    "R": {
+      "dev": {
+        "auroc": 0.8856227822839422,
+        "ap": 0.24060801478767688,
+        "detected": 48.333333333333336,
+        "flagged": 1229.0,
+        "false_positive": 1180.6666666666667,
+        "sensitivity": 0.9119496855345912,
+        "flags_per_100": 39.76059527660951,
+        "top_half": 50.0,
+        "seeds_meeting_goal": 3
+      },
+      "stress": {
+        "auroc": 0.8036816236161526,
+        "ap": 0.5468034623190434,
+        "detected": 526.6666666666666,
+        "flagged": 2472.0,
+        "false_positive": 1945.3333333333333,
+        "sensitivity": 0.9862671660424468,
+        "flags_per_100": 90.1860634804816,
+        "top_half": 449.3333333333333,
+        "seeds_meeting_goal": 0
+      }
+    },
+    "F": {
+      "dev": {
+        "auroc": 0.8841757031479665,
+        "ap": 0.2589855710956608,
+        "detected": 49.333333333333336,
+        "flagged": 1226.6666666666667,
+        "false_positive": 1177.3333333333333,
+        "sensitivity": 0.9308176100628932,
+        "flags_per_100": 39.685107300765665,
+        "top_half": 50.0,
+        "seeds_meeting_goal": 3
+      },
+      "stress": {
+        "auroc": 0.8007797231258843,
+        "ap": 0.5508941042982087,
+        "detected": 527.3333333333334,
+        "flagged": 2483.6666666666665,
+        "false_positive": 1956.3333333333333,
+        "sensitivity": 0.9875156054931336,
+        "flags_per_100": 90.61169889334792,
+        "top_half": 448.0,
+        "seeds_meeting_goal": 0
+      }
+    },
+    "G": {
+      "dev": {
+        "auroc": 0.8819336620832142,
+        "ap": 0.26005770207436135,
+        "detected": 47.333333333333336,
+        "flagged": 1164.6666666666667,
+        "false_positive": 1117.3333333333333,
+        "sensitivity": 0.8930817610062892,
+        "flags_per_100": 37.679283942629134,
+        "top_half": 49.666666666666664,
+        "seeds_meeting_goal": 1
+      },
+      "stress": {
+        "auroc": 0.8016135245533026,
+        "ap": 0.5508278085816477,
+        "detected": 525.3333333333334,
+        "flagged": 2444.3333333333335,
+        "false_positive": 1919.0,
+        "sensitivity": 0.9837702871410737,
+        "flags_per_100": 89.1766995013985,
+        "top_half": 447.0,
+        "seeds_meeting_goal": 0
+      }
+    }
+  },
+  "contrasts": {
+    "E-C": {
+      "patient_95": [
+        -0.006265882262692374,
+        0.0034930680196677113
+      ],
+      "dev": {
+        "auroc": {
+          "delta": [
+            -0.0060243208665083925,
+            0.003869228762716337,
+            -0.0005962214465823346
+          ],
+          "mean": -0.0009171045167914634
+        },
+        "ap": {
+          "delta": [
+            -0.006838917873762784,
+            0.0002454128808955791,
+            -0.01780385998203643
+          ],
+          "mean": -0.008132454991634544
+        },
+        "detected": {
+          "delta": [
+            2,
+            -1,
+            1
+          ],
+          "mean": 0.6666666666666666
+        },
+        "flagged": {
+          "delta": [
+            88,
+            -59,
+            196
+          ],
+          "mean": 75.0
+        },
+        "top_half": {
+          "delta": [
+            0,
+            1,
+            -1
+          ],
+          "mean": 0.0
+        }
+      },
+      "stress": {
+        "auroc": {
+          "delta": [
+            -0.004160239211633554,
+            -0.00018327792570116408,
+            -0.008201687175127148
+          ],
+          "mean": -0.004181734770820622
+        },
+        "ap": {
+          "delta": [
+            0.003527398181404018,
+            -0.0026472335589284857,
+            -0.004952987615098325
+          ],
+          "mean": -0.0013576076642075978
+        },
+        "detected": {
+          "delta": [
+            0,
+            -1,
+            4
+          ],
+          "mean": 1.0
+        },
+        "flagged": {
+          "delta": [
+            62,
+            -18,
+            114
+          ],
+          "mean": 52.666666666666664
+        },
+        "top_half": {
+          "delta": [
+            -4,
+            2,
+            -10
+          ],
+          "mean": -4.0
+        }
+      },
+      "consistent_gain": false,
+      "consistent_loss": false
+    },
+    "E-D": {
+      "patient_95": [
+        -0.007660887944275314,
+        0.005072266988371127
+      ],
+      "dev": {
+        "auroc": {
+          "delta": [
+            -0.006061584706919754,
+            0.00617958686822262,
+            -0.0023041474654377225
+          ],
+          "mean": -0.0007287151013782855
+        },
+        "ap": {
+          "delta": [
+            0.006075005363385677,
+            0.013934557220521226,
+            -0.010525038542197718
+          ],
+          "mean": 0.003161508013903062
+        },
+        "detected": {
+          "delta": [
+            1,
+            0,
+            0
+          ],
+          "mean": 0.3333333333333333
+        },
+        "flagged": {
+          "delta": [
+            142,
+            -83,
+            95
+          ],
+          "mean": 51.333333333333336
+        },
+        "top_half": {
+          "delta": [
+            -1,
+            0,
+            0
+          ],
+          "mean": -0.3333333333333333
+        }
+      },
+      "stress": {
+        "auroc": {
+          "delta": [
+            -0.005257361239094704,
+            -0.00011794273922438592,
+            0.003769076601687793
+          ],
+          "mean": -0.0005354091255437657
+        },
+        "ap": {
+          "delta": [
+            0.0015500060621383982,
+            -0.00200701370662848,
+            0.009627531514933563
+          ],
+          "mean": 0.003056841290147827
+        },
+        "detected": {
+          "delta": [
+            1,
+            -1,
+            4
+          ],
+          "mean": 1.3333333333333333
+        },
+        "flagged": {
+          "delta": [
+            57,
+            -14,
+            68
+          ],
+          "mean": 37.0
+        },
+        "top_half": {
+          "delta": [
+            0,
+            -1,
+            -5
+          ],
+          "mean": -2.0
+        }
+      },
+      "consistent_gain": false,
+      "consistent_loss": false
+    },
+    "E-P": {
+      "patient_95": [
+        -0.010502260224987856,
+        0.003951685787264056
+      ],
+      "dev": {
+        "auroc": {
+          "delta": [
+            -0.00375743724148192,
+            0.0014408684959071882,
+            -0.004515135329847042
+          ],
+          "mean": -0.002277234691807258
+        },
+        "ap": {
+          "delta": [
+            -0.004932439978789449,
+            0.00847607794254765,
+            -0.011690304681931663
+          ],
+          "mean": -0.0027155555727244873
+        },
+        "detected": {
+          "delta": [
+            1,
+            -1,
+            -1
+          ],
+          "mean": -0.3333333333333333
+        },
+        "flagged": {
+          "delta": [
+            -6,
+            -181,
+            66
+          ],
+          "mean": -40.333333333333336
+        },
+        "top_half": {
+          "delta": [
+            0,
+            1,
+            1
+          ],
+          "mean": 0.6666666666666666
+        }
+      },
+      "stress": {
+        "auroc": {
+          "delta": [
+            -0.0044461867160837665,
+            0.005558581904020143,
+            -0.008219505862348098
+          ],
+          "mean": -0.0023690368914705737
+        },
+        "ap": {
+          "delta": [
+            -0.010094618160294333,
+            0.011528170029929008,
+            -0.005264716263270852
+          ],
+          "mean": -0.0012770547978787257
+        },
+        "detected": {
+          "delta": [
+            0,
+            -1,
+            5
+          ],
+          "mean": 1.3333333333333333
+        },
+        "flagged": {
+          "delta": [
+            -30,
+            -77,
+            66
+          ],
+          "mean": -13.666666666666666
+        },
+        "top_half": {
+          "delta": [
+            -3,
+            4,
+            -8
+          ],
+          "mean": -2.3333333333333335
+        }
+      },
+      "consistent_gain": false,
+      "consistent_loss": false
+    },
+    "E-B": {
+      "patient_95": [
+        -0.008070470237301444,
+        0.009228041553364244
+      ],
+      "dev": {
+        "auroc": {
+          "delta": [
+            0.00031053200342823217,
+            0.00614853366787993,
+            -0.004608294930875445
+          ],
+          "mean": 0.0006169235801442389
+        },
+        "ap": {
+          "delta": [
+            0.0074726775704798964,
+            0.028215852366202776,
+            -0.013250114735870955
+          ],
+          "mean": 0.007479471733603906
+        },
+        "detected": {
+          "delta": [
+            0,
+            0,
+            -1
+          ],
+          "mean": -0.3333333333333333
+        },
+        "flagged": {
+          "delta": [
+            -63,
+            106,
+            173
+          ],
+          "mean": 72.0
+        },
+        "top_half": {
+          "delta": [
+            0,
+            2,
+            1
+          ],
+          "mean": 1.0
+        }
+      },
+      "stress": {
+        "auroc": {
+          "delta": [
+            -0.0053209994077408895,
+            0.0007322631938894153,
+            0.0014823450749996692
+          ],
+          "mean": -0.0010354637129506017
+        },
+        "ap": {
+          "delta": [
+            -0.004523113242931642,
+            0.0042813515093033105,
+            0.017331095359572335
+          ],
+          "mean": 0.005696444541981334
+        },
+        "detected": {
+          "delta": [
+            -1,
+            5,
+            4
+          ],
+          "mean": 2.6666666666666665
+        },
+        "flagged": {
+          "delta": [
+            16,
+            72,
+            107
+          ],
+          "mean": 65.0
+        },
+        "top_half": {
+          "delta": [
+            -6,
+            -2,
+            -12
+          ],
+          "mean": -6.666666666666667
+        }
+      },
+      "consistent_gain": false,
+      "consistent_loss": false
+    },
+    "B-A": {
+      "patient_95": [
+        -0.0004665359655956907,
+        0.027215050119715797
+      ],
+      "dev": {
+        "auroc": {
+          "delta": [
+            -0.004844299253480955,
+            0.01906666501049592,
+            0.025854894605437884
+          ],
+          "mean": 0.013359086787484284
+        },
+        "ap": {
+          "delta": [
+            0.03029977349052937,
+            -0.05575987868487681,
+            0.011362136317214666
+          ],
+          "mean": -0.004699322959044257
+        },
+        "detected": {
+          "delta": [
+            0,
+            0,
+            2
+          ],
+          "mean": 0.6666666666666666
+        },
+        "flagged": {
+          "delta": [
+            -21,
+            -60,
+            -160
+          ],
+          "mean": -80.33333333333333
+        },
+        "top_half": {
+          "delta": [
+            -1,
+            -1,
+            1
+          ],
+          "mean": -0.3333333333333333
+        }
+      },
+      "stress": {
+        "auroc": {
+          "delta": [
+            0.010719213126772376,
+            -0.003100451576444785,
+            0.02434456928838946
+          ],
+          "mean": 0.010654443612905684
+        },
+        "ap": {
+          "delta": [
+            0.03055889868243944,
+            -0.007598290586041889,
+            0.033322430408260606
+          ],
+          "mean": 0.018761012834886053
+        },
+        "detected": {
+          "delta": [
+            2,
+            2,
+            9
+          ],
+          "mean": 4.333333333333333
+        },
+        "flagged": {
+          "delta": [
+            56,
+            199,
+            147
+          ],
+          "mean": 134.0
+        },
+        "top_half": {
+          "delta": [
+            12,
+            4,
+            22
+          ],
+          "mean": 12.666666666666666
+        }
+      },
+      "consistent_gain": false,
+      "consistent_loss": false
+    },
+    "C-B": {
+      "patient_95": [
+        -0.006985649885235291,
+        0.010561087390175429
+      ],
+      "dev": {
+        "auroc": {
+          "delta": [
+            0.006334852869936625,
+            0.0022793049051635927,
+            -0.0040120734842931105
+          ],
+          "mean": 0.0015340280969357023
+        },
+        "ap": {
+          "delta": [
+            0.01431159544424268,
+            0.027970439485307197,
+            0.004553745246165475
+          ],
+          "mean": 0.01561192672523845
+        },
+        "detected": {
+          "delta": [
+            -2,
+            1,
+            -2
+          ],
+          "mean": -1.0
+        },
+        "flagged": {
+          "delta": [
+            -151,
+            165,
+            -23
+          ],
+          "mean": -3.0
+        },
+        "top_half": {
+          "delta": [
+            0,
+            1,
+            2
+          ],
+          "mean": 1.0
+        }
+      },
+      "stress": {
+        "auroc": {
+          "delta": [
+            -0.0011607601961073355,
+            0.0009155411195905794,
+            0.009684032250126817
+          ],
+          "mean": 0.0031462710578700204
+        },
+        "ap": {
+          "delta": [
+            -0.00805051142433566,
+            0.006928585068231796,
+            0.02228408297467066
+          ],
+          "mean": 0.007054052206188932
+        },
+        "detected": {
+          "delta": [
+            -1,
+            6,
+            0
+          ],
+          "mean": 1.6666666666666667
+        },
+        "flagged": {
+          "delta": [
+            -46,
+            90,
+            -7
+          ],
+          "mean": 12.333333333333334
+        },
+        "top_half": {
+          "delta": [
+            -2,
+            -4,
+            -2
+          ],
+          "mean": -2.6666666666666665
+        }
+      },
+      "consistent_gain": false,
+      "consistent_loss": false
+    },
+    "D-B": {
+      "patient_95": [
+        -0.007919538147235443,
+        0.011620410828198311
+      ],
+      "dev": {
+        "auroc": {
+          "delta": [
+            0.006372116710347986,
+            -3.105320034268999e-05,
+            -0.0023041474654377225
+          ],
+          "mean": 0.0013456386815225245
+        },
+        "ap": {
+          "delta": [
+            0.0013976722070942194,
+            0.01428129514568155,
+            -0.002725076193673237
+          ],
+          "mean": 0.004317963719700844
+        },
+        "detected": {
+          "delta": [
+            -1,
+            0,
+            -1
+          ],
+          "mean": -0.6666666666666666
+        },
+        "flagged": {
+          "delta": [
+            -205,
+            189,
+            78
+          ],
+          "mean": 20.666666666666668
+        },
+        "top_half": {
+          "delta": [
+            1,
+            2,
+            1
+          ],
+          "mean": 1.3333333333333333
+        }
+      },
+      "stress": {
+        "auroc": {
+          "delta": [
+            -6.36381686461851e-05,
+            0.0008502059331138012,
+            -0.002286731526688124
+          ],
+          "mean": -0.000500054587406836
+        },
+        "ap": {
+          "delta": [
+            -0.0060731193050700405,
+            0.00628836521593179,
+            0.007703563844638772
+          ],
+          "mean": 0.0026396032518335075
+        },
+        "detected": {
+          "delta": [
+            -2,
+            6,
+            0
+          ],
+          "mean": 1.3333333333333333
+        },
+        "flagged": {
+          "delta": [
+            -41,
+            86,
+            39
+          ],
+          "mean": 28.0
+        },
+        "top_half": {
+          "delta": [
+            -6,
+            -1,
+            -7
+          ],
+          "mean": -4.666666666666667
+        }
+      },
+      "consistent_gain": false,
+      "consistent_loss": false
+    },
+    "O-E": {
+      "patient_95": [
+        -0.004356004767237699,
+        0.01258593755075397
+      ],
+      "dev": {
+        "auroc": {
+          "delta": [
+            0.0074465574422099,
+            -0.0016582408983069064,
+            0.0020929857031065646
+          ],
+          "mean": 0.002627100749003186
+        },
+        "ap": {
+          "delta": [
+            0.006538740252352293,
+            -0.008403131737437175,
+            0.006181363342293356
+          ],
+          "mean": 0.0014389906190694912
+        },
+        "detected": {
+          "delta": [
+            1,
+            1,
+            0
+          ],
+          "mean": 0.6666666666666666
+        },
+        "flagged": {
+          "delta": [
+            -13,
+            89,
+            -45
+          ],
+          "mean": 10.333333333333334
+        },
+        "top_half": {
+          "delta": [
+            1,
+            -1,
+            1
+          ],
+          "mean": 0.3333333333333333
+        }
+      },
+      "stress": {
+        "auroc": {
+          "delta": [
+            0.006921287221964723,
+            0.0007186870512448928,
+            0.003465310410016409
+          ],
+          "mean": 0.0037017615610753416
+        },
+        "ap": {
+          "delta": [
+            0.012921321763166516,
+            0.005359008740110416,
+            -0.00119401505373129
+          ],
+          "mean": 0.0056954384831818805
+        },
+        "detected": {
+          "delta": [
+            3,
+            1,
+            -5
+          ],
+          "mean": -0.3333333333333333
+        },
+        "flagged": {
+          "delta": [
+            0,
+            26,
+            -42
+          ],
+          "mean": -5.333333333333333
+        },
+        "top_half": {
+          "delta": [
+            2,
+            -3,
+            11
+          ],
+          "mean": 3.3333333333333335
+        }
+      },
+      "consistent_gain": false,
+      "consistent_loss": false
+    },
+    "V-E": {
+      "patient_95": [
+        -0.004129185769903172,
+        0.005358799444911671
+      ],
+      "dev": {
+        "auroc": {
+          "delta": [
+            0.003906492603127587,
+            0.00024221496267406994,
+            -0.0031239519544884464
+          ],
+          "mean": 0.0003415852037710702
+        },
+        "ap": {
+          "delta": [
+            -0.0023242881853521302,
+            -0.01531432110517797,
+            0.010858798116661461
+          ],
+          "mean": -0.002259937057956213
+        },
+        "detected": {
+          "delta": [
+            -1,
+            2,
+            0
+          ],
+          "mean": 0.3333333333333333
+        },
+        "flagged": {
+          "delta": [
+            111,
+            108,
+            -85
+          ],
+          "mean": 44.666666666666664
+        },
+        "top_half": {
+          "delta": [
+            0,
+            0,
+            -1
+          ],
+          "mean": -0.3333333333333333
+        }
+      },
+      "stress": {
+        "auroc": {
+          "delta": [
+            0.0033634893401824906,
+            0.00010351808766451143,
+            0.004985838386204033
+          ],
+          "mean": 0.0028176152713503453
+        },
+        "ap": {
+          "delta": [
+            5.666343567023446e-05,
+            0.0010408913158883593,
+            -0.0020868148154311594
+          ],
+          "mean": -0.0003297533546241886
+        },
+        "detected": {
+          "delta": [
+            3,
+            1,
+            -4
+          ],
+          "mean": 0.0
+        },
+        "flagged": {
+          "delta": [
+            60,
+            29,
+            -83
+          ],
+          "mean": 2.0
+        },
+        "top_half": {
+          "delta": [
+            7,
+            1,
+            11
+          ],
+          "mean": 6.333333333333333
+        }
+      },
+      "consistent_gain": false,
+      "consistent_loss": false
+    },
+    "R-E": {
+      "patient_95": [
+        -0.002952590406631746,
+        0.01323335514501062
+      ],
+      "dev": {
+        "auroc": {
+          "delta": [
+            0.008843951457637056,
+            -0.001496764256524341,
+            0.0043163948476530045
+          ],
+          "mean": 0.0038878606829219065
+        },
+        "ap": {
+          "delta": [
+            -0.007856808125034503,
+            -0.005631263717157081,
+            -0.010752499493901002
+          ],
+          "mean": -0.008080190445364196
+        },
+        "detected": {
+          "delta": [
+            -1,
+            1,
+            0
+          ],
+          "mean": 0.0
+        },
+        "flagged": {
+          "delta": [
+            -66,
+            22,
+            -63
+          ],
+          "mean": -35.666666666666664
+        },
+        "top_half": {
+          "delta": [
+            1,
+            0,
+            -1
+          ],
+          "mean": 0.0
+        }
+      },
+      "stress": {
+        "auroc": {
+          "delta": [
+            0.006922135730880186,
+            0.0006160174724954004,
+            0.0038759887250137126
+          ],
+          "mean": 0.0038047139761297664
+        },
+        "ap": {
+          "delta": [
+            0.0013438313657793133,
+            -0.004779710332375897,
+            -0.003052321700513394
+          ],
+          "mean": -0.002162733555703326
+        },
+        "detected": {
+          "delta": [
+            -1,
+            0,
+            -3
+          ],
+          "mean": -1.3333333333333333
+        },
+        "flagged": {
+          "delta": [
+            -44,
+            -8,
+            -46
+          ],
+          "mean": -32.666666666666664
+        },
+        "top_half": {
+          "delta": [
+            -2,
+            1,
+            11
+          ],
+          "mean": 3.3333333333333335
+        }
+      },
+      "consistent_gain": false,
+      "consistent_loss": false
+    },
+    "F-E": {
+      "patient_95": [
+        -0.0036049116999603273,
+        0.01006142105777679
+      ],
+      "dev": {
+        "auroc": {
+          "delta": [
+            0.0032730073161340023,
+            0.000701802327747747,
+            0.0033475349969567247
+          ],
+          "mean": 0.002440781546946158
+        },
+        "ap": {
+          "delta": [
+            -0.0010531470763784356,
+            0.018624805562540037,
+            0.013320439101697501
+          ],
+          "mean": 0.0102973658626197
+        },
+        "detected": {
+          "delta": [
+            0,
+            1,
+            2
+          ],
+          "mean": 1.0
+        },
+        "flagged": {
+          "delta": [
+            -52,
+            34,
+            -96
+          ],
+          "mean": -38.0
+        },
+        "top_half": {
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "mean": 0.0
+        }
+      },
+      "stress": {
+        "auroc": {
+          "delta": [
+            0.0035493127926295998,
+            -0.003615496488021619,
+            0.002774624152976024
+          ],
+          "mean": 0.0009028134858613349
+        },
+        "ap": {
+          "delta": [
+            0.00883892108351858,
+            -0.003080609836211168,
+            2.541402307854046e-05
+          ],
+          "mean": 0.0019279084234619843
+        },
+        "detected": {
+          "delta": [
+            0,
+            1,
+            -3
+          ],
+          "mean": -0.6666666666666666
+        },
+        "flagged": {
+          "delta": [
+            -9,
+            18,
+            -72
+          ],
+          "mean": -21.0
+        },
+        "top_half": {
+          "delta": [
+            0,
+            -3,
+            9
+          ],
+          "mean": 2.0
+        }
+      },
+      "consistent_gain": false,
+      "consistent_loss": false
+    },
+    "G-F": {
+      "patient_95": [
+        -0.007112620830065394,
+        0.001886510222039877
+      ],
+      "dev": {
+        "auroc": {
+          "delta": [
+            -0.0030618455538028444,
+            -0.0037015414808648783,
+            3.7263840411361215e-05
+          ],
+          "mean": -0.0022420410647521205
+        },
+        "ap": {
+          "delta": [
+            0.015468449567349662,
+            -0.015369306385324466,
+            0.003117249754076623
+          ],
+          "mean": 0.0010721309787006066
+        },
+        "detected": {
+          "delta": [
+            -2,
+            -1,
+            -3
+          ],
+          "mean": -2.0
+        },
+        "flagged": {
+          "delta": [
+            -58,
+            -7,
+            -121
+          ],
+          "mean": -62.0
+        },
+        "top_half": {
+          "delta": [
+            -1,
+            0,
+            0
+          ],
+          "mean": -0.3333333333333333
+        }
+      },
+      "stress": {
+        "auroc": {
+          "delta": [
+            0.0027890488045358985,
+            -0.0014831935839150212,
+            0.0011955490616342157
+          ],
+          "mean": 0.0008338014274183644
+        },
+        "ap": {
+          "delta": [
+            0.0009819923153328025,
+            -0.0006337841252013199,
+            -0.0005470953398144518
+          ],
+          "mean": -6.629571656098972e-05
+        },
+        "detected": {
+          "delta": [
+            -1,
+            0,
+            -5
+          ],
+          "mean": -2.0
+        },
+        "flagged": {
+          "delta": [
+            -44,
+            13,
+            -87
+          ],
+          "mean": -39.333333333333336
+        },
+        "top_half": {
+          "delta": [
+            0,
+            -2,
+            -1
+          ],
+          "mean": -1.0
+        }
+      },
+      "consistent_gain": false,
+      "consistent_loss": false
+    },
+    "G-E": {
+      "patient_95": [
+        -0.004161388043498055,
+        0.004685769485460868
+      ],
+      "dev": {
+        "auroc": {
+          "delta": [
+            0.0002111617623311579,
+            -0.0029997391531171314,
+            0.003384798837368086
+          ],
+          "mean": 0.0001987404821940375
+        },
+        "ap": {
+          "delta": [
+            0.014415302490971227,
+            0.0032554991772155706,
+            0.016437688855774124
+          ],
+          "mean": 0.011369496841320307
+        },
+        "detected": {
+          "delta": [
+            -2,
+            0,
+            -1
+          ],
+          "mean": -1.0
+        },
+        "flagged": {
+          "delta": [
+            -110,
+            27,
+            -217
+          ],
+          "mean": -100.0
+        },
+        "top_half": {
+          "delta": [
+            -1,
+            0,
+            0
+          ],
+          "mean": -0.3333333333333333
+        }
+      },
+      "stress": {
+        "auroc": {
+          "delta": [
+            0.006338361597165498,
+            -0.00509869007193664,
+            0.00397017321461024
+          ],
+          "mean": 0.0017366149132796993
+        },
+        "ap": {
+          "delta": [
+            0.009820913398851383,
+            -0.0037143939614124877,
+            -0.0005216813167359113
+          ],
+          "mean": 0.0018616127069009947
+        },
+        "detected": {
+          "delta": [
+            -1,
+            1,
+            -8
+          ],
+          "mean": -2.6666666666666665
+        },
+        "flagged": {
+          "delta": [
+            -53,
+            31,
+            -159
+          ],
+          "mean": -60.333333333333336
+        },
+        "top_half": {
+          "delta": [
+            0,
+            -5,
+            8
+          ],
+          "mean": 1.0
+        }
+      },
+      "consistent_gain": false,
+      "consistent_loss": false
+    }
+  },
+  "paired": {
+    "42": {
+      "E-C": {
+        "mel": {
+          "gained": 2,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 112,
+          "lost": 26
+        },
+        "top_mel": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "E-D": {
+        "mel": {
+          "gained": 1,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 168,
+          "lost": 27
+        },
+        "top_mel": {
+          "gained": 0,
+          "lost": 1
+        }
+      },
+      "E-P": {
+        "mel": {
+          "gained": 1,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 61,
+          "lost": 68
+        },
+        "top_mel": {
+          "gained": 1,
+          "lost": 1
+        }
+      },
+      "E-B": {
+        "mel": {
+          "gained": 0,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 101,
+          "lost": 164
+        },
+        "top_mel": {
+          "gained": 1,
+          "lost": 1
+        }
+      },
+      "B-A": {
+        "mel": {
+          "gained": 1,
+          "lost": 1
+        },
+        "false_positive": {
+          "gained": 186,
+          "lost": 207
+        },
+        "top_mel": {
+          "gained": 1,
+          "lost": 2
+        }
+      },
+      "C-B": {
+        "mel": {
+          "gained": 0,
+          "lost": 2
+        },
+        "false_positive": {
+          "gained": 70,
+          "lost": 219
+        },
+        "top_mel": {
+          "gained": 1,
+          "lost": 1
+        }
+      },
+      "D-B": {
+        "mel": {
+          "gained": 0,
+          "lost": 1
+        },
+        "false_positive": {
+          "gained": 54,
+          "lost": 258
+        },
+        "top_mel": {
+          "gained": 2,
+          "lost": 1
+        }
+      },
+      "O-E": {
+        "mel": {
+          "gained": 1,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 58,
+          "lost": 72
+        },
+        "top_mel": {
+          "gained": 1,
+          "lost": 0
+        }
+      },
+      "V-E": {
+        "mel": {
+          "gained": 0,
+          "lost": 1
+        },
+        "false_positive": {
+          "gained": 140,
+          "lost": 28
+        },
+        "top_mel": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "R-E": {
+        "mel": {
+          "gained": 0,
+          "lost": 1
+        },
+        "false_positive": {
+          "gained": 54,
+          "lost": 119
+        },
+        "top_mel": {
+          "gained": 1,
+          "lost": 0
+        }
+      },
+      "F-E": {
+        "mel": {
+          "gained": 0,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 39,
+          "lost": 91
+        },
+        "top_mel": {
+          "gained": 1,
+          "lost": 1
+        }
+      },
+      "G-F": {
+        "mel": {
+          "gained": 0,
+          "lost": 2
+        },
+        "false_positive": {
+          "gained": 48,
+          "lost": 104
+        },
+        "top_mel": {
+          "gained": 0,
+          "lost": 1
+        }
+      },
+      "G-E": {
+        "mel": {
+          "gained": 0,
+          "lost": 2
+        },
+        "false_positive": {
+          "gained": 33,
+          "lost": 141
+        },
+        "top_mel": {
+          "gained": 0,
+          "lost": 1
+        }
+      }
+    },
+    "137": {
+      "E-C": {
+        "mel": {
+          "gained": 0,
+          "lost": 1
+        },
+        "false_positive": {
+          "gained": 26,
+          "lost": 84
+        },
+        "top_mel": {
+          "gained": 1,
+          "lost": 0
+        }
+      },
+      "E-D": {
+        "mel": {
+          "gained": 0,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 26,
+          "lost": 109
+        },
+        "top_mel": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "E-P": {
+        "mel": {
+          "gained": 0,
+          "lost": 1
+        },
+        "false_positive": {
+          "gained": 4,
+          "lost": 184
+        },
+        "top_mel": {
+          "gained": 1,
+          "lost": 0
+        }
+      },
+      "E-B": {
+        "mel": {
+          "gained": 0,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 158,
+          "lost": 52
+        },
+        "top_mel": {
+          "gained": 2,
+          "lost": 0
+        }
+      },
+      "B-A": {
+        "mel": {
+          "gained": 1,
+          "lost": 1
+        },
+        "false_positive": {
+          "gained": 118,
+          "lost": 178
+        },
+        "top_mel": {
+          "gained": 0,
+          "lost": 1
+        }
+      },
+      "C-B": {
+        "mel": {
+          "gained": 1,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 197,
+          "lost": 33
+        },
+        "top_mel": {
+          "gained": 1,
+          "lost": 0
+        }
+      },
+      "D-B": {
+        "mel": {
+          "gained": 0,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 216,
+          "lost": 27
+        },
+        "top_mel": {
+          "gained": 2,
+          "lost": 0
+        }
+      },
+      "O-E": {
+        "mel": {
+          "gained": 1,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 108,
+          "lost": 20
+        },
+        "top_mel": {
+          "gained": 0,
+          "lost": 1
+        }
+      },
+      "V-E": {
+        "mel": {
+          "gained": 2,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 113,
+          "lost": 7
+        },
+        "top_mel": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "R-E": {
+        "mel": {
+          "gained": 1,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 65,
+          "lost": 44
+        },
+        "top_mel": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "F-E": {
+        "mel": {
+          "gained": 1,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 68,
+          "lost": 35
+        },
+        "top_mel": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "G-F": {
+        "mel": {
+          "gained": 0,
+          "lost": 1
+        },
+        "false_positive": {
+          "gained": 46,
+          "lost": 52
+        },
+        "top_mel": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "G-E": {
+        "mel": {
+          "gained": 0,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 60,
+          "lost": 33
+        },
+        "top_mel": {
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "2027": {
+      "E-C": {
+        "mel": {
+          "gained": 1,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 205,
+          "lost": 10
+        },
+        "top_mel": {
+          "gained": 0,
+          "lost": 1
+        }
+      },
+      "E-D": {
+        "mel": {
+          "gained": 0,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 119,
+          "lost": 24
+        },
+        "top_mel": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "E-P": {
+        "mel": {
+          "gained": 0,
+          "lost": 1
+        },
+        "false_positive": {
+          "gained": 100,
+          "lost": 33
+        },
+        "top_mel": {
+          "gained": 1,
+          "lost": 0
+        }
+      },
+      "E-B": {
+        "mel": {
+          "gained": 0,
+          "lost": 1
+        },
+        "false_positive": {
+          "gained": 226,
+          "lost": 52
+        },
+        "top_mel": {
+          "gained": 1,
+          "lost": 0
+        }
+      },
+      "B-A": {
+        "mel": {
+          "gained": 2,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 108,
+          "lost": 270
+        },
+        "top_mel": {
+          "gained": 2,
+          "lost": 1
+        }
+      },
+      "C-B": {
+        "mel": {
+          "gained": 0,
+          "lost": 2
+        },
+        "false_positive": {
+          "gained": 109,
+          "lost": 130
+        },
+        "top_mel": {
+          "gained": 2,
+          "lost": 0
+        }
+      },
+      "D-B": {
+        "mel": {
+          "gained": 0,
+          "lost": 1
+        },
+        "false_positive": {
+          "gained": 152,
+          "lost": 73
+        },
+        "top_mel": {
+          "gained": 1,
+          "lost": 0
+        }
+      },
+      "O-E": {
+        "mel": {
+          "gained": 1,
+          "lost": 1
+        },
+        "false_positive": {
+          "gained": 41,
+          "lost": 86
+        },
+        "top_mel": {
+          "gained": 1,
+          "lost": 0
+        }
+      },
+      "V-E": {
+        "mel": {
+          "gained": 0,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 30,
+          "lost": 115
+        },
+        "top_mel": {
+          "gained": 1,
+          "lost": 2
+        }
+      },
+      "R-E": {
+        "mel": {
+          "gained": 0,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 41,
+          "lost": 104
+        },
+        "top_mel": {
+          "gained": 0,
+          "lost": 1
+        }
+      },
+      "F-E": {
+        "mel": {
+          "gained": 2,
+          "lost": 0
+        },
+        "false_positive": {
+          "gained": 35,
+          "lost": 133
+        },
+        "top_mel": {
+          "gained": 1,
+          "lost": 1
+        }
+      },
+      "G-F": {
+        "mel": {
+          "gained": 0,
+          "lost": 3
+        },
+        "false_positive": {
+          "gained": 40,
+          "lost": 158
+        },
+        "top_mel": {
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "G-E": {
+        "mel": {
+          "gained": 0,
+          "lost": 1
+        },
+        "false_positive": {
+          "gained": 9,
+          "lost": 225
+        },
+        "top_mel": {
+          "gained": 1,
+          "lost": 1
+        }
+      }
+    }
+  }
+}
